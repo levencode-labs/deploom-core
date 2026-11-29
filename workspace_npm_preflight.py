@@ -275,8 +275,13 @@ def run_workspace_npm_preflight(
     reauthor: Declaration | None = None,
     immutable_instances: frozenset[str] = frozenset(),
     root_npmrc: bytes | None = None,
+    deadline_monotonic: float | None = None,
 ) -> dict:
-    """Check a hash-bound candidate with npm in an isolated, offline directory."""
+    """Check a hash-bound candidate with npm in an isolated, offline directory.
+
+    The optional monotonic deadline includes setup and requires at least
+    one second of remaining budget at each native launch.
+    """
     evidence = {"authority": "LOCKFILE_ONLY", "installation": "NOT_RUN", "runtime": "NOT_RUN",
                 "learningAllowed": False, "lockMode": "PRESERVE_BASELINE"}
     if (not 1 <= timeout_seconds <= 60 or not 1 <= len(manifests) <= 256
@@ -433,11 +438,20 @@ def run_workspace_npm_preflight(
         deadline = time.monotonic() + timeout_seconds
         attempts = []
 
-        def resolve(label):
-            remaining = deadline - time.monotonic()
+        def native_timeout(command):
+            now = time.monotonic()
+            remaining = deadline - now
+            if deadline_monotonic is not None:
+                absolute_remaining = deadline_monotonic - now
+                if not absolute_remaining >= 1:
+                    raise subprocess.TimeoutExpired(command, timeout_seconds)
+                remaining = min(remaining, absolute_remaining)
             if remaining <= 0:
-                raise subprocess.TimeoutExpired(argv, timeout_seconds)
-            proc = run_supervised(argv, workspace, timeout_seconds=remaining,
+                raise subprocess.TimeoutExpired(command, timeout_seconds)
+            return remaining
+
+        def resolve(label):
+            proc = run_supervised(argv, workspace, timeout_seconds=native_timeout(argv),
                                   progress_label=f"Workspace npm resolution: {label}", base_env=npm_env)
             output = proc.stdout or ""
             log = workspace / f"{label}.log"
@@ -455,11 +469,10 @@ def run_workspace_npm_preflight(
             result = check_workspace_lock(packages, assignment, check_declared_peers=False)
             if result["status"] != "RESOLUTION_PASSED":
                 return result
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                raise subprocess.TimeoutExpired(argv, timeout_seconds)
-            observed = run_supervised([node, "-e", _NATIVE_PEER_CHECK, npm_cli], workspace,
-                                      timeout_seconds=remaining, progress_label="Workspace effective npm peers",
+            peer_argv = [node, "-e", _NATIVE_PEER_CHECK, npm_cli]
+            observed = run_supervised(peer_argv, workspace,
+                                      timeout_seconds=native_timeout(peer_argv),
+                                      progress_label="Workspace effective npm peers",
                                       base_env=npm_env, max_output_bytes=8192)
             unknown = {"status": "UNKNOWN", "code": "NPM_VIRTUAL_PEER_EVIDENCE_UNAVAILABLE"}
             if observed.returncode:
