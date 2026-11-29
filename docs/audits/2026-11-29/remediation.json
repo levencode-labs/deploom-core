@@ -1,0 +1,1754 @@
+{
+  "checkpoint": "2026-11-29 17:42:36 UTC",
+  "sources": {
+    "DepLoom_Audit_2026-11-29.docx": "9524f35239197f8eb923f842d215bae9225aa00b6375b29d59394004a0fb0e38",
+    "DepLoom_Reaudit_2026-11-29.xlsx": "6f2cf3ca4b7fdb018785fc704db2dd0976ae88169baa24b78259e7368654d1f2",
+    "DepLoom_Reaudit_Evidence_2026-11-29.zip": "0893208199af6f777ebf69905c55e71223bfe611c5e314ecf718deaf6f910486",
+    "DepLoom_Reaudit_Final_Report_2026-11-29.txt": "d7b9c035c5eaddd268af947256b0252819194b9c538af0b08c4ec789246c53dc"
+  },
+  "baseline": {
+    "core": "1ccddf16b2ae4a56377362871baa16285d94142c",
+    "mcp": "6c95423a8e967106793140ba84cc29f4ad670d91",
+    "npm": "c54e025418e44c9f8f858628cd6fc1b170e6fb5e",
+    "playground": "edabf1af5dea5669d3480e48f17e3500a6fc546f"
+  },
+  "stateLegend": "Null delivery fields mean no evidence recorded for this remediation. Historical audit evidence applies only to the stated revision and profile. Archive-relative paths are receipts in the source evidence ZIP.",
+  "rows": [
+    {
+      "id": "D01",
+      "requirement": "Единый контракт PRIVATE_SCOPES на knowledge/planning/Core/metadata и обнаруженных зависимостях.\n§3 D01",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Парсеры расходятся. company, Company и bare scopes через запятую не блокируют @company/secret-fixture в Core metadata route; @company блокируется.",
+      "auditPublished": "Core 0.1.22: та же ошибка. Воспроизведение импортировало опубликованный wheel. Публичный URL перехвачен до сети, реальных запросов 0.",
+      "acceptance": "Канонический parser, malformed-config policy, peers/transitives/workspaces, redirects и approved mirror. Проверить N01: canonical scope не защищает standalone audit. Нужна установленная межкомпонентная регрессия.",
+      "auditEvidence": [
+        "core/D01-core-published-replay.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/osv_offline.py",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/planning_registry.py"
+      ],
+      "implementation": "Bare/case/comma/space and workspace routes; synthetic names, stubbed transport and native TLS mirror.",
+      "verification": "MCP #56 accepted updated main with audit-native, proxy-osv-live and full CI green. Prior candidate exercised synthetic private dependencies in native npm against the permitted TLS mirror on Windows and Linux. Ordinary released CLI qualification remains pending.",
+      "merge": "Core 7365cc3256653e7268bfbaee71be1f54a33c9a07; MCP a6089a4d20c72f8da391923e57f3d2400bcd8f09",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Windows Python 3.13.17, Node 24.18.0, npm 11.16.0"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-core/pull/29",
+        "https://github.com/levencode-labs/deploom-mcp/pull/56"
+      ]
+    },
+    {
+      "id": "D02",
+      "requirement": "Отмена MCP после выхода parent во время drain не должна превращаться в успех; descendants должны завершаться.\n§3 D02",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Чистый main: parent уже завершён, child жив; отмена поглощается, результат returncode=0 и timedOut=false, child остаётся жив.",
+      "auditPublished": "Установленный MCP 0.2.34 воспроизводит тот же результат. Fixture после наблюдения самостоятельно завершает собственного child.",
+      "acceptance": "Ownership всего spawn/wait/drain, bounded cleanup и сохранение внешней/повторной cancellation. PID-safe container. Native Linux/Windows grandchild, inherited pipes, timeout; cleanup-unconfirmed отдельно.",
+      "auditEvidence": [
+        "mcp/main-d02-reproduction.json",
+        "mcp/published-reproductions.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/process_runner.py"
+      ],
+      "implementation": "Cancellation during pipe drain and ownership of supported nested calls.",
+      "verification": "Native arm64 Core (141416640901) and MCP on Python 3.12/3.13 (141416660507/141416660698), Linux namespace (141416640850) passed. Independent review found unbounded executor admission, unconfirmed macOS pipe drainage and lost kqueue identity. Windows job 141416660582 failed on Darwin simulator SIGKILL; revisions needed before acceptance. Author corrected all four findings. Independent recheck passed for normal supported entry points on 2ad8a06d / 3ae0924a; actual full/merged gates and release acceptance remain pending. An embedding host with competing waitpid(-1) is not qualified. Requalified integrated heads: Core ffba7a09 run 46287409844 and MCP 6a1941ca run 46287614108 both passed. Main runs 46289251861 and 46288600518 passed. Supported native Windows Job Object/Linux owner/ordinary Darwin group vs proof-route refusal recorded; installed coordinated CLI still open.",
+      "merge": "MCP 8c096d42b56b34552389a232d8ce2ba401a0b467",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Windows 3.13.17; WSL Ubuntu 3.12.3"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/pull/54"
+      ]
+    },
+    {
+      "id": "D03",
+      "requirement": "Первый progress callback Core вызывается после Popen вне owning try/finally.\n§3 D03",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Первый callback расположен до owning try. BrokenPipeError оставляет реальный дочерний процесс живым.",
+      "auditPublished": "Core 0.1.22 воспроизводит child_still_running=true. После наблюдения процесс явно очищен аудитором.",
+      "acceptance": "Установить cleanup ownership сразу после spawn. Изолировать телеметрию либо очистить дерево до передачи исключения. Проверить first/heartbeat callbacks, pipes/reap, timeout/cancellation без ложного PASS.",
+      "auditEvidence": [
+        "core/D03-published-replay.txt",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/verification_process_supervisor.py"
+      ],
+      "implementation": "First callback and normal completion retain ownership; POSIX signals precede leader reap.",
+      "verification": "Native arm64 Core (141416640901) and MCP on Python 3.12/3.13 (141416660507/141416660698), Linux namespace (141416640850) passed. Independent review found unbounded executor admission, unconfirmed macOS pipe drainage and lost kqueue identity. Windows job 141416660582 failed on Darwin simulator SIGKILL; revisions needed before acceptance. Author corrected all four findings. Independent recheck passed for normal supported entry points on 2ad8a06d / 3ae0924a; actual full/merged gates and release acceptance remain pending. An embedding host with competing waitpid(-1) is not qualified. Requalified integrated heads: Core ffba7a09 run 46287409844 and MCP 6a1941ca run 46287614108 both passed. Main runs 46289251861 and 46288600518 passed. Supported native Windows Job Object/Linux owner/ordinary Darwin group vs proof-route refusal recorded; installed coordinated CLI still open.",
+      "merge": "Core 39e608637b75f592359b072f579133f1fd412b1e",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Windows 3.13.17; WSL Ubuntu 3.12.3"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-core/pull/27"
+      ]
+    },
+    {
+      "id": "D04",
+      "requirement": "После активации same-size mutation локальной OSV SQLite не должна исчезать как отсутствие advisory.\n§3 D04",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "snapshot проверяет размер/возраст, assess открывает DB без проверки databaseSha256 на границе использования.",
+      "auditPublished": "Core 0.1.22: HIGH для 1.5.0 исчез после fixed 2.0.0→1.0.0; SQLite 8192 bytes и quick_check=ok, snapshot ready, reason пуст.",
+      "acceptance": "Проверить content digest и стабильность edition/file, связать результаты с проверенными bytes, typed UNKNOWN. Одна verified read-only connection на plan. Replacement, stale pointer, concurrent refresh, expiry и malformed controls. Это не обход удалённой подписи.",
+      "auditEvidence": [
+        "core/D04-published-replay.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/osv_offline.py"
+      ],
+      "implementation": "Immutable verified SQLite snapshot and historical replay API in Core main. MCP #60 now includes actual merged Core pin and generated release manifest; current projection preserves integrity failures and historical replay reuses one verified connection.",
+      "verification": "15 Core tests; 6 focused MCP tests included typed corruption and same-plan single connection. Gitlink 7365cc3256653e7268bfbaee71be1f54a33c9a07, combined MCP PR #60 head 47f931c82cf40b38e505590d705d2eb903078da9 under CI. Full CI green; independent readback of installed Linux and Windows wheels jobs 141417796478/141417796512 confirms integrated Core revision. Actual release install outstanding.",
+      "merge": "Core b1eece610f655a3b370681b4bf2d676f25bab283; MCP e8bacd16d42d69ca7f7e39bd12f517d6c82ba0af",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Native Windows Python 3.13.17 and local Python 3.14; CI Linux 3.12/3.13 and Windows 3.12"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-core/pull/28",
+        "https://github.com/levencode-labs/deploom-mcp/pull/60"
+      ]
+    },
+    {
+      "id": "D05",
+      "requirement": "LOCAL_CACHE_ONLY не должен автоматически отключать чтение валидных signed local knowledge.\n§3 D05",
+      "auditStatus": "FIXED_IN_MAIN",
+      "auditMain": "runtimeEnvironment оставляет LOCAL_CACHE_ONLY и MIGRATION_OFFLINE, не добавляет DISABLE_EXTERNAL_EVIDENCE. Явный disable сохраняется.",
+      "auditPublished": "CLI 0.2.31 добавляет disable и теряет local knowledge. Установленный wheel 0.2.34 с main-env: found 2; с published-env: disabled. Invalid signatures/shards отвергнуты; 0 network attempts в 6 cases.",
+      "acceptance": "Новый согласованный CLI выпуск, затем полные setup/stdio/update/recovery/rollback на опубликованных bytes. Выполненная проверка — installed wheel consumer + отдельно наблюдённый launcher env, не полная установка CLI.",
+      "auditEvidence": [
+        "playground/receipts/d05-installed-cache.json",
+        "playground/receipts/d05-launcher.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/bin/launch.cjs"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "D06",
+      "requirement": "Отклонённый read-only запрос не должен создавать даже пустые директории в проекте.\n§3 D06",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "При отказе создать внешний state fallback внутри TMPDIR проекта создаёт deploom-mcp и registry-metadata-cache до output-inside-project.",
+      "auditPublished": "Установленный MCP 0.2.34 воспроизводит тот же отказ с двумя новыми каталогами. Source/lock bytes не повреждены.",
+      "acceptance": "Проверять фактически выбранный основной/fallback путь до первой записи, включая symlink/junction containment. Если безопасного пути нет — typed отказ. Сравнивать полное дерево до/после.",
+      "auditEvidence": [
+        "mcp/main-d06-reproduction.json",
+        "mcp/published-reproductions.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/server.py"
+      ],
+      "implementation": "MCP and standalone CLI now select fallback candidates without temp-file probes and validate output and cache before mkdir.",
+      "verification": "Before: CLI fallback tempfile probe wrote inside project; allocation could precede cache path rejection. After: 28 passed, 1 privilege-dependent symlink skipped locally, native NTFS junction passed. All PR workflows green.",
+      "merge": "MCP 63b11ffda5f3a41b508fc3eab0f178dfe8f522da",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Windows Python 3.13.17, NTFS junction"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/pull/55"
+      ]
+    },
+    {
+      "id": "D07",
+      "requirement": "Transition refiner не должен объявлять safe при проигнорированных cardinalities общего IR.\n§3 D07",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Модель exactly-one(a@2,b@2) имеет валидные endpoints; refiner возвращает safe=true и раздельные группы, промежуточное состояние нарушает constraint.",
+      "auditPublished": "Воспроизведено на Core 0.1.22. Текущие production callers строят этот route без cardinalities; небезопасная пользовательская миграция не доказана.",
+      "acceptance": "Fail-closed для unsupported IR либо полная обработка. Small-state oracle на всех промежуточных состояниях; сохранить production routes. Закрыть до расширения campaign.",
+      "auditEvidence": [
+        "core/D07-published-replay.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/peer_solver_transition.py",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/peer_solver_model.py"
+      ],
+      "implementation": "Grouped cardinalities return unresolved UNSUPPORTED_TRANSITION_CARDINALITY without safe groups. Both production callers handle the unresolved result.",
+      "verification": "Original audit replay: before safe=true for invalid singleton intermediate, after safe=false. Exhaustive four-state regression and 81 focused tests, two production-call-site smokes, full CI at the PR head. Independent review passed.",
+      "merge": "c0da6ec72fd3a8868c6bc14a167101a31f068890",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Native Windows Python 3.12.14, Z3 4.13.0.0",
+        "GitHub native Linux/Windows CI"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-core/pull/31",
+        "https://github.com/levencode-labs/deploom-core/actions/runs/46280742744"
+      ]
+    },
+    {
+      "id": "D08",
+      "requirement": "Согласовать EN/RU current versions и planning/install/execution statements.\n§3 D08",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "npm README смешивает offline 0.2.28 и 0.2.31. Core EXTRACTION_STATUS/TESTING сохраняют pending extraction и отрицание уже существующего ограниченного joint planner.",
+      "auditPublished": "Опубликованный комплект остаётся 0.1.22/0.2.34/0.2.31. Main diagnose/Stage C нельзя приписывать этим архивам.",
+      "acceptance": "Current-version snippets из release manifest; исторические инструкции датировать. Явная матрица installation/planning/candidate/apply/current/historical и OS/managers.",
+      "auditEvidence": [
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/README.md",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/docs/EXTRACTION_STATUS.md",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/docs/TESTING.md"
+      ],
+      "implementation": "Core, MCP English/Russian and CLI guides aligned to current published versions, profile boundaries and offline archives. Release instructions describe protected main and exact accepted tag target.",
+      "verification": "Core/MCP release PowerShell snippets pass AST parse; MCP manifest guide and npm install example contracts failed before and passed after source corrections. Full coordinated install still pending.",
+      "merge": "Core 2c5008934d8f3910c2a5119fbaa346b2a138feb3; MCP de54632efde2d568160f50f0d94078883d387a8d; npm f347055ce49c8a1adf591880655f3e7aba3a37f2",
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-npm/pull/160",
+        "https://github.com/levencode-labs/deploom-core/pull/33",
+        "https://github.com/levencode-labs/deploom-mcp/pull/61"
+      ]
+    },
+    {
+      "id": "D09",
+      "requirement": "Playground OSV: deadline, cancellation, compressed/decompressed caps, bounded fallback/retry и конечный UNKNOWN.\n§3 D09",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Первый pending fetch не имеет AbortSignal/таймера; fallback не вызывается. Tree держит pending и refreshAfter=Infinity. Чтение blob/JSON без byte budget.",
+      "auditPublished": "Свежие GitHub Pages hosted-audit.js/tree-advisories.js побайтно совпали с main edabf1a. VM repro 0 реальных запросов. Второй Sites origin дал 403 в среде аудита, его bytes NOT_VERIFIED.",
+      "acceptance": "Per-source/общий deadline, отмена fetch/reader, caps до накопления, восстановление retry. Сохранять stale findings; добавить N02. Повторить published-byte readback и браузерную qualification.",
+      "auditEvidence": [
+        "playground/receipts/d09-and-stale.json",
+        "playground/receipts/playground-published.json",
+        "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/docs/hosted-audit.js",
+        "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/docs/tree-advisories.js"
+      ],
+      "implementation": "Bounded source retrieval, compressed/expanded limits, finite refresh/fallback and stale finding retention in Playground draft.",
+      "verification": "Complete premerge run 46285295298 on Windows and Ubuntu, 95 Node tests, 2 Python, 13 named standalone CJS, nested webpack; Chrome archive transport, actual two-host behavior and synthetic retained stale HIGH recorded in past run 46284077850. Main regression run 46285683020.",
+      "merge": "c1ca006645551d44c0a2c5fbe4bb43f7d319c380",
+      "publication": "GitHub Pages deployment 46285682659 succeeded for c1ca006645551d44c0a2c5fbe4bb43f7d319c380; public Pages redeployed for efe61369c3c564e0a4d5ceae0356c1f045e425ac via 46286890104.",
+      "installed": "Native Chrome normal Pages load: exact delivered script SHA-256 verified, 235497 fresh advisory rows, known lodash@4.17.20 GHSA found (see hostedReadback).",
+      "profiles": [],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-playground/pull/13",
+        "https://github.com/levencode-labs/deploom-playground/pull/14",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46282234195",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46281387232"
+      ]
+    },
+    {
+      "id": "G01",
+      "requirement": "Реально обязательные Core/MCP checks, strict актуальный base, верная integration и negative merge controls.\n§3 G01 / §4",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "После OTP пользователя Core ruleset 28332559 ACTIVE: 4 exact checks, integration 15368, strict=true, bypass=[]. MCP rulesets=[], protected=false. audit.yml path-filtered и без aggregate.",
+      "auditPublished": "Политика merge не часть runtime. Core/MCP текущие CI зелёные, но missing/failed/behind-base/green-current merge controls не выполнены.",
+      "acceptance": "Сохранить новое Core правило. MCP strict 8 always-on CI contexts; для path-filtered native audit нужен всегда отчётный aggregate. Затем допустимые negative/positive PR controls и readback. В read-only проверке PR/настройки не менялись.",
+      "auditEvidence": [
+        "github-readback.json",
+        "https://github.com/levencode-labs/deploom-core/rules/28332559",
+        "https://github.com/levencode-labs/deploom-core/issues/25",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/.github/workflows/audit.yml"
+      ],
+      "implementation": "MCP native aggregate in main; main rulesets read back active with no bypass actors and strict GitHub Actions checks (Core 4, MCP 9).",
+      "verification": "Both disposable PRs blocked with zero runs and with required failing jobs. After all 4/9 checks passed both were observed behind their updated main; MCP #59 had previously been clean at the same SHA. Control PRs closed without merging. Acceptable production changes passed and merged without bypass. Direct attempt to merge the behind Core control was declined by the client's automatic approval reviewer before reaching GitHub.",
+      "merge": "33ae6b0f608364d6144de70f29165b655f23b135 (MCP gate workflow only)",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "GitHub Actions app 15368, Ubuntu/Windows native jobs"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/rules/28341197",
+        "https://github.com/levencode-labs/deploom-core/rules/28332559",
+        "https://github.com/levencode-labs/deploom-core/pull/32",
+        "https://github.com/levencode-labs/deploom-mcp/pull/59"
+      ]
+    },
+    {
+      "id": "G02",
+      "requirement": "Штатный Playground PR regression workflow, pinned Actions SHA и enforced gate.\n§3 G02",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Только mirror-playground.yml и osv-snapshot.yml; checkout@v4/@v6. Нет PR regression workflow/ruleset, protected=false.",
+      "auditPublished": "Pages доставляет текущий JS. 87 git-tracked Node tests проходят локально, но это не обязательный PR gate.",
+      "acceptance": "Полный suite exact PR HEAD, aggregate gate, pinned Actions, strict ruleset/integration; намеренно сломанный контроль должен блокировать merge. Сохранить mirror/OSV triggers.",
+      "auditEvidence": [
+        "playground/baseline-tests.log",
+        "github-readback.json",
+        "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/.github/workflows/mirror-playground.yml",
+        "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/.github/workflows/osv-snapshot.yml"
+      ],
+      "implementation": "Pinned PR and main regression workflow + strict main ruleset 28342255 requiring Playground regression gate (Actions app 15368), no bypass.",
+      "verification": "Control #14 retargeted main, ready with failed required aggregate (46281387232), mergeable state blocked; closed unmerged. Valid #13 accepted complete tracked suite and merged; push run 46285683020. First exact-main job 141417659948 failed when Chromium DOM dump returned pending. #16 replaced virtual-time DOM dump with bounded Playwright completion, passed same six assertions on both OS. Main run 46286890442 passed on efe61369c3c564e0a4d5ceae0356c1f045e425ac.",
+      "merge": "c1ca006645551d44c0a2c5fbe4bb43f7d319c380",
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-playground/pull/13",
+        "https://github.com/levencode-labs/deploom-playground/pull/14",
+        "https://github.com/levencode-labs/deploom-playground/rules/28342255"
+      ]
+    },
+    {
+      "id": "Q01",
+      "requirement": "Установить причину Windows CURRENT_WORKSPACE_INPUT_CHANGED в MCP issue #53, не закрывать по следующему зелёному CI.\n§4 Q01",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Диагностика/retention добавлены PR 52; source_guard объединяет continuity/lock/toolchain. Issue открыт; original failed receipt отсутствует.",
+      "auditPublished": "Позднейший CI receipt main, не installed-wheel qualification: на Windows — четыре PASS, cleanup подтверждён; currentWorkspaceVerified=false, checkpointPublished=false, fullAcceptance=false. Это scoped smoke, не объяснение исходного failure.",
+      "acceptance": "Phase/reason enums и digest-only diagnostics вне проекта; воспроизведение установленной причины на исходном native Windows profile. Если input реально менялся — доказать корректный отказ. Сохранить mutation/lost-continuity controls. Root cause NOT_VERIFIED.",
+      "auditEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/issues/53",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46243956429",
+        "original/mcp-audit/",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/materialized_workspace_verifier.py"
+      ],
+      "implementation": "Diagnostic instrumentation only. Historical cause remains UNKNOWN.",
+      "verification": "Historical job 141286776774 lacks its failed receipt. No root cause attributed. Diagnostic checks enforce digest-only, external output and fail-closed continuity/mutation.",
+      "merge": "Diagnostic supplements only: Core 4be444b200174127c8d67dd1bcdd3452eda134dd; MCP 44a2eb64fca7df6337ac9928691d6e23a21beefc",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Original Windows Server 2025, windows-2025-vs2026 20261123.321.1, Node 24.18.0/npm 11.16.0; native Windows source tests"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-core/pull/30",
+        "https://github.com/levencode-labs/deploom-mcp/pull/58",
+        "https://github.com/levencode-labs/deploom-mcp/issues/53",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46243956429/job/141286776774"
+      ]
+    },
+    {
+      "id": "A01",
+      "requirement": "Инкрементально выделить общие network/IR/metadata/source identity контракты без переписывания planner.\n§5 A01",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Есть отдельные registry_metadata_cache, peer_solver_model, source_snapshot. Расхождения D01/D07 подтверждают незавершённость общих контрактов; generator 28471 строк.",
+      "auditPublished": "Основные Core runtime модули в 0.1.22 те же. Размер модуля сам по себе не объявляется дефектом.",
+      "acceptance": "Начать с D01/D07 и shared contract vectors, затем immutable validated metadata/source identity boundaries. Semantic parity и прежняя matrix. Оценка 2–4 недели последовательных PR.",
+      "auditEvidence": [
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/registry_metadata_cache.py",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/peer_solver_model.py",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/source_snapshot.py",
+        "core/published-parity.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "A02",
+      "requirement": "Квалифицировать Python 3.14 и сделать платформенные зависимости воспроизводимыми.\n§5 A02",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Core >=3.12,<3.14, MCP >=3.12,<3.15. Основная matrix 3.12/3.13. Часть dependencies/build backend — диапазоны.",
+      "auditPublished": "Проверены wheel на Linux Python 3.12.14; 3.14 installed runtime НЕ проверен. npm build Python 3.14 не является таким доказательством; Windows embedded manifest 3.13.17.",
+      "acceptance": "Installed-wheel 3.14 lanes без удаления прежних, либо честная experimental маркировка. Platform constraints/wheelhouse hashes/SBOM. Нет доказанного pip conflict: Core внутри MCP поставляется исходниками. 2–5 дней matrix + 3–5 дней wheelhouse.",
+      "auditEvidence": [
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/pyproject.toml",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/pyproject.toml",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/.github/workflows/ci.yml"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "A03",
+      "requirement": "Нативная неизменяемость будущих Core/MCP releases и защита tags; сохранить старые assets.\n§5 A03",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Read-only GitHub Settings DOM: Enable release immutability checked=false у Core/MCP. В прочитанных rulesets нет tag target; legacy Tags UI сообщает deprecation. Программные guards есть.",
+      "auditPublished": "Core 0.1.22 и MCP 0.2.34 immutable=false, npm 0.2.31 immutable=true. Все 13 retained assets совпали по размеру/SHA с текущим API; подмена не установлена.",
+      "acceptance": "Включить для будущих releases, добавить tag protection, проверить readback и допустимый отрицательный rewrite control. Документировать key rotation/recovery. Старые releases не переписывать. 0.5–1 день настройки плюс квалификация.",
+      "auditEvidence": [
+        "github-readback.json",
+        "release-byte-reverification.json",
+        "https://github.com/levencode-labs/deploom-core/settings",
+        "https://github.com/levencode-labs/deploom-mcp/settings"
+      ],
+      "implementation": "Core and MCP future release immutability enabled; active refs/tags/v* rulesets prohibit tag update/deletion without bypass. Version creation allowed. Draft/upload/publish preserved.",
+      "verification": "Both release immutability settings and both active tag rules read back. Creation of a dedicated non-release v-audit tag succeeded in each repository. GitHub rejected update and delete with GH013 in both repositories. Both final remote ref values match their original SHA. Immutable published release readback awaits a new accepted component release.",
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-core/rules/28341887",
+        "https://github.com/levencode-labs/deploom-mcp/rules/28341902",
+        "https://github.com/levencode-labs/deploom-core/pull/33",
+        "https://github.com/levencode-labs/deploom-mcp/pull/61"
+      ]
+    },
+    {
+      "id": "K01",
+      "requirement": "Повысить доказательства 20–30 существующих metadata cards, а не просто увеличить корпус.\n§6 K01",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Corpus/ledger/fixtures/Stage B есть. Unchanged rev 67: 206 behavior, 27 typecheck, 124 module-load, 70 source-inspection, 1103 metadata.",
+      "auditPublished": "Live signed v2/v3 rev 67/1530; 480 retained shards перепроверены по свежим signed indexes. Новой волны upgrades после исходного аудита нет.",
+      "acceptance": "Выбрать 20–30 metadata cards по fixtures/пользовательским задачам: baseline PASS→held-code FAIL→minimal repair PASS, negative controls, exact locks/toolchain/retained receipts. Browser/SSR/peers. 2–4 недели первой волны.",
+      "auditEvidence": [
+        "playground/receipts/live-knowledge.json",
+        "playground/receipts/static-source.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
+      ],
+      "implementation": "Draft npm #161: 20 fixed existing card IDs across React DOM, React Dropzone, Vitest coverage and Stylelint. 18 common application profiles; baseline, held-owner peer refusal and repair. No promotion until pinned lock replay, source receipts and signed edition.",
+      "verification": "20 preselected peer transitions, 18 locked app profiles passed. All 20 held peer transitions failed with matching ERESOLVE. React Dropzone repair aligns React and React DOM; Vitest 4 needs explicit Vite 6.4.6 control vs Vite 7.3.8 separately failing. Independent review matched canonical records/inputs/manifest/locks, ZIP SHA256 098bd032dfa38b4d35aeaa383265882a1e9e3d30b437b161b5d2eaa8ac074c1e and execution JSON SHA256 f4f0deda263544b6280f8a4e24f95fa5de51b8bf78496e506e3ace49c2adbe25. Exact CI 46288738021; main 46289184461. Corpus PR #162 final head a30bcf5d05bb434df8c3c5caad89cdabd441b005 passed data and compatibility workflows 46290600319 and 46290600320. Exactly 20 annotations prepared. Live v2/v3 signatures still revision 67. Signed release with expiry and installed confirmation pending.",
+      "merge": "Fixture evidence merged npm 720b0cd1d811b86fc57bb5ce30062844f02b8558; corpus PR #162 pending",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Ubuntu 24.04 x86-64, Node 24.18.0, npm 11.16.0"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-npm/pull/161",
+        "https://github.com/levencode-labs/deploom-npm/pull/162"
+      ]
+    },
+    {
+      "id": "K02",
+      "requirement": "Расширить manager/platform/browser и archive-byte evidence с честными scope statuses.\n§6 K02",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Есть 10 Stage B legs и узкий npm/pnpm/Yarn/native/browser corpus. Retained inputs: 104 sources/1038 entries.",
+      "auditPublished": "npm 1528, pnpm 3, Yarn 3 (пересечения); Windows 5, Linux 5, Chromium 2 retained records. Все 1530 archiveStatus и projectStatus UNKNOWN.",
+      "acceptance": "Frozen pnpm/Yarn fixtures и выбранные native/browser/SSR cases; retain exact tarballs/SHA512/provenance. Project acceptance отдельно от archive integrity. 1–3 недели fixtures + 2–5 дней archive infrastructure.",
+      "auditEvidence": [
+        "playground/receipts/static-source.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/docs/coverage-map.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/.github/workflows/stage-b-practical.yml"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "M01",
+      "requirement": "Summary каждому matching query в batches до 32 при лимите 32 KiB; затем дополнительные cards/pinned details.\n§7 M01",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "32 queries: 62947 bytes, 55 matching recommendations, 15 inline, 27 queries без inline. Median 63.159 ms/11 runs. Текущий limit 64 KiB.",
+      "auditPublished": "Wheel 0.2.34: 65247 bytes, 52 matching, 32 inline, 12 queries без inline; median 37.617 ms/11 runs. Данные main/release имеют разную grouping семантику.",
+      "acceptance": "Fair summary-allocation + pinned detail parity, preserve omissions/UNKNOWN/CONTRADICTED. Замеры bytes/latency и реальных agent calls. 27/12 — calls лишь при one-detail-per-query стратегии, не глобальный минимум. Model tokens не измерены. 2–4 дня.",
+      "auditEvidence": [
+        "mcp/main-inspection.json",
+        "mcp/published-inspection.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/shared_knowledge_batch.py"
+      ],
+      "implementation": "Draft #62 allocates one useful recommendation per matching request and budgets both structured and text MCP representations. Original 32 queries, public signed schema3/rev67.",
+      "verification": "Baseline 62947 bytes, 5/32 queries with a card. First candidate replay 32/32, full JSON-RPC 29247 bytes with both projections and pinned detail parity; no model tokens measured. Initial CI found installed small-batch caller expects an evidenceRequest and rejected opaque fixture ZIP. Follow-up preserves caller and uses pinned original publisher input; requires complete requalification. Follow-up f0ae15c4c178495b28f194695a558444de8fbf72, exact detached signed rev67 restored from audited SQLite. All 32 receive a summary in 32559 UTF-8 bytes on JSON-RPC (id=17), including legacy text and structuredContent; details reopened, contradicted conditions retained. Sanitization passed. Hosted wheel and regenerated source CI 46291053225 pending at checkpoint.",
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/pull/62"
+      ]
+    },
+    {
+      "id": "M02",
+      "requirement": "CommonJS bindings и первые 10–15 typed applicability/recipe rules без расширения apply authority.\n§7 M02",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "ESM и CJS destructuring поддержаны; namespace require('react-dom') пропущен. Reassigned destructured binding сохраняет advisory. Manager predicates typed; semantic conditions UNKNOWN.",
+      "auditPublished": "Namespace omission воспроизведён в wheel 0.2.34; ESM положительный и shadowed require/unrelated objects отрицательные controls. knowledge_recommendations.py Stage C в wheel отсутствует.",
+      "acceptance": "Namespace/destructuring/reassignment controls. 10–15 typed import/symbol/config/module/peer recipes, APPLICABLE/NOT_APPLICABLE/UNKNOWN, exact before-hash patch, full agreed checks. CJS 1–3 дня; recipes 2–4 недели совместно K01/P05.",
+      "auditEvidence": [
+        "mcp/cjs-controls.json",
+        "mcp/published-reproductions.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/migration_usage.cjs",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/knowledge_recommendations.py"
+      ],
+      "implementation": "Dedicated CJS lexical scope, aliases, member reads and invalidation in MCP #63. Additional recipe work still underway.",
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/pull/63"
+      ]
+    },
+    {
+      "id": "M03",
+      "requirement": "Компактные phase/error/retryability/missing-evidence/next-step diagnostics и реальное использование Skill клиентами.\n§7 M03",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "17 default tools, Skill 23658 bytes, get_installed_state; main diagnostics/Stage C имеются. skill contractVersion 2.0.33.",
+      "auditPublished": "Wheel 16 default tools, Skill 21914 bytes, get_installed_state отсутствует. stdio initialize/list_tools smoke PASS; capabilities DISCOVERY_ONLY/NOT_VERIFIED. Live client Skill uptake NOT_VERIFIED.",
+      "acceptance": "Доставить новый bundle; единые compact reason/retry codes без secret/source dumps. Client receipts Codex/Claude Code/OpenCode отдельно от protocol smoke, сохранить исходные failures. 3–5 дней diagnostics  + 3–5 harness и прогоны.",
+      "auditEvidence": [
+        "mcp/main-inspection.json",
+        "mcp/published-inspection.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/installed_diagnostics.py",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/docs/GOAL_EXECUTION_SUPPORT.md"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "O01",
+      "requirement": "Ограниченная параллельная загрузка signed shards вне write transaction с атомарной активацией.\n§8 O01",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "v2/v3 refresh последователен и включает сеть внутри BEGIN IMMEDIATE. Content-addressed warm reuse и атомарность уже есть.",
+      "auditPublished": "Тот же serial refresh в wheel 0.2.34. Cold v2+v3 rev 67 требует 2 indexes + 2 signatures + 480 shards; full-cycle speedup не измерен.",
+      "acceptance": "4–8 bounded downloads вне write txn, полная signature/hash/count/ID проверка, короткий commit с re-read revision. Preserve old edition on failure, rollback/same-revision/concurrent-newer controls. 3–6 дней.",
+      "auditEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/shared_records_v2.py",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/shared_records_v3.py",
+        "mcp/main-published-code-identity.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "O02",
+      "requirement": "Один проверенный OSV snapshot/connection на plan и immutable validated metadata вместо повторной полной проверки mutable dict.\n§8 O02",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Новые счётчики: 32 assessments → 32 SQLite opens; 32 warm hits packument 1000 versions → 32 shape validations; network 0.",
+      "auditPublished": "Core runtime identical wheel 0.1.22. Durable registry/context cache, TTL/leases/revalidation уже реализованы; они не заменяют новый verified immutable объект.",
+      "acceptance": "Объединить с D04: bytes/edition-bound readonly session и bounded row memo. Immutable metadata с identity/registry/context. Снять opens/parses/validation/wall/RSS до/после; не убирать validation mutable данных. 2–4 дня на часть.",
+      "auditEvidence": [
+        "core/O02-work-counts.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/osv_offline.py",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/dependency_live_roadmap_generator.py",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/registry_candidate_diagnostics.py"
+      ],
+      "implementation": "OSV connection reused across package queries on one plan.",
+      "verification": "Replacement/expiry and three queries over one verified connection covered. Legacy diagnostic replay still opens once per row. Metadata-copy and performance comparison outstanding.",
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Native Windows/Python"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-core/pull/28"
+      ]
+    },
+    {
+      "id": "O03",
+      "requirement": "Инкрементальный AST с полными invalidation keys и сохранением guards.\n§8 O03",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Один parser subprocess на batch и повторная bytes/identity проверка уже есть. Durable incremental AST observation cache не подтверждён.",
+      "auditPublished": "Та же AST основа в 0.2.34. Watcher/source reuse не является завершённым incremental AST. Нет измеренного whole-route ускорения.",
+      "acceptance": "Сначала profiling startup/files/hashes/cap pressure. Ключ parser/helper/source/options/config/continuity; host roots, symlink/junction и second-read guards. Persistent parser только после доказанного bottleneck. 1–2 недели.",
+      "auditEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/migration_usage.py",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/migration_usage.cjs",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/source_snapshot.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "O04",
+      "requirement": "Thin platform installer и измерение CI phases при сохранении четырёх архивов/всех gates.\n§8 O04",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "package.json включает runtime/; POSIX после основного package готовит отдельный runtime.",
+      "auditPublished": "Новая загрузка 0.2.31: 50725106 compressed, 128874824 unpacked, 127612640 Windows runtime bytes. SHA256/SRI совпали live registry.",
+      "acceptance": "Thin selector/platform packages/verified downloads плюс полные offline archives. Win x64/Linux x64/arm64/macOS arm64, source parity, security/provenance/recovery/rollback. CI phase profiling и только hash-verified reuse. 3–7 дней + 2–4 profiling.",
+      "auditEvidence": [
+        "playground/receipts/npm-published-tarball.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/package.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/bin/posix-runtime.cjs",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/.github/workflows/publish-npm.yml"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "O05",
+      "requirement": "Воспроизводимый Bare Agent/DepLoom A/B с доступной локальной моделью и сильным baseline.\n§8 O05",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Существуют MIGRATION_PILOT_PROTOCOL и Core AB protocol; harness/receipts — полезная основа. Новый контролируемый local-model A/B не выполнен.",
+      "auditPublished": "Published runtime не имеет доказанного token/whole-migration speedup. Local lookup timings/JSON bytes не являются такой метрикой.",
+      "acceptance": "Одинаковые docs/source/lock/tools/checks/budgets; cold/warm и balanced AB/BA, failures в denominator. Correct migrations, wall/model time, фактические tokens, calls, retries, RSS. Зафиксировать доступную local model; без paid API. 3–5 дней harness + прогоны.",
+      "auditEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/docs/MIGRATION_PILOT_PROTOCOL.md",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/scripts/d1_pilot.py",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/docs/GOAL_EXECUTION_SUPPORT.md"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "P01",
+      "requirement": "Пользовательская кампания обновления с cohorts, checkpoints, pause/resume и recovery.\n§9 P01",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Есть cohorts/companions/nogoods/split-recombine, сохранённые runs/checkpoints, cmd_resume и одноразовый timeout recovery.",
+      "auditPublished": "Core cohort/resume и MCP goal primitives поставлены. Generic authoritative apply ограничен native Windows standalone npm lock v2/v3.",
+      "acceptance": "Интерфейс целей/owners/policy и последовательности cohorts; interruption/resume, failed-stage return к последнему accepted checkpoint, held owners unchanged, полный profile на каждом этапе. D02/D03/D07 обязательны. 3–6 недель.",
+      "auditEvidence": [
+        "core/P01-P06-core-read-only-audit.json",
+        "core/P01-P06-published-parity.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/iterative_cohort_planner.py",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/iterative_migration.py",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/iterative_resume.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "P02",
+      "requirement": "Доказанный путь через промежуточные версии с ограниченной objective.\n§9 P02",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Есть finite terminal-assignment Z3 model и current→target grouping, проверка оптимального результата в заданных domains.",
+      "auditPublished": "Основа поставлена. Она не ищет минимальный migration path по npm universe.",
+      "acceptance": "Admitted graph intermediate versions/recipe edges/peer/evidence costs. Fixture direct blocked, 2–3 steps pass; unknown edge не safe, proof/search bound и полная проверка каждого шага. 2–4 недели.",
+      "auditEvidence": [
+        "core/P01-P06-core-read-only-audit.json",
+        "core/P01-P06-published-parity.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/peer_solver_goal.py",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/peer_solver_transition.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "P03",
+      "requirement": "Перевести transitive/peer review в проверяемые действия direct parent/override/cohort.\n§9 P03",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Есть narrow override proposals, lock binding comparison, workspace review tool и Z3 peers. Ответы PLANNING_ONLY/LOCKFILE_ONLY.",
+      "auditPublished": "Те же foundations поставлены; installation/runtime NOT_RUN не превращены в execution acceptance.",
+      "acceptance": "Сравнение альтернатив/conflict set/cost, включение в campaign, frozen install/app checks, vulnerable instance исправлен при held paths/peers, exact-preimage rollback. 2–4 недели.",
+      "auditEvidence": [
+        "core/P01-P06-core-read-only-audit.json",
+        "core/P01-P06-published-parity.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/workspace_npm_transitive_override.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "P04",
+      "requirement": "Квалифицированный pnpm profile, затем Yarn PnP и сложные workspaces.\n§9 P04",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Есть npm/Yarn Classic/pinned Berry 2/3/4 node-modules reader/planner; pnpm authoritative_supported=false, unsupported fail-closed.",
+      "auditPublished": "Generic goal execution standalone Windows npm. Наличие manager labels в knowledge не расширяет apply.",
+      "acceptance": "pnpm importer/peer snapshot/virtual-store/shared lock profile; frozen parity/OS optional/aliases/nested owners, failure rollback/current proof. Yarn PnP отдельный resolver identity. 3–6 недель на pnpm.",
+      "auditEvidence": [
+        "core/P01-P06-core-read-only-audit.json",
+        "core/P01-P06-published-parity.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/package_manager_profile.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "P05",
+      "requirement": "Typed recipes по используемым symbols/config и объяснимая локализация failure.\n§9 P05",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Есть AST impact, official refs/codemod hints, operator-pinned ESLint recipe, before-hash source repair. Stage C fields добавлены в main.",
+      "auditPublished": "Существующий ESLint recipe и repair mechanics поставлены; scope DONOR_ONLY/RECIPIENT_PROBE_REQUIRED. Новые Stage C поля main-only.",
+      "acceptance": "Первые 10–15 recipes с applicability/shadowing/CJS/SSR, минимальным разрешённым repair и patch conflicts. Полные финальные tests сохраняются. 2–4 недели совместно K01/M02.",
+      "auditEvidence": [
+        "core/P01-P06-core-read-only-audit.json",
+        "core/P01-P06-published-parity.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/workspace_migration_card.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "P06",
+      "requirement": "Host-local каталог проверенного опыта и preventive dependency-delta report.\n§9 P06",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Есть historical/current evidence, lineage, private signed read-only snapshot и donor recipe reuse; writer learning catalog отсутствует.",
+      "auditPublished": "Foundations поставлены; foreign/client PASS не создаёт host execution authority.",
+      "acceptance": "Каталог source/lock/toolchain/recipe/check/expiry, re-evaluate predicates в новом контексте, candidate only/stale UNKNOWN, no automatic private publish. Preventive report существующим entrypoint. 2–3 недели.",
+      "auditEvidence": [
+        "core/P01-P06-core-read-only-audit.json",
+        "core/P01-P06-published-parity.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/goal_historical_checkpoint.py",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/private_knowledge_snapshot.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R01",
+      "requirement": "Доставить уже существующий Stage C, get_installed_state и CLI diagnose; не реализовывать их повторно.\n§1–2, §6 Stage C, §10 GO4",
+      "auditStatus": "FIXED_IN_MAIN",
+      "auditMain": "Ranking, recommendation identity, applicability, snapshot-SHA paging и diagnose уже в main; целевые тесты/CI проходят.",
+      "auditPublished": "В wheel 0.2.34 отсутствуют knowledge_recommendations.py и installed_diagnostics.py; CLI 0.2.31 не доставляет diagnose. Только 16 default tools вместо 17.",
+      "acceptance": "Включить существующий Stage C в новый согласованный комплект после reliability gates. Проверить manifest/Skill/caps/installed bytes; не считать main доступным пользователям.",
+      "auditEvidence": [
+        "mcp/main-inspection.json",
+        "mcp/published-inspection.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/docs/STAGE_C_INSTALLED_STATE.md",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/docs/INSTALLED_STATE.md"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R02",
+      "requirement": "Не повторять уже выпущенное исправление registry metadata identity; сохранить отрицательные controls.\n§4 Реализованные исправления",
+      "auditStatus": "FIXED_AND_RELEASED",
+      "auditMain": "Root/manifest name+version, memory/disk, HTTP 304 stale subject, prefetch и typed UNKNOWN покрыты профильными тестами в полном Core suite.",
+      "auditPublished": "Core 0.1.22 runtime 153 Python files совпал с main. Identity fix уже присутствует в опубликованных bytes.",
+      "acceptance": "Исключить повторную реализацию из остаточного плана. Сохранить controls при O02 immutable metadata/refactoring. Это ранее доставленная работа, не новый fix этой сессии.",
+      "auditEvidence": [
+        "core/core-full-baseline.txt",
+        "core/published-parity.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/tests/test_registry_packument_identity.py",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/registry_candidate_diagnostics.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R03",
+      "requirement": "Единая таблица offline/cache-only/mirror-only операций и установленные сетевые controls.\n§5 Режимы offline/cache/mirror",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Раздельные policies уже есть, но D01/N01 нарушают единство; main D05 сохраняет signed local lookup.",
+      "auditPublished": "6 installed cache cases подтвердили local found/invalid rejection/explicit disable и mirror semantics. Полные metadata/tarball/redirect/native audit policy controls не закрыты.",
+      "acceptance": "Согласовать разрешённые источники для каждой операции и typed blocked/UNKNOWN. Закрывать вместе D01/D05/N01; network flags не объявлять OS sandbox для scripts.",
+      "auditEvidence": [
+        "playground/receipts/d05-installed-cache.json",
+        "mcp/native-audit-privacy-published.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/host_evidence_policy.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R04",
+      "requirement": "Подписанный freshness-контракт knowledge с возрастом/сроком действия и явным offline stale.\n§6 Подписи freshness и UNKNOWN",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Signed indexes не содержат issuedAt/expiresAt; локальный antirollback по schema существует. Диагностика честно NOT_TIME_BOUNDED.",
+      "auditPublished": "Live rev 67 подписи/480 shards валидны. Новый профиль без истории не доказывает максимальную свежесть корпуса. OSV expiry — отдельный контракт.",
+      "acceptance": "Определить signed timestamp/max-age и cross-edition rollover; offline stale сохраняет данные с явным статусом. Negative replay/expiry/clock/rotation controls. 2–4 дня; не объявлять установленный exploit.",
+      "auditEvidence": [
+        "playground/receipts/live-knowledge.json",
+        "mcp/main-inspection.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/shared_records_v2.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R05",
+      "requirement": "Сохранить различие plan/candidate/apply/current/historical/client-report полномочий.\n§5 Границы verification/apply/rollback",
+      "auditStatus": "FIXED_AND_RELEASED",
+      "auditMain": "Отдельные grants и readers; 40 PASS/1 native-only SKIP в новой целевой authority серии. Client report не создаёт host authority.",
+      "auditPublished": "Выборочная parity подтверждает поставку goal/history/grant модулей. Исторический PASS не считается current execution grant.",
+      "acceptance": "Узкая граница authority подтверждена и сохраняется. Это не полная qualification произвольного apply/rollback: D02/D03 и новые campaign сценарии отдельно.",
+      "auditEvidence": [
+        "mcp/authority-main-tests.log",
+        "core/P01-P06-published-parity.json",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/docs/GOAL_EXECUTION_SUPPORT.md"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R06",
+      "requirement": "Сохранять failed runs/receipts и не переписывать историю следующим успешным повтором.\n§4 Issue53; §7 M03",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "PR 52 добавил retention diagnostics; original #53 failure receipt отсутствует. Исходный run/issue сохранены.",
+      "auditPublished": "Поздний Windows artifact проверен в исходном аудите; он не объясняет failure и не является full acceptance. Нового native replay нет.",
+      "acceptance": "Bounded reason/identity receipts для каждого failure вне measured project; explicit lineage оригинал→повтор; не закрывать #53 без классификации. Включено в Q01/M03.",
+      "auditEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/issues/53",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/.github/workflows/ci.yml",
+        "original/mcp-audit/"
+      ],
+      "implementation": "Digest-only out-of-project identity diagnosis in Core #30/MCP #58. Original failed receipt remains missing.",
+      "verification": null,
+      "merge": "Diagnostic supplements only: Core 4be444b200174127c8d67dd1bcdd3452eda134dd; MCP 44a2eb64fca7df6337ac9928691d6e23a21beefc",
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-core/pull/30",
+        "https://github.com/levencode-labs/deploom-mcp/pull/58",
+        "https://github.com/levencode-labs/deploom-mcp/issues/53",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46243956429/job/141286776774"
+      ]
+    },
+    {
+      "id": "R07",
+      "requirement": "Детерминированный knowledge pipeline без paid AI API и сохранение уже выполненных immutable-source/git-batch оптимизаций.\n§6 Пополнение без paid AI",
+      "auditStatus": "FIXED_AND_RELEASED",
+      "auditMain": "Explicit review ledger и annotate_corpus проверяют exact retained Git inputs/ancestry; immutable reads memoized и git cat-file batch уже есть.",
+      "auditPublished": "Заново восстановлен v3 source digest 1ce0090f…8992; совпал с live signed index. 480 retained shards проверены против свежих signed indexes.",
+      "acceptance": "Не предлагать memoization/git batching повторно. Следующая ценность — K01/K02/typed recipes; local model text остаётся черновиком, не доказательством.",
+      "auditEvidence": [
+        "playground/receipts/live-knowledge.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/cache/evidence_scopes.py",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R08",
+      "requirement": "Сохранить уже реализованные cache/batching/parallel hashing оптимизации и не выдавать их за новый план.\n§8 Что уже оптимизировано",
+      "auditStatus": "FIXED_AND_RELEASED",
+      "auditMain": "Durable metadata cache, registry/context isolation, ETag/TTL/leases, 4 public workers, glob pruning, semver batching, bounded source hashing уже существуют.",
+      "auditPublished": "Core 153 files паритетны wheel; MCP single parser batch/SQLite reuse присутствуют. Старые и новые suite controls сохранены.",
+      "acceptance": "Исключить повторную реализацию. Новые O01–O04 требуют отдельного baseline/profiling. Нет доказанной экономии модели или whole-route speedup.",
+      "auditEvidence": [
+        "core/published-parity.json",
+        "mcp/main-published-code-identity.json",
+        "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/registry_metadata_cache.py",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/migration_usage.py"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R09",
+      "requirement": "Typed affected symbols/config keys и совместимость нескольких patches/порядка связанных пакетов.\n§6 Риски рекомендаций",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Stage C сохраняет semantic UNKNOWN; exact version match сам по себе не доказывает используемый API. Общий conflict checker текстовых actions не подтверждён.",
+      "auditPublished": "Signed corpus содержит 4 текстовых codemod cards без executable typed selectors. Hand-written AST и pinned ESLint recipe уже имеются.",
+      "acceptance": "Typed selectors/keys, overlapping patch conflicts до apply и доказанный порядок related packages. Вместе M02/P05, без дополнительной дублирующей оценки.",
+      "auditEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/knowledge_recommendations.py",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/workspace_migration_card.py",
+        "playground/receipts/section6-families.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R10",
+      "requirement": "React: предложенное расширение доказательств конкретных контекстов.\n§6 Семейства",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "У react 4 из 4 записей — fixture-behavior. Существуют coupled/browser receipts. CJS namespace пропускается; дополнительная SSR/hydration и React/DOM/types квалификация не завершена.",
+      "auditPublished": "Свежие signed indexes rev 67 и retained shard hashes совпали. Эти counts описывают evidence level, не полноту перечисленных новых пользовательских сценариев.",
+      "acceptance": "CJS controls, SSR/hydration, coupled React/DOM/types fixture с baseline/failure/repair. Общая очередь K01/M02/P05; оценки не суммировать повторно.",
+      "auditEvidence": [
+        "playground/receipts/section6-families.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R11",
+      "requirement": "TypeScript: предложенное расширение доказательств конкретных контекстов.\n§6 Семейства",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Корпус main неизменен: 21 запись (19 typecheck, 1 behavior, 1 metadata). Уже есть Stage B workspace/reference/declaration cases. Дополнительные выбранные bundler combinations не получили новой квалификации.",
+      "auditPublished": "Свежие signed indexes rev 67 и retained shard hashes совпали. Эти counts описывают evidence level, не полноту перечисленных новых пользовательских сценариев.",
+      "acceptance": "Выбрать exact transition и retained fixtures для project references, declaration emit и bundler; проверить причинный failure/repair. Общая очередь K01/M02/P05; оценки не суммировать повторно.",
+      "auditEvidence": [
+        "playground/receipts/section6-families.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R12",
+      "requirement": "Tailwind и Zod: предложенное расширение доказательств конкретных контекстов.\n§6 Семейства",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "По 4 fixture-behavior записи у Tailwind и Zod. Уже есть PostCSS/utility и manager controls; расширенный набор framework и отрицательных applicability сценариев остаётся отдельной работой.",
+      "auditPublished": "Свежие signed indexes rev 67 и retained shard hashes совпали. Эти counts описывают evidence level, не полноту перечисленных новых пользовательских сценариев.",
+      "acceptance": "Framework fixtures и неподходящие context/entrypoint controls на выбранных exact transitions. Общая очередь K01/M02/P05; оценки не суммировать повторно.",
+      "auditEvidence": [
+        "playground/receipts/section6-families.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R13",
+      "requirement": "Vite и Vitest: предложенное расширение доказательств конкретных контекстов.\n§6 Семейства",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Корпус main неизменен. Vite 15: 5 behavior + 10 metadata; Vitest 14: 2 behavior + 1 typecheck + 1 module + 10 metadata. Исходный Stage B Vite/Vue peer/browser backlog остаётся в issue 156; новая целевая волна не доставлена.",
+      "auditPublished": "Свежие signed indexes rev 67 и retained shard hashes совпали. Эти counts описывают evidence level, не полноту перечисленных новых пользовательских сценариев.",
+      "acceptance": "Plugin/config/module compatibility, Vitest pools/browser, peer-coupled frozen fixtures. Сохранить уже имеющиеся Stage B legs. Общая очередь K01/M02/P05; оценки не суммировать повторно.",
+      "auditEvidence": [
+        "playground/receipts/section6-families.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R14",
+      "requirement": "Next: предложенное расширение доказательств конкретных контекстов.\n§6 Семейства",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Корпус main неизменен. 6: 3 behavior + 3 metadata. Расширенные SSR/client boundaries и реальные browser checks для следующей волны отдельно не квалифицированы.",
+      "auditPublished": "Свежие signed indexes rev 67 и retained shard hashes совпали. Эти counts описывают evidence level, не полноту перечисленных новых пользовательских сценариев.",
+      "acceptance": "Публичный exact fixture с SSR/client split и реальными browser assertions; retained original+repair checks. Общая очередь K01/M02/P05; оценки не суммировать повторно.",
+      "auditEvidence": [
+        "playground/receipts/section6-families.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R15",
+      "requirement": "ESLint: предложенное расширение доказательств конкретных контекстов.\n§6 Семейства",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Корпус main неизменен. 9: 2 behavior + 7 metadata. Pinned ESLint recipe уже есть; полный предложенный набор flat config/plugins/parser/lint semantics не переисполнялся.",
+      "auditPublished": "Свежие signed indexes rev 67 и retained shard hashes совпали. Эти counts описывают evidence level, не полноту перечисленных новых пользовательских сценариев.",
+      "acceptance": "Квалифицировать interactions parser/plugins/flat config с неизменной lint семантикой, donor recipe не заменяет recipient probe. Общая очередь K01/M02/P05; оценки не суммировать повторно.",
+      "auditEvidence": [
+        "playground/receipts/section6-families.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R16",
+      "requirement": "Express и Prisma: предложенное расширение доказательств конкретных контекстов.\n§6 Семейства",
+      "auditStatus": "PARTIALLY_IMPLEMENTED",
+      "auditMain": "Корпус main неизменен. Express 2: 1 behavior + 1 metadata; Prisma 4: 1 behavior + 3 metadata. Расширенные routing/error, generated clients и DB migrations не получили новой отдельной qualification в этой сессии.",
+      "auditPublished": "Свежие signed indexes rev 67 и retained shard hashes совпали. Эти counts описывают evidence level, не полноту перечисленных новых пользовательских сценариев.",
+      "acceptance": "Изолированные публичные routing/error и generated-client/migration fixtures; проверять реальные effects в заданном профиле. Общая очередь K01/M02/P05; оценки не суммировать повторно.",
+      "auditEvidence": [
+        "playground/receipts/section6-families.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "R17",
+      "requirement": "Кандидаты @nestjs/core, @tailwindcss/vite, @tanstack/react-router; отбор по открытым fixtures/реальным запросам.\n§6 Отсутствующие кандидаты",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Полный parsed corpus подтверждает отсутствие всех трёх packages. Пополнение после аудита не появилось.",
+      "auditPublished": "Live signed rev 67 содержит тот же corpus; отсутствие card не означает отсутствие риска или несовместимость пакета.",
+      "acceptance": "Перед добавлением определить пользовательские задачи/fixtures. Не выбирать только по downloads и не смешивать массовое расширение корпуса с reliability release.",
+      "auditEvidence": [
+        "playground/receipts/section6-families.json",
+        "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json"
+      ],
+      "implementation": null,
+      "verification": null,
+      "merge": null,
+      "publication": null,
+      "installed": null,
+      "profiles": [],
+      "changeEvidence": []
+    },
+    {
+      "id": "N01",
+      "requirement": "Новая подтверждённая ветка D01: native audit игнорирует PRIVATE_SCOPES даже в канонической форме.\nНовая находка",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Реальный audit_dependencies→audit_worker.execute→Runner.run выбирает публичный npm registry при @company в lock и PRIVATE_SCOPES=@company без scoped npmrc. guardInstalled=false.",
+      "auditPublished": "То же на установленном MCP 0.2.34. Последний native вызов перехвачен: 0 native commands/0 network. Scoped npmrc, cache-only и approved-mirror controls различают ветки.",
+      "acceptance": "Policy admission полного inventory перед native audit; canonical parser D01 сам недостаточен. Сохранить approved mirror/redirect/no-public-fallback controls. Включить в D01 перед GO.",
+      "auditEvidence": [
+        "mcp/native-audit-privacy-main.json",
+        "mcp/native-audit-privacy-published.json",
+        "mcp/probe_native_audit_privacy.py",
+        "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/audit_worker.py"
+      ],
+      "implementation": "Native dispatch preflight checks the configured private scopes, inventory and effective registry.",
+      "verification": "MCP #56 accepted updated main with audit-native, proxy-osv-live and full CI green. Prior candidate exercised synthetic private dependencies in native npm against the permitted TLS mirror on Windows and Linux. Ordinary released CLI qualification remains pending.",
+      "merge": "Core 7365cc3256653e7268bfbaee71be1f54a33c9a07; MCP a6089a4d20c72f8da391923e57f3d2400bcd8f09",
+      "publication": null,
+      "installed": null,
+      "profiles": [
+        "Windows Python 3.13.17, Node 24.18.0, npm 11.16.0"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/pull/56"
+      ]
+    },
+    {
+      "id": "N02",
+      "requirement": "Новая находка Playground: single-source refresh failure стирает уже известный HIGH из результата.\nНовая находка",
+      "auditStatus": "STILL_OPEN",
+      "auditMain": "Local/private hosted origin: fresh HIGH→expiry→refresh error приводит к UNKNOWN entries=[]/потере provenance; ранний throw при sources.length===1.",
+      "auditPublished": "JS совпадает с GitHub Pages. Profile-local VM repro; официальный двухисточниковый контроль сохраняет HIGH при UNKNOWN/expired. Это не false-clean и не дефект текущего official two-source control.",
+      "acceptance": "Сохранить last-known findings/provenance со stale UNKNOWN при bounded refresh failure во всех profiles. Регрессия single-source плюс existing two-source control, вместе D09.",
+      "auditEvidence": [
+        "playground/receipts/d09-and-stale.json",
+        "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/docs/hosted-audit.js",
+        "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/docs/tree-advisories.js"
+      ],
+      "implementation": "Bounded source retrieval, compressed/expanded limits, finite refresh/fallback and stale finding retention in Playground draft.",
+      "verification": "Complete premerge run 46285295298 on Windows and Ubuntu, 95 Node tests, 2 Python, 13 named standalone CJS, nested webpack; Chrome archive transport, actual two-host behavior and synthetic retained stale HIGH recorded in past run 46284077850. Main regression run 46285683020.",
+      "merge": "c1ca006645551d44c0a2c5fbe4bb43f7d319c380",
+      "publication": "GitHub Pages deployment 46285682659 succeeded for c1ca006645551d44c0a2c5fbe4bb43f7d319c380; public Pages redeployed for efe61369c3c564e0a4d5ceae0356c1f045e425ac via 46286890104.",
+      "installed": "Native Chrome normal Pages load: exact delivered script SHA-256 verified, 235497 fresh advisory rows, known lodash@4.17.20 GHSA found (see hostedReadback).",
+      "profiles": [],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-playground/pull/13",
+        "https://github.com/levencode-labs/deploom-playground/pull/14",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46282234195",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46281387232"
+      ]
+    },
+    {
+      "id": "N03",
+      "requirement": "Новая гипотеза оптимизации Playground: bounded Worker для OSV decode/parse/validation.\nНовая гипотеза",
+      "auditStatus": "NOT_VERIFIED",
+      "auditMain": "Production load разбирает большой JSON и валидирует packages в основном JS потоке. 3 Node 24 VM прогона: JSON.parse 636–989 ms; max 1 ms-timer gaps 896–1402 ms.",
+      "auditPublished": "Опубликованные JS совпадают с main. Замер выполнен на retained gzip в Node, не в browser UI. Выигрыш Worker и browser responsiveness NOT_VERIFIED.",
+      "acceptance": "Сначала D09 caps/cancellation; затем браузерный Long Tasks/input latency/RSS baseline и bounded Worker prototype с прежними shape/date/stale/UNKNOWN controls. Оценка 2–4 дня spike; эффект не обещан.",
+      "auditEvidence": [
+        "playground/receipts/playground-parse-proxy.json",
+        "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/docs/hosted-audit.js"
+      ],
+      "implementation": "Retain the validated OSV index in a bounded Worker and return compact queried findings. Preempt aborted batches; apply freshness when publishing, retain positive per-lock observations after loss/offline and invalidate on new edition.",
+      "verification": "Native Chromium on Windows, five paired runs and one stale pair; median of click p95: 367.0 to 6.7 ms. Cold 521.6 to 510.6 ms; warm 26.4 to 26.6 ms; renderer peak 393.7 to 381.5 MiB. Initially cloning whole index was worse and rejected. CI on both OS plus dedicated Chromium cases: final expiry while waiting for catalog and after Worker response, queued cancellation at 30000 rows, stale known HIGH after Worker death and scope reset. Final main regression suite 46290183244 and Pages deployment 46290183087 succeeded on exact 0c5d1a05163a5d6a053e3f8b37a97dc28b4da156.",
+      "merge": "Playground 0c5d1a05163a5d6a053e3f8b37a97dc28b4da156",
+      "publication": "GitHub Pages deployment 46290183087 for 0c5d1a05",
+      "installed": "Ordinary Chrome 158.0.8127.37, one live Worker, asset blob 76507fc4e8cb54c65859d3db5f5aeb5fa815408a, SHA-256 19cc8606ccf2a0e963205ae065474c07057b15094f0619fa714d8f6c0870895a. Public archive returned HTTP 200. Fresh lodash@4.17.20 returned GHSA-35jh-r3h4-6jhm and three additional advisories.",
+      "profiles": [
+        "Windows x64 Chrome 158.0.8127.37",
+        "GitHub Chromium Ubuntu/Windows"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-playground/pull/17",
+        "https://github.com/levencode-labs/deploom-playground/blob/bac08aec955546e67e8eed366eeeca9365f16754/tools/osv-worker-benchmark.md"
+      ]
+    }
+  ],
+  "releaseDecision": "NO_GO",
+  "pullRequests": [
+    {
+      "repo": "core",
+      "num": 27,
+      "pr": "https://github.com/levencode-labs/deploom-core/pull/27",
+      "head": "ffba7a0943b67186b3a5e625c7c2d6147169fbb6",
+      "merged": "39e608637b75f592359b072f579133f1fd412b1e",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46287409844",
+          "name": "headless-core-ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "core",
+      "num": 28,
+      "pr": "https://github.com/levencode-labs/deploom-core/pull/28",
+      "head": "f3f17572b585203f917c7a8efa7ff04f45165f11",
+      "merged": "b1eece610f655a3b370681b4bf2d676f25bab283",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46282179821",
+          "name": "headless-core-ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "core",
+      "num": 29,
+      "pr": "https://github.com/levencode-labs/deploom-core/pull/29",
+      "head": "81d3ce78193db0f2bb1bc54dd00ca8b1725c7925",
+      "merged": "7365cc3256653e7268bfbaee71be1f54a33c9a07",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46283470896",
+          "name": "headless-core-ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "core",
+      "num": 30,
+      "pr": "https://github.com/levencode-labs/deploom-core/pull/30",
+      "head": "0ef91a79af22be7009be407f3d9a1ed55c163694",
+      "merged": "4be444b200174127c8d67dd1bcdd3452eda134dd",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46285244192",
+          "name": "headless-core-ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "core",
+      "num": 31,
+      "pr": "https://github.com/levencode-labs/deploom-core/pull/31",
+      "head": "aaa08e6d7af3d26762f2eb1ace2ffa090ea72483",
+      "merged": "c0da6ec72fd3a8868c6bc14a167101a31f068890",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46280742744",
+          "name": "headless-core-ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 54,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/54",
+      "head": "6a1941caabd46076ad80276b6c4a44c60ea8f66e",
+      "merged": "8c096d42b56b34552389a232d8ce2ba401a0b467",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46287614158",
+          "name": "proxy-osv-live",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46287614108",
+          "name": "ci",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46287614139",
+          "name": "audit-native",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 55,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/55",
+      "head": "a8d080172c834528658c10d0348c38034d2f9c84",
+      "merged": "63b11ffda5f3a41b508fc3eab0f178dfe8f522da",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282934029",
+          "name": "proxy-osv-live",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282934120",
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282934014",
+          "name": "audit-native",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282934141",
+          "name": "ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 56,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/56",
+      "head": "ef1b6d3bc65c45311233224a8780e7d5c615595e",
+      "merged": "a6089a4d20c72f8da391923e57f3d2400bcd8f09",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46284888189",
+          "name": "proxy-osv-live",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46284888213",
+          "name": "audit-native",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46284888164",
+          "name": "ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 57,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/57",
+      "head": "e4390dc497798c5db0f3d19bafee7f8dc83ad531",
+      "merged": "33ae6b0f608364d6144de70f29165b655f23b135",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46278547407",
+          "name": "audit-native",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46278547372",
+          "name": "ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 58,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/58",
+      "head": "86a725b855952a19342dcc71bdbcf05a721bbbae",
+      "merged": "44a2eb64fca7df6337ac9928691d6e23a21beefc",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46286690950",
+          "name": "audit-native",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46286690956",
+          "name": "ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 60,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/60",
+      "head": "47f931c82cf40b38e505590d705d2eb903078da9",
+      "merged": "e8bacd16d42d69ca7f7e39bd12f517d6c82ba0af",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46285724964",
+          "name": "proxy-osv-live",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46285724959",
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46285724770",
+          "name": "audit-native",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46285724783",
+          "name": "ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "playground",
+      "num": 13,
+      "pr": "https://github.com/levencode-labs/deploom-playground/pull/13",
+      "head": "4d32fb11f6bda617a826729cd6cc97a9a3359543",
+      "merged": "c1ca006645551d44c0a2c5fbe4bb43f7d319c380",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-playground/actions/runs/46285295298",
+          "name": "Playground regression",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "core",
+      "num": 33,
+      "pr": "https://github.com/levencode-labs/deploom-core/pull/33",
+      "head": "72898dfa2c841fa0a44749eaffbb115333aae25d",
+      "merged": "2c5008934d8f3910c2a5119fbaa346b2a138feb3",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46285954608",
+          "name": "headless-core-ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 61,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/61",
+      "head": "33be307656aee292e34d221afec4f3823c2e6490",
+      "merged": "de54632efde2d568160f50f0d94078883d387a8d",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46288738492",
+          "name": "ci",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46288738486",
+          "name": "audit-native",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "npm",
+      "num": 160,
+      "pr": "https://github.com/levencode-labs/deploom-npm/pull/160",
+      "head": "f95d862bcebf087459358d1aeace5cb202722121",
+      "merged": "f347055ce49c8a1adf591880655f3e7aba3a37f2",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46284349512",
+          "name": "Stage A installed release qualification",
+          "status": "skipped"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46284349440",
+          "name": "Scan release sources",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46284349451",
+          "name": "Public data checks",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46284323878",
+          "name": "Public data checks",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "playground",
+      "num": 16,
+      "pr": "https://github.com/levencode-labs/deploom-playground/pull/16",
+      "head": "806982163c3939cf65ed9e60787b813556178606",
+      "merged": "efe61369c3c564e0a4d5ceae0356c1f045e425ac",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-playground/actions/runs/46286605949",
+          "name": "Playground regression",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "npm",
+      "num": 161,
+      "pr": "https://github.com/levencode-labs/deploom-npm/pull/161",
+      "head": "29c660f121bd7c20d8de5132155aac96a2e26249",
+      "merged": "720b0cd1d811b86fc57bb5ce30062844f02b8558",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46288738052",
+          "name": "Stage A installed release qualification",
+          "status": "skipped"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46288738081",
+          "name": "Public data checks",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46288738049",
+          "name": "Scan release sources",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46288738021",
+          "name": "Peer migration receipts",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46288738106",
+          "name": "Migration fixtures",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46288733144",
+          "name": "Public data checks",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "core",
+      "num": 34,
+      "pr": "https://github.com/levencode-labs/deploom-core/pull/34",
+      "head": "cc258619094ea90b5785e476e5553d3fbf826916",
+      "merged": "ce9c95886b936c48373ae3e9dfb6f262accde947",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46288755845",
+          "name": "headless-core-ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 62,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/62",
+      "head": "f0ae15c4c178495b28f194695a558444de8fbf72",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46291053225",
+          "name": "ci",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46291053262",
+          "name": "audit-native",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46291053158",
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46291053232",
+          "name": "proxy-osv-live",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 63,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/63",
+      "head": "43c9524b804a05594e0f445472f00bbcc6652146",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46289531379",
+          "name": "audit-native",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46289531362",
+          "name": "proxy-osv-live",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46289531307",
+          "name": "ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 64,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/64",
+      "head": "a3ea0357a610565652e5edccf9ac8ad01f353f7f",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46290901521",
+          "name": "ci",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46290901402",
+          "name": "audit-native",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46290901372",
+          "name": "proxy-osv-live",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46290901342",
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "in_progress"
+        }
+      ]
+    },
+    {
+      "repo": "npm",
+      "num": 162,
+      "pr": "https://github.com/levencode-labs/deploom-npm/pull/162",
+      "head": "a30bcf5d05bb434df8c3c5caad89cdabd441b005",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46290600328",
+          "name": "Stage A installed release qualification",
+          "status": "skipped"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46290600319",
+          "name": "Public data checks",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46290600320",
+          "name": "Scan release sources",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46290593995",
+          "name": "Public data checks",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "playground",
+      "num": 17,
+      "pr": "https://github.com/levencode-labs/deploom-playground/pull/17",
+      "head": "bac08aec955546e67e8eed366eeeca9365f16754",
+      "merged": "0c5d1a05163a5d6a053e3f8b37a97dc28b4da156",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-playground/actions/runs/46289638265",
+          "name": "Playground regression",
+          "status": "success"
+        }
+      ]
+    }
+  ],
+  "nextActions": [
+    "Original Windows #53 failed receipt remains unavailable; retain UNKNOWN and open issue. Qualify exact corrective source chain and all four CLI archives.",
+    "Finish K01 source annotation and signed freshness plus projections; do not publish unsafe or unqualified revisions.",
+    "M01 exact source reconstruction, installed legacy parity; continue recipe/manager/client/optimization and experiment work."
+  ],
+  "enforcementControls": {
+    "core": {
+      "rule": 28332559,
+      "missing": "9c68560a1bb2ba5f1d28709af4bbb69d8358df5d",
+      "failed": "b18ea642f89de2a40b7883821245a64ef47f2321",
+      "greenBehind": "8e2e211c1d97e74ea3d69fb795b8d54056f073db",
+      "failedRun": 46281460954,
+      "greenRun": 46281805823
+    },
+    "mcp": {
+      "rule": 28341197,
+      "missing": "d843614d644ceb01406a036eb4a416298ab862c1",
+      "failed": "ac40ed024c30685dd7c68145630b49bd6b25fc50",
+      "greenCurrent": "05973bd78b0e78061e05884b8422674a7a7de747",
+      "failedRun": 46281454716,
+      "greenRun": 46281796719,
+      "greenBehind": "05973bd78b0e78061e05884b8422674a7a7de747"
+    },
+    "playground": {
+      "rule": 28342255,
+      "failedRun": 46281387232,
+      "positiveRun": 46285295298,
+      "positiveMerge": "c1ca006645551d44c0a2c5fbe4bb43f7d319c380"
+    },
+    "tags": {
+      "core": 28341887,
+      "mcp": 28341902,
+      "pattern": "refs/tags/v*",
+      "enforcement": "active",
+      "negativeControl": {
+        "ref": "refs/tags/v-audit-nov29-tag-rule-1649",
+        "releaseWorkflowTriggered": false,
+        "update": "GH013 Cannot update this protected ref.",
+        "delete": "GH013 Cannot delete this tag",
+        "readback": {
+          "core": "4be444b200174127c8d67dd1bcdd3452eda134dd",
+          "mcp": "a6089a4d20c72f8da391923e57f3d2400bcd8f09"
+        },
+        "commands": [
+          "git ls-remote <repo> <control-ref>",
+          "git push --force-with-lease=<control-ref>:<expected-sha> <repo> <parent-sha>:<control-ref>",
+          "git push --force-with-lease=<control-ref>:<expected-sha> <repo> :<control-ref>",
+          "git ls-remote <repo> <control-ref>"
+        ]
+      }
+    }
+  },
+  "hostedReadback": {
+    "page": "https://levencode-labs.github.io/deploom-playground/tree.html?lang=en",
+    "chrome": "158.0.8127.37",
+    "scriptSha256": "3560533fbcf26c6a3acbda79144bbffb1d705d9e9acd977783655a8a63c56080",
+    "archives": [
+      [
+        200,
+        "https://raw.githubusercontent.com/levencode-labs/deploom-playground/osv-data/osv-npm-v1.json.gz"
+      ]
+    ],
+    "rows": 235497,
+    "published": 1795829623,
+    "expires": 1796434423,
+    "fresh": true,
+    "query": "lodash@4.17.20",
+    "state": "found",
+    "ids": [
+      "GHSA-29mw-wpgm-hmr9",
+      "GHSA-35jh-r3h4-6jhm",
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ]
+  },
+  "addedFindings": [
+    {
+      "id": "G02-F01",
+      "observation": "Main Chromium smoke sometimes took a snapshot before completing all archive requests.",
+      "before": {
+        "sha": "c1ca006645551d44c0a2c5fbe4bb43f7d319c380",
+        "job": 141417659948,
+        "actual": "pending is not valid JSON"
+      },
+      "after": {
+        "pull": 16,
+        "sha": "efe61369c3c564e0a4d5ceae0356c1f045e425ac",
+        "run": 46286890442,
+        "result": "success"
+      },
+      "contract": "Same six archive profiles, expected Range/encoding, finding and fallback counts; bounded wait for browser completion."
+    }
+  ],
+  "candidates": {
+    "core": {
+      "version": "0.1.23",
+      "merge": "ce9c95886b936c48373ae3e9dfb6f262accde947",
+      "mainRun": 46289251861,
+      "tag": null
+    },
+    "mcp": {
+      "version": "0.2.35",
+      "pr": 64,
+      "head": "a3ea0357a610565652e5edccf9ac8ad01f353f7f",
+      "corePin": "ce9c95886b936c48373ae3e9dfb6f262accde947",
+      "tag": null,
+      "verification": "Prior candidate failed the unchanged installed provenance tests on four version/OS lanes due to a stale synthetic wheel version; aligned synthetic distribution and manifest with imported MCP version. All 7 runtime provenance tests passed on native Windows Python 3.13.17. Candidate CI 46290901521 pending at checkpoint."
+    },
+    "cli": {
+      "published": "0.2.31",
+      "candidate": "NOT_YET_PACKAGED"
+    },
+    "knowledge": {
+      "liveRevision": 67,
+      "count": 1530,
+      "v3IndexSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972"
+    }
+  },
+  "corporateHandoff": {
+    "status": "PENDING_FULL_PUBLIC_ACCEPTANCE",
+    "deliverable": "Short agent prompt for corporate npm and knowledge, after all six public stages reach acceptance. Include exact public release SHAs and digests, port order, private mirror and offline checks, trust, installation, recovery, rollback and publication readback.",
+    "scope": "No corporate GitLab changes in the public remediation."
+  }
+}
