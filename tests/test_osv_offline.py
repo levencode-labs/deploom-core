@@ -263,7 +263,8 @@ class OfflineEvidenceTests(unittest.TestCase):
         version = "1.0.0"
         client = core.LiveDataClient(registry, timeout=2, batch_size=8, sleep_sec=0)
         self.addCleanup(client.session.close)
-        client.npm_cache[name] = {"name": name, "versions": {version: {"name": name, "version": version,
+        client.session.headers["Authorization"] = "fixture-a"
+        packument = {"name": name, "versions": {version: {"name": name, "version": version,
             "dist": {"tarball": registry + "/@team/sample/-/sample-1.0.0.tgz"}}}}
         client.session.post = MagicMock()
         response = client.session.post.return_value.__enter__.return_value
@@ -271,13 +272,29 @@ class OfflineEvidenceTests(unittest.TestCase):
         response.iter_content.return_value = [b"{}"]
         env = {"DEPLOOM_DRAFT_OSV_DIR": str(self.root), "DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE": "1",
                "DEPLOOM_DRAFT_REGISTRY_ADVISORY_SOURCE": registry, "DEPLOOM_DRAFT_CORPORATE_ADVISORY_SOURCE": registry,
-               "DEPLOOM_DRAFT_PRIVATE_SCOPES": "@team"}
-        with patch.dict(os.environ, env):
+               "DEPLOOM_DRAFT_PRIVATE_SCOPES": "@team",
+               "DEPLOOM_DRAFT_PRIVATE_METADATA_REGISTRY": registry}
+        with patch.dict(os.environ, env), patch.object(client.session, "get") as get, patch.object(
+                client.session, "send", side_effect=AssertionError("unexpected network")), patch.object(
+                client, "_bounded_json", return_value=packument):
+            client.allow_registry_metadata_redirects = False
+            get.return_value.status_code = 200
+            get.return_value.headers = {}
+            self.assertEqual(client.fetch_npm_metadata(name), packument)
+            self.assertIsInstance(client.npm_cache[name], core.ValidatedRegistryPackument)
             diagnostics = {}
             self.assertEqual(client.query_osv_versions(name, [version, "2.0.0"], diagnostics=diagnostics), {version: []})
             self.assertEqual(diagnostics[version]["source"], "REGISTRY_BULK_ADVISORY")
             self.assertEqual(diagnostics[version]["findingCount"], 0)
             self.assertEqual(diagnostics["2.0.0"]["registryReason"], "COVERAGE_UNCONFIRMED")
+            client.session.headers["Authorization"] = "fixture-b"
+            pair = (name, version)
+            evidence = client.query_registry_advisory_evidence([pair], registry)[pair]
+            self.assertEqual((evidence.status, evidence.reason), ("UNKNOWN", "COVERAGE_UNCONFIRMED"))
+            get.assert_called_once()
+            self.assertEqual(client.fetch_npm_metadata(name), packument)
+            evidence = client.query_registry_advisory_evidence([pair], registry)[pair]
+            self.assertEqual(evidence.status, "NO_REPORTED_ADVISORIES")
             response.status_code = 503
             with self.assertRaises(core.VulnerabilityEvidenceUnavailable):
                 client.query_osv_versions(name, [version])

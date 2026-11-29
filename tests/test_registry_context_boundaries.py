@@ -7,6 +7,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import urlsplit
+
+import requests
+
 import dependency_live_roadmap_generator as roadmap
 from registry_metadata_cache import load_packument, store_packument
 
@@ -69,7 +72,58 @@ class RegistryContextBoundaryTests(unittest.TestCase):
             fetch.assert_not_called()
         self.assertEqual(client.npm_cache, {"previous": {"name": "previous"}})
 
-    def test_authenticated_fetch_and_parallel_prefetch_keep_the_callers_view(self):
+    def test_prefetch_preserves_response_cache_policy_and_404_reusability(self):
+        for headers, status, authenticated, retained, reusable in (
+            ({}, 200, False, True, True),
+            ({}, 404, False, True, True),
+            ({"Cache-Control": "private"}, 200, False, False, False),
+            ({"Cache-Control": "no-store"}, 200, False, False, False),
+            ({"Cache-Control": "no-store"}, 404, False, False, False),
+            ({"Cache-Control": "no-cache"}, 200, False, False, False),
+            ({"Vary": "*"}, 200, False, False, False),
+            ({"Set-Cookie": "fixture=private"}, 200, False, False, False),
+            ({"Cache-Control": "private"}, 200, True, True, False),
+            ({"Cache-Control": "private, no-store"}, 200, True, False, False),
+            ({"Cache-Control": "private, no-store"}, 404, True, False, False),
+        ):
+            for workers in (1, 2):
+                with self.subTest(headers=headers, status=status, authenticated=authenticated, workers=workers):
+                    registry = "https://fixture.invalid/npm"
+                    names = ("sample", "other")
+                    client = roadmap.LiveDataClient(registry, timeout=2, batch_size=10, sleep_sec=0)
+                    self.addCleanup(client.session.close)
+                    if authenticated:
+                        client.session.headers["Authorization"] = "fixture-a"
+                    calls = []
+
+                    def get(session, url, **kwargs):
+                        name = url.rsplit("/", 1)[1]
+                        calls.append((session, name))
+                        response = requests.Response()
+                        response.status_code = status
+                        response.url = url
+                        response.headers.update(headers)
+                        response._content = json.dumps({"name": name, "versions": {"1.0.0": {}}}).encode()
+                        response._content_consumed = True
+                        return response
+
+                    with patch.object(requests.Session, "get", get), patch.object(
+                            requests.Session, "send", side_effect=AssertionError("unexpected network")):
+                        roadmap._prefetch_registry_metadata(
+                            client, [(name, "runtime", "1.0.0") for name in names], max_workers=workers,
+                        )
+                        self.assertEqual({name for _, name in calls}, set(names))
+                        self.assertEqual(set(client.npm_cache), set(names) if retained else set())
+                        if authenticated:
+                            self.assertCountEqual(calls, [(client.session, name) for name in names])
+                        calls.clear()
+                        for name in names:
+                            metadata, result_reusable = client._fetch_npm_metadata_result(name)
+                            self.assertEqual(result_reusable, reusable)
+                            self.assertEqual(metadata and metadata["name"], name if status == 200 else None)
+                        self.assertCountEqual(calls, [] if retained else [(client.session, name) for name in names])
+
+    def test_authenticated_fetch_and_prefetch_keep_the_callers_view(self):
         principals = []
         request_paths = []
         class Handler(BaseHTTPRequestHandler):
@@ -94,7 +148,10 @@ class RegistryContextBoundaryTests(unittest.TestCase):
                 self.assertEqual(client.fetch_npm_metadata('a')['dist-tags']['latest'], '1.0.0')
                 client.session.headers['Authorization'] = 'fixture-b'
                 self.assertEqual(client.fetch_npm_metadata('a')['dist-tags']['latest'], '2.0.0')
-                roadmap._prefetch_registry_metadata(client, [('b', 'runtime', '^1.0.0'), ('c', 'runtime', '^1.0.0')], max_workers=2)
+                with patch.object(roadmap, "_registry_prefetch_client", side_effect=AssertionError("private worker")):
+                    roadmap._prefetch_registry_metadata(
+                        client, [('b', 'runtime', '^1.0.0'), ('c', 'runtime', '^1.0.0')], max_workers=2,
+                    )
                 self.assertTrue(all(client.npm_cache[name]['dist-tags']['latest'] == '2.0.0' for name in ('b', 'c')))
                 self.assertEqual(client.npm_cache['b']['name'], 'b')
                 self.assertEqual(request_paths[:2], ['/a?tenant=fixture-tenant'] * 2)

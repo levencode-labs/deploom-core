@@ -3180,13 +3180,18 @@ class LiveDataClient:
                 anonymous = durable and active_context == (context, True)
                 headers = [(k.lower(), v) for hop in hops for k, v in getattr(hop, "headers", {}).items()]
                 cookie_offered = any(key == "set-cookie" for key, _ in headers)
-                shareable = not any(
-                    (key == "vary" and any(token.strip() == "*" for token in value.split(",")))
-                    or (key == "cache-control" and any(
-                        d.strip().partition("=")[0].strip().lower() in {"private", "no-store", "no-cache"}
-                        for d in value.split(",")))
-                    for key, value in headers)
+                cache_controls = {
+                    directive.partition("=")[0].strip().lower()
+                    for key, value in headers if key == "cache-control"
+                    for directive in value.split(",")
+                }
+                retainable = (not cache_controls.intersection({"no-store", "no-cache"})
+                              and not any(key == "vary" and "*" in (token.strip() for token in value.split(","))
+                                          for key, value in headers))
+                shareable = retainable and "private" not in cache_controls
                 reusable = anonymous and shareable and not cookie_offered
+                cacheable = (reusable or (context is not None and not durable and retainable and not cookie_offered
+                                          and active_context == (context, durable)))
                 ephemeral = (isolated and anonymous and shareable and cookie_offered
                              and "public" in {d.strip().lower() for d in response.headers.get("Cache-Control", "").split(",")})
                 status = int(getattr(response, "status_code", 0) or 0)
@@ -3224,16 +3229,14 @@ class LiveDataClient:
                     # A real 404 is a deterministic registry fact. Unlike a
                     # timeout/5xx it is safe to memoize as package absence.
                     response.close()
-                    if not durable or reusable:
+                    if cacheable:
                         self.npm_cache[pkg] = None
                     return None, reusable
                 response.raise_for_status()
                 data = self._bounded_json(response)
                 if direct_public and status == 200 and isinstance(data, dict) and data.get("name") == pkg:
                     data = AdvisoryOnlyPackument(data) if ephemeral else DirectRegistryPackument(data)
-                cacheable = not durable or reusable
-                metadata = self._admit_owned_packument(
-                    pkg, data, context if cacheable and active_context == (context, durable) else None)
+                metadata = self._admit_owned_packument(pkg, data, context if cacheable else None)
                 if cacheable:
                     self.npm_cache[pkg] = metadata
                 if reusable and self.metadata_cache_dir is not None and self.metadata_cache_ttl > 0:
@@ -3308,8 +3311,13 @@ class LiveDataClient:
 
         confirmed = set()
         if not anonymous_public and _corporate_advisory_fallback(self.registry):
+            context, _ = self.metadata_request_context()
             for name, version in permitted:
-                meta = self.npm_cache.get(name) or {}
+                meta = self.npm_cache.get(name)
+                if (context is None or context != self._metadata_request_context
+                        or type(meta) is not ValidatedRegistryPackument
+                        or meta.identity != (self.registry, context, name)):
+                    continue
                 entry = (meta.get("versions") or {}).get(version) or {}
                 if (meta.get("name") == name and entry.get("name") == name and entry.get("version") == version
                         and self.registry_artifact_url_allowed(self.registry_tarball_url(meta, version))):
@@ -5120,17 +5128,21 @@ def _prefetch_registry_metadata(
     if getattr(client, "deadline", None) is not None:
         # Draft prefetches one window at a time in the deadline-aware row loop.
         return {}
-    workers = 1 if context is None else max(1, min(int(max_workers), 16, len(names)))
+    workers = max(1, min(int(max_workers), 16, len(names))) if durable else 1
     if workers <= 1:
+        fetch = client.fetch_npm_metadata
+        owns_cache = getattr(fetch, "__func__", None) is LiveDataClient.fetch_npm_metadata
         errors = {}
         for name in names:
             try:
-                client.npm_cache[name] = _planning_packument(client, name)
+                if owns_cache:
+                    client._fetch_npm_metadata_result(name)
+                else:
+                    client.npm_cache[name] = fetch(name)
             except RegistryInfrastructureError as exc:
                 if not tolerate:
                     raise
                 errors[name] = exc
-                client.npm_cache[name] = None
                 eprint(
                     f"[warn] {progress_label}: registry metadata unavailable for {name}; "
                     "Draft records the package as unknown instead of failing"
@@ -5140,16 +5152,17 @@ def _prefetch_registry_metadata(
     started = time.perf_counter()
     local = threading.local()
 
-    def fetch_one(name: str) -> Any:
+    def fetch_one(name: str) -> tuple[Any, bool]:
         worker = getattr(local, "client", None)
         if worker is None:
             worker = _registry_prefetch_client(client)
+            sessions.callback(worker.session.close)
             local.client = worker
-        return _planning_packument(worker, name)
+        return worker._fetch_npm_metadata_result(name)
 
-    results: Dict[str, Any] = {}
+    results: Dict[str, tuple[Any, bool]] = {}
     errors: Dict[str, BaseException] = {}
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with ExitStack() as sessions, ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(fetch_one, name): name for name in names}
         for future in as_completed(futures):
             name = futures[future]
@@ -5158,7 +5171,10 @@ def _prefetch_registry_metadata(
             except BaseException as exc:
                 errors[name] = exc
 
-    if isinstance(client, LiveDataClient) and client.metadata_request_context()[0] != context:
+    if client.metadata_request_context() != (context, durable) or any(
+        not reusable for _, reusable in results.values()
+    ):
+        # Let the caller's session re-fetch under its own ordered request state.
         return {}
     if errors:
         if tolerate:
@@ -5168,7 +5184,6 @@ def _prefetch_registry_metadata(
                     error = errors[name]
                     failures[name] = error if isinstance(error, RegistryInfrastructureError) else RegistryInfrastructureError(
                         "REGISTRY_METADATA_PREFETCH_FAILED")
-                    client.npm_cache[name] = None
                     eprint(
                         f"[warn] {progress_label}: registry metadata unavailable for {name}; "
                         "Draft records the package as unknown instead of failing"
@@ -5183,7 +5198,7 @@ def _prefetch_registry_metadata(
         ) from first_error
 
     for name in names:
-        metadata = results[name]
+        metadata, _ = results[name]
         if type(metadata) is not ValidatedRegistryPackument or client._packument_reusable(name, metadata, context):
             client.npm_cache[name] = metadata
 
@@ -5215,6 +5230,9 @@ def _prefetch_osv_evidence(
     sessions are isolated; results are merged only after all workers complete,
     in deterministic package/key order. UNKNOWN never becomes an empty result.
     """
+    if _corporate_advisory_fallback(client.registry):
+        # Corporate omission confirmation depends on the caller's authenticated session.
+        return
     jobs: Dict[str, Set[str]] = defaultdict(set)
     metadata_by_name: Dict[str, Dict[str, Any]] = {}
     for name, kind, spec in dependencies:
@@ -17357,7 +17375,7 @@ def resolve_peer_compatibility_with_verification(
                                                 not branch_current_version
                                                 or branch_row is None
                                                 or not isinstance(
-                                                    branch_meta, dict
+                                                    branch_meta, Mapping
                                                 )
                                             ):
                                                 break
