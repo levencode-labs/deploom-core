@@ -1,5 +1,5 @@
 {
-  "checkpoint": "2026-11-29 19:33:49 UTC",
+  "checkpoint": "2026-11-29 19:53:33 UTC",
   "sources": {
     "DepLoom_Audit_2026-11-29.docx": "9524f35239197f8eb923f842d215bae9225aa00b6375b29d59394004a0fb0e38",
     "DepLoom_Reaudit_2026-11-29.xlsx": "6f2cf3ca4b7fdb018785fc704db2dd0976ae88169baa24b78259e7368654d1f2",
@@ -407,8 +407,8 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
       ],
-      "implementation": "Draft npm #161: 20 fixed existing card IDs across React DOM, React Dropzone, Vitest coverage and Stylelint. 18 common application profiles; baseline, held-owner peer refusal and repair. No promotion until pinned lock replay, source receipts and signed edition.",
-      "verification": "20 preselected peer transitions, 18 locked app profiles passed. All 20 held peer transitions failed with matching ERESOLVE. React Dropzone repair aligns React and React DOM; Vitest 4 needs explicit Vite 6.4.6 control vs Vite 7.3.8 separately failing. Independent review matched canonical records/inputs/manifest/locks, ZIP SHA256 098bd032dfa38b4d35aeaa383265882a1e9e3d30b437b161b5d2eaa8ac074c1e and execution JSON SHA256 f4f0deda263544b6280f8a4e24f95fa5de51b8bf78496e506e3ace49c2adbe25. Exact CI 46288738021; main 46289184461. Corpus PR #162 final head a30bcf5d05bb434df8c3c5caad89cdabd441b005 passed data and compatibility workflows 46290600319 and 46290600320. Exactly 20 annotations prepared. Live v2/v3 signatures still revision 67. Signed release with expiry and installed confirmation pending. Independent #162 review confirmed twenty corpus transitions and all 53 referenced fixture blobs. Automatic cache-pages signer follows merge. Kept in draft for coordinated freshness/installed qualification.",
+      "implementation": "Draft npm #161: 20 fixed existing card IDs across React DOM, React Dropzone, Vitest coverage and Stylelint. 18 common application profiles; baseline, held-owner peer refusal and repair. No promotion until pinned lock replay, source receipts and signed edition. Six more scoped recipients on npm #162 at 375d7e25d24534f02be828e0a7bdc7075031c4ab (26 existing cards total). Qualifiers cover TypeScript/Next/Zod/Express/Prisma generated output and SQLite migration.",
+      "verification": "20 preselected peer transitions, 18 locked app profiles passed. All 20 held peer transitions failed with matching ERESOLVE. React Dropzone repair aligns React and React DOM; Vitest 4 needs explicit Vite 6.4.6 control vs Vite 7.3.8 separately failing. Independent review matched canonical records/inputs/manifest/locks, ZIP SHA256 098bd032dfa38b4d35aeaa383265882a1e9e3d30b437b161b5d2eaa8ac074c1e and execution JSON SHA256 f4f0deda263544b6280f8a4e24f95fa5de51b8bf78496e506e3ace49c2adbe25. Exact CI 46288738021; main 46289184461. Corpus PR #162 final head a30bcf5d05bb434df8c3c5caad89cdabd441b005 passed data and compatibility workflows 46290600319 and 46290600320. Exactly 20 annotations prepared. Live v2/v3 signatures still revision 67. Signed release with expiry and installed confirmation pending. Independent #162 review confirmed twenty corpus transitions and all 53 referenced fixture blobs. Automatic cache-pages signer follows merge. Kept in draft for coordinated freshness/installed qualification. Full generator --check on 1,530 source records and 14 native Windows coverage tests passed; signed-cache test fixture corrected its Windows-only separator mismatch. Raw v2 prepared SHA256 f03e011e9d6ba4bd2c0bc67edd4bb4e18a630892c9cc314a0e9a77f64ccf525a; v3 64e8f4a76a95e9335f291b98a78abe6bb38244c6614556fecb395dd45769f202. Draft only.",
       "merge": "Fixture evidence merged npm 720b0cd1d811b86fc57bb5ce30062844f02b8558; corpus PR #162 pending",
       "publication": null,
       "installed": null,
@@ -524,13 +524,19 @@
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/shared_records_v3.py",
         "mcp/main-published-code-identity.json"
       ],
-      "implementation": null,
-      "verification": null,
+      "implementation": "Four bounded verified shard reads outside the SQLite write transaction in MCP #71. Activation rechecks current edition and freshness before committing.",
+      "verification": "Native Windows 3.14.3: 41 targeted tests, concurrency failure before and pass after. Same signed 16-shard synthetic mirror, 7 cold/warm pairs per version: cold median 221.093→116.718 ms and write lock 192.428→6.187 ms; warm wall 41.731→52.523 ms and lock 29.562→5.968 ms. All raw samples retained. Remote matrix and independent review pending.",
       "merge": null,
       "publication": null,
       "installed": null,
-      "profiles": [],
-      "changeEvidence": []
+      "profiles": [
+        "Windows x64",
+        "CPython 3.14.3",
+        "v2/v3 signed knowledge"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/pull/71"
+      ]
     },
     {
       "id": "O02",
@@ -545,7 +551,7 @@
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/dependency_live_roadmap_generator.py",
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/registry_candidate_diagnostics.py"
       ],
-      "implementation": "OSV connection reused across package queries on one plan.",
+      "implementation": "OSV connection reused across package queries on one plan. Core #38 prepares immutable metadata views, mutable public copies, and bounded verified-edition OSV row reuse. Benchmark under review.",
       "verification": "Replacement/expiry and three queries over one verified connection covered. Legacy diagnostic replay still opens once per row. Metadata-copy and performance comparison outstanding.",
       "merge": null,
       "publication": null,
@@ -554,7 +560,8 @@
         "Native Windows/Python"
       ],
       "changeEvidence": [
-        "https://github.com/levencode-labs/deploom-core/pull/28"
+        "https://github.com/levencode-labs/deploom-core/pull/28",
+        "https://github.com/levencode-labs/deploom-core/pull/38"
       ]
     },
     {
@@ -611,7 +618,7 @@
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/docs/GOAL_EXECUTION_SUPPORT.md"
       ],
       "implementation": "Preregistration MCP #66 at 474ad3b1ebf80dced3c709bb03e595e829b4c309. Ollama 0.40.19 local model digest 0533d74300e4f9bc367d675d4e64ffd073d50ff16a2b4096cc2e8a1cf8c96319, three source profiles, cold/warm AB/BA, up to 24 arms. No model outcomes at this checkpoint.",
-      "verification": "Preregistered before inference in MCP #66. Simple fixture preflight passed (frozen install, original build/test, positive target and held negative controls). Model calls 0 at checkpoint. Other preflights and all measured arms pending. All three positive and negative controls passed before the model ran. Four pretrial attempts used incorrect provider context (4096 vs preregistered 16384), all retained including interruption. Dedicated loopback 16384-token study now running; first 600s timeout retained. No aggregate conclusion yet.",
+      "verification": "Preregistered before inference in MCP #66. Simple fixture preflight passed (frozen install, original build/test, positive target and held negative controls). Model calls 0 at checkpoint. Other preflights and all measured arms pending. All three positive and negative controls passed before the model ran. Four pretrial attempts used incorrect provider context (4096 vs preregistered 16384), all retained including interruption. Dedicated loopback 16384-token study now running; first 600s timeout retained. No aggregate conclusion yet. Official fixed-budget series in progress, first six completed arms each timed out at 600 s with 0 tools, no completed-turn token telemetry. Per-arm warmup tokens tracked separately; early setup failures retained. No success advantage established.",
       "merge": null,
       "publication": null,
       "installed": null,
@@ -634,9 +641,9 @@
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/iterative_migration.py",
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/iterative_resume.py"
       ],
-      "implementation": "Draft MCP #70 adds owner-scoped npm campaign state and begin, prepare, advance, pause, resume and status.",
-      "verification": "Native Windows 32 focused tests. Installed Windows and Linux accepted baseline → tools → react-pair, with fresh frozen install and 4/4 app commands per stage. Real failing intermediate repair retained prior tools checkpoint. Wrong order and foreign checkpoint refused. Artifact receipts in Actions 46300358258. Independent correctness review pending. Independent review of cf06c858 identified four blocking conditions: mixed output receipt bytes, Windows live-checkout drain write, mutation before continuation authority, and state-path locking before confirming campaign ownership. Outstanding before merge.",
-      "merge": null,
+      "implementation": "MCP main ships the owner-scoped workspace campaign source, covering begin/status/prepare/advance/pause/resume and exact checkpoint recovery for staged npm projects.",
+      "verification": "Native Windows 32 focused tests. Installed Windows and Linux accepted baseline → tools → react-pair, with fresh frozen install and 4/4 app commands per stage. Real failing intermediate repair retained prior tools checkpoint. Wrong order and foreign checkpoint refused. Artifact receipts in Actions 46300358258. Independent correctness review pending. Independent review of cf06c858 identified four blocking conditions: mixed output receipt bytes, Windows live-checkout drain write, mutation before continuation authority, and state-path locking before confirming campaign ownership. Outstanding before merge. All four review findings reproduced before and fixed on 06987782e2bd196b9305d58f089b24303581af21, 38 native focused tests and both installed smokes pass. Independent reviewer recomputed both artifacts and 6 checkpoint/delivery/verification chains. Native Windows observed zero transient writes in the live checkout during begin. Only TARGETED_UPGRADE qualified. The reviewed SHA passed full CI 46302013473.",
+      "merge": "87a749851f15ec6975e4ba3431de02b6c0f1f331",
       "publication": null,
       "installed": "Staged MCP wheel, TARGETED_UPGRADE only; public release pending.",
       "profiles": [
@@ -1649,26 +1656,26 @@
       "repo": "npm",
       "num": 162,
       "pr": "https://github.com/levencode-labs/deploom-npm/pull/162",
-      "head": "a30bcf5d05bb434df8c3c5caad89cdabd441b005",
+      "head": "375d7e25d24534f02be828e0a7bdc7075031c4ab",
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46290600328",
-          "name": "Stage A installed release qualification",
-          "status": "skipped"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46290600319",
-          "name": "Public data checks",
-          "status": "success"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46290600320",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46302462296",
           "name": "Scan release sources",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46290593995",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46302462303",
+          "name": "Public data checks",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46302462274",
+          "name": "Stage A installed release qualification",
+          "status": "skipped"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46302455376",
           "name": "Public data checks",
           "status": "success"
         }
@@ -1827,31 +1834,31 @@
       "repo": "npm",
       "num": 164,
       "pr": "https://github.com/levencode-labs/deploom-npm/pull/164",
-      "head": "fc9c885eb3c84c0878ee076ea991f4d8faf36820",
+      "head": "1bfff0bf4ba1a3729cd4936a6df636fe3aa70f1e",
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46295990103",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46302362776",
           "name": "Scan release sources",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46295990080",
-          "name": "Public data checks",
-          "status": "success"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46295990091",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46302362701",
           "name": "Stage A installed release qualification",
           "status": "skipped"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46295990128",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46302362690",
+          "name": "Public data checks",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46302362732",
           "name": "Postmerge CLI offline qualification",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46295984700",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46302357753",
           "name": "Public data checks",
           "status": "success"
         }
@@ -2025,21 +2032,21 @@
       "repo": "mcp",
       "num": 70,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/70",
-      "head": "cf06c858f7be2377e94e54aa9228da7447b82717",
-      "merged": null,
+      "head": "06987782e2bd196b9305d58f089b24303581af21",
+      "merged": "87a749851f15ec6975e4ba3431de02b6c0f1f331",
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46300358349",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46302013411",
           "name": "proxy-osv-live",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46300358350",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46302013331",
           "name": "audit-native",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46300358258",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46302013473",
           "name": "ci",
           "status": "success"
         }
@@ -2125,6 +2132,44 @@
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46301180064",
           "name": "Public data checks",
           "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "core",
+      "num": 38,
+      "pr": "https://github.com/levencode-labs/deploom-core/pull/38",
+      "head": "b6beb727d6be56b96286a2e023bb3ece91c34c97",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46303171851",
+          "name": "headless-core-ci",
+          "status": "in_progress"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 71,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/71",
+      "head": "9797bcfe5bd41c77d921153cd27305ba9c864812",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46303344721",
+          "name": "proxy-osv-live",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46303344671",
+          "name": "ci",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46303344674",
+          "name": "audit-native",
+          "status": "in_progress"
         }
       ]
     }
@@ -2289,9 +2334,11 @@
     },
     {
       "id": "FOLLOWUP-P01-RECEIPT-AND-STATE",
-      "status": "OPEN",
+      "status": "FIXED_AND_TESTED_IN_MAIN",
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/70",
-      "verification": "Native Windows 32 focused tests. Installed Windows and Linux accepted baseline → tools → react-pair, with fresh frozen install and 4/4 app commands per stage. Real failing intermediate repair retained prior tools checkpoint. Wrong order and foreign checkpoint refused. Artifact receipts in Actions 46300358258. Independent correctness review pending. Independent review of cf06c858 identified four blocking conditions: mixed output receipt bytes, Windows live-checkout drain write, mutation before continuation authority, and state-path locking before confirming campaign ownership. Outstanding before merge."
+      "verification": "Native Windows 32 focused tests. Installed Windows and Linux accepted baseline → tools → react-pair, with fresh frozen install and 4/4 app commands per stage. Real failing intermediate repair retained prior tools checkpoint. Wrong order and foreign checkpoint refused. Artifact receipts in Actions 46300358258. Independent correctness review pending. Independent review of cf06c858 identified four blocking conditions: mixed output receipt bytes, Windows live-checkout drain write, mutation before continuation authority, and state-path locking before confirming campaign ownership. Outstanding before merge.",
+      "merge": "87a749851f15ec6975e4ba3431de02b6c0f1f331",
+      "testRun": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46302013473"
     }
   ],
   "candidates": {
