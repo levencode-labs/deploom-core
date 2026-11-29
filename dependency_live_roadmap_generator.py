@@ -2989,18 +2989,19 @@ class LiveDataClient:
                         or observed.headers != prepared.headers or response.history):
                     return None, "EXACT_VERSION_REQUEST_CONTEXT_CHANGED"
             status = int(getattr(response, "status_code", 0) or 0)
-            if status in (404, 410):
-                return None, "EXACT_VERSION_NOT_PUBLISHED"
-            if status != 200:
+            absent = status in (404, 410)
+            if status != 200 and not absent:
                 # 3xx is not an invitation to follow an unknown Location.
                 return None, "EXACT_VERSION_METADATA_UNVERIFIED"
-            record = self._bounded_json(response)
+            record = None if absent else self._bounded_json(response)
             if planning_credentials is not None:
                 current_context, _ = request_context(
                     self.session, url, self.metadata_cache_tool_version, allow_redirects=False,
                 )
                 if current_context != context:
                     return None, "EXACT_VERSION_REQUEST_CONTEXT_CHANGED"
+            if absent:
+                return None, "EXACT_VERSION_NOT_PUBLISHED"
             if (
                 not isinstance(record, dict)
                 or record.get("name") != pkg
@@ -3193,11 +3194,13 @@ class LiveDataClient:
             return None, "EXACT_VERSION_REQUEST_CONTEXT_UNCONFIRMED"
 
         record, status = self.registry_exact_version_manifest(pkg, target, planning_credentials=credentials)
+        if (record is not None or status == "EXACT_VERSION_NOT_PUBLISHED") and (
+            facts is not self._planning_packuments or self._planning_registry_metadata(row) is not metadata
+            or self._planning_packument_binding(pkg) != binding
+        ):
+            return None, "EXACT_VERSION_REQUEST_CONTEXT_CHANGED"
         if record is None:
             return None, status
-        if (facts is not self._planning_packuments or self._planning_registry_metadata(row) is not metadata
-                or self._planning_packument_binding(pkg) != binding):
-            return None, "EXACT_VERSION_REQUEST_CONTEXT_CHANGED"
 
         # The exact endpoint supplements only this project's planner. A
         # packument synthesized across responses cannot qualify omission.

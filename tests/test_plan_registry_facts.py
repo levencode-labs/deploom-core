@@ -378,6 +378,55 @@ class PlanRegistryFactsTests(unittest.TestCase):
             self.assertEqual([f"{REGISTRY}/{PACKAGE}"], calls)
             self.assertEqual(initial, client.fetch_npm_metadata(PACKAGE))
 
+    def test_exact_absence_requires_unchanged_lookup_context(self):
+        project = self._project(lock=True)
+        initial = _packument(versions=(VERSIONS[0], VERSIONS[-1]))
+        target = VERSIONS[-2]
+        for status_code in (404, 410):
+            for change in (None, "cookie", "privacy"):
+                with self.subTest(status=status_code, change=change):
+                    client = self._client()
+                    client.metadata_cache_ttl = 0
+                    calls = []
+                    closed = []
+
+                    def send(session, request, **_kwargs):
+                        calls.append(request.url)
+                        if request.url == f"{REGISTRY}/{PACKAGE}":
+                            return _response(request, initial)
+                        self.assertEqual(f"{REGISTRY}/{PACKAGE}/{target}", request.url)
+                        response = _response(request, {}, status=status_code)
+                        if change == "cookie":
+                            session.cookies.set("synthetic", "new-principal", domain="registry.npmjs.org",
+                                                path=f"/{PACKAGE}/{target}")
+                        elif change == "privacy":
+                            os.environ["DEPLOOM_DRAFT_PRIVATE_SCOPES"] = "@changed"
+                        close = response.close
+
+                        def close_response():
+                            closed.append(status_code)
+                            close()
+
+                        response.close = close_response
+                        return response
+
+                    with self._scope(client), patch.object(requests.Session, "send", send), patch.object(
+                        client, "query_osv_versions", side_effect=_assessed,
+                    ), patch.dict(os.environ, {"DEPLOOM_BASELINE_INTENT_JSON": json.dumps({
+                        "objective": core.EXPLICIT_VERSIONS, "exactTargets": {PACKAGE: target},
+                    }), "DEPLOOM_DRAFT_PRIVATE_SCOPES": ""}):
+                        rows = self._analyze(project, client)
+                        row, = rows[project.name]
+                        core.apply_decision_contract_targets(rows, client)
+                        self.assertEqual(core.NO_ACTION, row.target_default)
+                        expected = ("EXACT_VERSION_REQUEST_CONTEXT_CHANGED" if change
+                                    else "EXACT_VERSION_NOT_PUBLISHED")
+                        self.assertIn(expected, row.target_default_reason)
+                        self.assertEqual(change is None, "EXACT_VERSION_NOT_PUBLISHED" in row.target_default_reason)
+                        self.assertEqual([f"{REGISTRY}/{PACKAGE}", f"{REGISTRY}/{PACKAGE}/{target}"], calls)
+                        self.assertEqual([status_code], closed)
+                        self.assertNotIn(target, client.npm_cache[PACKAGE]["versions"])
+
     def test_transport_change_while_streaming_cannot_label_the_response_for_a_new_route(self):
         project = self._project()
         for index, headers in enumerate(({}, {"Cache-Control": "no-store"})):
