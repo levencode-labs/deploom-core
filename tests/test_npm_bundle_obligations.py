@@ -5,7 +5,7 @@ from npm_bundle_obligations import prove_unchanged_owner,compare_installed_owner
 
 class BundleObligationTests(unittest.TestCase):
  def setUp(self):
-  self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name);self.project=self.root/'project';self.owner='node_modules/owner';self.child=self.owner+'/node_modules/leaf'
+  self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name).resolve(strict=True);self.project=self.root/'project';self.owner='node_modules/owner';self.child=self.owner+'/node_modules/leaf'
   self.om={'name':'owner','version':'1.0.0','dependencies':{'leaf':'^1.0.0'},'bundleDependencies':['leaf']};self.cm={'name':'leaf','version':'1.0.0'}
   self.files={'package/package.json':json.dumps(self.om).encode(),'package/index.js':b'module.exports=42','package/node_modules/leaf/package.json':json.dumps(self.cm).encode(),'package/node_modules/leaf/index.js':b'module.exports=1'}
   self.archive=self.root/'owner.tgz';self.build_archive()
@@ -35,6 +35,20 @@ class BundleObligationTests(unittest.TestCase):
  def test_extra_archive_package(self):
   raw=b'{"name":"extra","version":"1.0.0"}';m=tarfile.TarInfo('package/node_modules/extra/package.json');m.size=len(raw);self.build_archive([(m,raw)]);self.repin();self.reject()
  def test_missing_manifest(self):del self.files['package/node_modules/leaf/package.json'];self.build_archive();self.repin();self.reject()
+ def test_archive_via_redirected_parent_is_rejected(self):
+  import os, subprocess
+  physical = self.root / 'archives'
+  physical.mkdir()
+  (physical / 'owner.tgz').write_bytes(self.archive.read_bytes())
+  alias = self.root / 'archive-alias'
+  if os.name == 'nt':
+   subprocess.run(['cmd.exe', '/d', '/c', 'mklink', '/J', str(alias), str(physical)],
+                  check=True, capture_output=True)
+  else:
+   alias.symlink_to(physical, target_is_directory=True)
+  self.archive = alias / 'owner.tgz'
+  with self.assertRaisesRegex(NpmBundleEvidenceError, 'NPM_BUNDLE_REPARSE'):
+   self.prove()
  def test_path_and_duplicate_and_link_negatives(self):
   for kind in ('traversal','absolute','duplicate','case','symlink','hardlink','special','pax'):
    with self.subTest(kind=kind):

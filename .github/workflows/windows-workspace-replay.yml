@@ -1,0 +1,71 @@
+name: Installed Windows workspace continuity replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/windows-workspace-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: levencode-labs/deploom-mcp
+          ref: eb577f3e39cb1a20e6f7b86c219de925cd3e1b4f
+          path: replay
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: replay/upstream/deploom
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.10'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.18.0'
+      - name: Build the diagnostic wheel with the staged Core gitlink
+        working-directory: replay
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          git add -- upstream/deploom
+          python scripts/update_release_manifest.py
+          python scripts/update_release_manifest.py --check
+          python -m pip install build setuptools wheel
+          python typescript_bundle.py
+          python -m build --wheel --no-isolation
+          $wheels = @(Get-ChildItem -LiteralPath dist -Filter '*.whl')
+          if ($wheels.Count -ne 1) { throw 'Expected one wheel' }
+          $runtime = Join-Path $env:RUNNER_TEMP 'installed-workspace-replay'
+          python -m pip install --target $runtime $wheels[0].FullName
+          "PYTHONPATH=$runtime" >> $env:GITHUB_ENV
+          Get-FileHash $wheels[0].FullName
+          git -C upstream/deploom rev-parse HEAD
+      - name: Retain every result from eight independent workspace installs
+        working-directory: replay
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/workspace-replay" | Out-Null
+          $results = foreach ($n in 1..8) {
+            $out = Join-Path $env:RUNNER_TEMP "workspace-replay/$n"
+            python scripts/smoke_react_workspace.py --out $out | Out-Host
+            [pscustomobject]@{ attempt = $n; exitCode = $LASTEXITCODE }
+          }
+          $results | ConvertTo-Json | Set-Content "$env:RUNNER_TEMP/workspace-replay/outcomes.json"
+          if (@($results | Where-Object exitCode -ne 0).Count) { exit 1 }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: windows-workspace-continuity-receipts
+          path: |
+            ${{ runner.temp }}/workspace-replay/outcomes.json
+            ${{ runner.temp }}/workspace-replay/*/report.json
+            ${{ runner.temp }}/workspace-replay/*/verification.json
+            ${{ runner.temp }}/workspace-replay/*/verification-diagnostics.json
+          if-no-files-found: error
