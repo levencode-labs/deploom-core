@@ -78,6 +78,7 @@ class OfflineEvidenceTests(unittest.TestCase):
         with closing(sqlite3.connect(db)) as conn:
             conn.execute("UPDATE advisory SET versions=?", (json.dumps(["x" * 65536]),))
             conn.commit()
+        self.manifest["unpacked"] = db.stat().st_size
         self._publish_fixture_digest()
         with osv_offline.open_edition(self.root) as edition:
             with patch.object(osv_offline.json, "loads", wraps=json.loads) as parse:
