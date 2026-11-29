@@ -66,7 +66,7 @@ import uuid
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from enum import Enum
-from contextlib import nullcontext
+from contextlib import ExitStack, nullcontext
 from http.cookiejar import DefaultCookiePolicy
 from urllib.parse import urlparse, urljoin, quote
 from pathlib import Path
@@ -2483,6 +2483,7 @@ class LiveDataClient:
         # by method names and local variables; behavior is unchanged.
         self.npm_cache = {}
         self.vuln_detail_cache = {}
+        self.offline_edition = None
         self.osv_cache = {}
         self.text_cache = {}
         self.json_cache = {}
@@ -3315,14 +3316,15 @@ class LiveDataClient:
     def _query_offline_versions(self, offline, pkg, versions, diagnostics, excluded_public_version, public_fallback, advisory_metadata):
         assessments = osv_offline.assess(offline, pkg, versions,
                                          os.environ.get("DEPLOOM_DRAFT_PRIVATE_SCOPES", ""),
-                                         os.environ.get("DEPLOOM_DRAFT_PUBLIC_NAMES", ""))
+                                         os.environ.get("DEPLOOM_DRAFT_PUBLIC_NAMES", ""), edition=self.offline_edition)
         meta = advisory_metadata if isinstance(advisory_metadata, AdvisoryOnlyPackument) else self.npm_cache.get(pkg)
         public_versions = set()
         public_gaps = []
         if (isinstance(meta, (DirectRegistryPackument, AdvisoryOnlyPackument)) and self.registry == PUBLIC_NPM_REGISTRY
                 and self.metadata_request_context() == (self._metadata_request_context, True)):
             for version, assessment in assessments.items():
-                if (not assessment.reason or _private_package(pkg) or not osv_offline.is_exact_version(version)
+                if (assessment.reason in osv_offline.NO_REGISTRY_FALLBACK or _private_package(pkg)
+                        or not osv_offline.is_exact_version(version)
                         or published_version(meta, pkg, version) is None):
                     continue
                 if version == excluded_public_version:
@@ -3333,7 +3335,8 @@ class LiveDataClient:
                 elif public_fallback and os.environ.get("DEPLOOM_DRAFT_PUBLIC_ADVISORY_FALLBACK") == "1":
                     public_gaps.append((pkg, version))
         missing = [(pkg, version) for version, item in assessments.items()
-                   if item.reason and osv_offline.is_exact_version(version)]
+                   if item.reason not in osv_offline.NO_REGISTRY_FALLBACK
+                   and osv_offline.is_exact_version(version)]
         fallback = {}
         if missing and _corporate_advisory_fallback(self.registry):
             fallback = self.query_registry_advisory_evidence(missing, self.registry)
@@ -4948,6 +4951,7 @@ def _registry_prefetch_client(client: LiveDataClient) -> LiveDataClient:
     worker.session.verify = client.session.verify
     worker.session.cert = client.session.cert
     worker.set_deadline(client.deadline)
+    worker.offline_edition = client.offline_edition
     worker.draft = client.draft
     worker.progress = client.progress
     return worker
@@ -5197,6 +5201,7 @@ def _prefetch_osv_evidence(
             use_system_proxy=client.use_system_proxy,
         )
         try:
+            worker.offline_edition = client.offline_edition
             worker.npm_cache[name] = metadata_by_name[name]
             worker.query_osv_versions(name, sorted(jobs[name], key=version_sort_key))
             return dict(worker.osv_cache), dict(worker.vuln_detail_cache)
@@ -26882,7 +26887,7 @@ def publish_draft_result(
                and os.environ.get("DEPLOOM_DRAFT_REGISTRY_ADVISORY_SOURCE") else {}),
             **({"securityEvidenceMode": "OFFLINE_OSV_NPM", "fullDependencyTreeSecurityVerified": False,
                 "registryFallbackEnabled": exec_ctx.get("registryFallbackEnabled") is True,
-                "securitySnapshot": osv_offline.snapshot(os.environ["DEPLOOM_DRAFT_OSV_DIR"])[1]}
+                "securitySnapshot": exec_ctx.get("securitySnapshot") or osv_offline.snapshot(os.environ["DEPLOOM_DRAFT_OSV_DIR"])[1]}
                if os.environ.get("DEPLOOM_DRAFT_OSV_DIR") else {}),
         },
         "objectiveEvidence": {
@@ -27253,7 +27258,6 @@ def _publish_draft_and_exit(
     """
     _draft_progress(client, step="finalize", operation="publish draft", status=status)
     registry = str(getattr(client, "registry", "") or "")
-    del client
     health_by_project = {
         project: compute_project_health(rows, project, None)
         for project, rows in rows_by_project.items()
@@ -27277,6 +27281,7 @@ def _publish_draft_and_exit(
             projects_by_name,
             registry=registry,
             input_hashes=input_hashes,
+            extra={"securitySnapshot": client.offline_edition.info()} if getattr(client, "offline_edition", None) else None,
             artifacts_dir=_draft_artifacts_dir(run_id),
         ),
     )
@@ -27286,6 +27291,11 @@ def _publish_draft_and_exit(
 
 
 def main() -> None:
+    with ExitStack() as resources:
+        _main(resources)
+
+
+def _main(resources: ExitStack) -> None:
     configure_utf8_stdio()
     ap = argparse.ArgumentParser(description="Generate live dependency roadmap by project directories with settings.json, project-aware grouping, work-batch suggestions, HTML dashboard, and agent prompt export.")
     ap.add_argument("--settings", help="Legacy/base JSON settings file. If passed, auto project/local discovery is disabled.")
@@ -27870,6 +27880,8 @@ def main() -> None:
             args.draft_baseline and os.environ.get("DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE") == "1"
         ),
     )
+    if offline_directory := os.environ.get("DEPLOOM_DRAFT_OSV_DIR"):
+        client.offline_edition = resources.enter_context(osv_offline.open_edition(offline_directory))
     if args.draft_baseline:
         # Draft: every registry/OSV request is bounded by the remaining run
         # budget (per-request timeout = min(timeout, remaining)) and the budget
@@ -28292,6 +28304,7 @@ def main() -> None:
                     projects_by_name,
                     registry=str(getattr(client, "registry", "") or ""),
                     input_hashes=draft_input_hashes,
+                    extra={"securitySnapshot": client.offline_edition.info()} if getattr(client, "offline_edition", None) else None,
                     artifacts_dir=_draft_artifacts_dir(run_id),
                 ),
             )
