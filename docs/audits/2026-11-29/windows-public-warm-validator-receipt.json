@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "rows": [
+    "O04",
+    "K02"
+  ],
+  "status": "OBSERVED_VALIDATOR_DIVERGENCE",
+  "job": "https://github.com/levencode-labs/deploom-npm/actions/runs/46322072376/job/141532677445",
+  "candidate": "0a1d2f0160c61c8bf4479964667789e0218432ca",
+  "host": "native Windows x64",
+  "failure": "The compound legacy v1 public warm gate requires two validated zero-byte response tuples. The index on the second request returned the same 765 decoded bytes with a different ETag. The signature was fetched again and had the same 64-byte SHA-256. OSV pointer remained unchanged and returned explicit HTTP 304. Cause of ETag divergence at the upstream/cache layer remains unknown. The accepted assertion was preserved.",
+  "legacyRuntime": "MCP 0.2.34",
+  "receipt": {
+    "profile": "one",
+    "stage": "warm",
+    "osvEditionChanged": false,
+    "recordsReady": true,
+    "cold": [
+      {
+        "route": "osv-pointer",
+        "requestEtagSha256Prefix": null,
+        "outcome": "BODY",
+        "httpCode": null,
+        "returnedEtagSha256Prefix": "ec3290ac2a660070",
+        "bytes": 269,
+        "bodySha256": "a9de7aea8e0d2d5570d703f3fa09b8f23b4f4e1298279ba45e1196ab7ea1b565"
+      },
+      {
+        "route": "osv-release",
+        "requestEtagSha256Prefix": null,
+        "outcome": "BODY",
+        "httpCode": null,
+        "returnedEtagSha256Prefix": "15b751bd51ea1656",
+        "bytes": 424,
+        "bodySha256": "b40237a9cd9fb1a949ecd9e919cf34ab3fa96f9988c4e098a203dce692f50bdf"
+      },
+      {
+        "route": "osv-release",
+        "requestEtagSha256Prefix": null,
+        "outcome": "BODY",
+        "httpCode": null,
+        "returnedEtagSha256Prefix": "57c68ada85aa332c",
+        "bytes": 7370910,
+        "bodySha256": "f45d98e366738e0c40f4294e2f1c347e0b30af532e857dae3a03109a4900a0d8"
+      },
+      {
+        "route": "records-index",
+        "requestEtagSha256Prefix": null,
+        "outcome": "BODY",
+        "httpCode": null,
+        "returnedEtagSha256Prefix": "fa71ff1756f75d1d",
+        "bytes": 765,
+        "bodySha256": "bf555203aa6a6b8414af1cdf4a35d86739d97a12cef03fa67080ec8d9be7118f"
+      },
+      {
+        "route": "records-signature",
+        "requestEtagSha256Prefix": null,
+        "outcome": "BODY",
+        "httpCode": null,
+        "returnedEtagSha256Prefix": "6fd90548cb10fe71",
+        "bytes": 64,
+        "bodySha256": "d3fb897db5ffe5595194ff5a1cbae71ba631d8cb05964c261c18e1a77800da24"
+      }
+    ],
+    "warm": [
+      {
+        "route": "osv-pointer",
+        "requestEtagSha256Prefix": "ec3290ac2a660070",
+        "outcome": "NOT_MODIFIED",
+        "httpCode": 304,
+        "returnedEtagSha256Prefix": "ec3290ac2a660070",
+        "bytes": 0,
+        "bodySha256": null
+      },
+      {
+        "route": "records-index",
+        "requestEtagSha256Prefix": "fa71ff1756f75d1d",
+        "outcome": "BODY",
+        "httpCode": null,
+        "returnedEtagSha256Prefix": "3a8457da982aa33c",
+        "bytes": 765,
+        "bodySha256": "bf555203aa6a6b8414af1cdf4a35d86739d97a12cef03fa67080ec8d9be7118f"
+      },
+      {
+        "route": "records-signature",
+        "requestEtagSha256Prefix": null,
+        "outcome": "BODY",
+        "httpCode": null,
+        "returnedEtagSha256Prefix": "6fd90548cb10fe71",
+        "bytes": 64,
+        "bodySha256": "d3fb897db5ffe5595194ff5a1cbae71ba631d8cb05964c261c18e1a77800da24"
+      }
+    ]
+  }
+}
