@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "scope": "SYNTHETIC_REACT_RECIPIENT",
+  "workflowRun": 46313369097,
+  "head": "f1831831a621fdab97445432bb1481ed00281220",
+  "merge": "fccb2bb118acd0b607cc1467d669c10e4dd5b8c5",
+  "profiles": {
+    "windows": {
+      "artifact": 15330519140,
+      "zipSha256": "7bafec6e12124fca5a5fbeb222dbfbc6917f2c4d1a08b2d12930a563950759b6",
+      "receiptSha256": "7dae767d1ea4bef842b25fcb88c1884b2564dad4ffa6c8455cac610817c507f2",
+      "receipt": {
+        "issue": "https://github.com/TanStack/router/issues/4526",
+        "fix": "09e152a897a558e10e81fe86505a8c56778677a6",
+        "release": "https://github.com/TanStack/router/releases/tag/v1.124.2",
+        "scope": "SYNTHETIC_REACT_RECIPIENT",
+        "lockProvenance": "REPOSITORY_FROZEN_LOCKS",
+        "platform": "win32",
+        "node": "v24.18.0",
+        "npm": "11.16.0",
+        "oracleSha256": "0d9bc7e25e5768e88ca9d4d1f9d03cf4af7ac7baab0b1f66a1432b3206e523a9",
+        "roles": {
+          "before": {
+            "lockSha256": "1d343bd63d3fadc8639db77dafa3ad50417a0aff65ec3865ec2f5ad6bfbaa480",
+            "archives": [
+              {
+                "package": "@tanstack/react-router",
+                "version": "1.120.13",
+                "url": "https://registry.npmjs.org/@tanstack/react-router/-/react-router-1.120.13.tgz",
+                "integrity": "sha512-WAw5ZBo9Z3KQJMbxTK8O/3TW38K/F+ef1MzmA7uPrROMeNcBeZOEvhqeE4cKQbpnyWzIdWzNITjHs6wjn1ydzQ==",
+                "archiveSha256": "3278095f2cf8c7c3f6a50a1aa98df535f8534d4752371e166f6b61abf934518a",
+                "bytes": 363066,
+                "lockSlot": "node_modules/@tanstack/react-router",
+                "verifiedEntries": {
+                  "package.json": "e1779b6292bd77bb0fe0743cd7263aa6914e24268ea32309f48edbf8f7cfc22d",
+                  "dist/cjs/index.cjs": "b5f3af99113b28de456b5bd4ce32fb5d5929dd22115373f1f797f1656c9fa15c"
+                }
+              },
+              {
+                "package": "@tanstack/router-core",
+                "version": "1.120.13",
+                "url": "https://registry.npmjs.org/@tanstack/router-core/-/router-core-1.120.13.tgz",
+                "integrity": "sha512-6elPiA6XSrAg6riKzl+lqYuHSp38++oWvEP50I6kSBDp0QmP/NKVYM0SL/g2R85AFD/hL9sFm+P5aTXzMgrPaA==",
+                "archiveSha256": "302eb39a6464d36a1f60f00274681a2060e8aff2ff105d72c81858af263d16a4",
+                "bytes": 245457,
+                "lockSlot": "node_modules/@tanstack/router-core",
+                "verifiedEntries": {
+                  "package.json": "fd08f9b04142d34be5b7f9254f79108fc7421502fa8d214cbca821b7d4fee824",
+                  "dist/cjs/index.cjs": "0ecbce98618ac1becc44739a9bccf408c1c2f8fad3b256465e1723190227393d"
+                }
+              }
+            ],
+            "held": {
+              "react": {
+                "version": "18.3.1",
+                "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="
+              },
+              "react-dom": {
+                "version": "18.3.1",
+                "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+              },
+              "jsdom": {
+                "version": "26.1.0",
+                "integrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg=="
+              }
+            }
+          },
+          "broken": {
+            "lockSha256": "7d1917d74872f38b1999514c71ba70c5e7c6d90fb223eae2da6c31328974f59e",
+            "archives": [
+              {
+                "package": "@tanstack/react-router",
+                "version": "1.121.34",
+                "url": "https://registry.npmjs.org/@tanstack/react-router/-/react-router-1.121.34.tgz",
+                "integrity": "sha512-nQYUXh459/YX9tDOGUqBb8yCiUw4JjcCf1o9wtb9fMxy3hnP0iQNU2TeV1A1N4KCGKXV3ZzkhpBb6sJe3kd43Q==",
+                "archiveSha256": "b0092bffc1d608ef58c22b91fd2a946b0e7b78891d7b116a03e68611171e793b",
+                "bytes": 366851,
+                "lockSlot": "node_modules/@tanstack/react-router",
+                "verifiedEntries": {
+                  "package.json": "76938d817d75a0623e8c3af7fa90f69ea89ac4bd21dbf5ee4945cc6d333cd02d",
+                  "dist/cjs/index.cjs": "b5f3af99113b28de456b5bd4ce32fb5d5929dd22115373f1f797f1656c9fa15c"
+                }
+              },
+              {
+                "package": "@tanstack/router-core",
+                "version": "1.121.34",
+                "url": "https://registry.npmjs.org/@tanstack/router-core/-/router-core-1.121.34.tgz",
+                "integrity": "sha512-CRH9dC8uLfFOKUGTbtOcMPv+weNVt2xs+me34KLX0Yja2yHG99oAUCBwamXsVQPpfjLFPYeJuKyo98+Mg+Ppeg==",
+                "archiveSha256": "2ff9dbeddc85d0070ea77f0fbb1155bbc57c287fd78a18ab6ba61d0deaa5c11c",
+                "bytes": 259251,
+                "lockSlot": "node_modules/@tanstack/router-core",
+                "verifiedEntries": {
+                  "package.json": "f06b9c34f5b2bbc4655c4b594fcd083aa978956c0a18670cf2de6ee491e317da",
+                  "dist/cjs/index.cjs": "0143f41d34fa01a509c937e0b68b39572f1557a85061dd6893365a06eff2535c"
+                }
+              }
+            ],
+            "held": {
+              "react": {
+                "version": "18.3.1",
+                "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="
+              },
+              "react-dom": {
+                "version": "18.3.1",
+                "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+              },
+              "jsdom": {
+                "version": "26.1.0",
+                "integrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg=="
+              }
+            }
+          },
+          "fixed": {
+            "lockSha256": "488ae18bfc3789c3dbffd53fc420028c9bce1c7bc147131ab1db50392fc957ce",
+            "archives": [
+              {
+                "package": "@tanstack/react-router",
+                "version": "1.124.2",
+                "url": "https://registry.npmjs.org/@tanstack/react-router/-/react-router-1.124.2.tgz",
+                "integrity": "sha512-iDgcmtx8Ca8dFZWapp5i+pRRX3+Wp1zk9RCIvAXS+GmDYJFbBNZbYv5+lc9E/z50ScfR+lfovACMveSNnQA/JA==",
+                "archiveSha256": "736c3bd611010eda7c091852fa64c741b65ea191d732b93867ad1e321d97d1d9",
+                "bytes": 376094,
+                "lockSlot": "node_modules/@tanstack/react-router",
+                "verifiedEntries": {
+                  "package.json": "0fb531daf086583b3eaebff6bd9090e29ebe0db0a42cb01e272da480ac2229e5",
+                  "dist/cjs/index.cjs": "b5f3af99113b28de456b5bd4ce32fb5d5929dd22115373f1f797f1656c9fa15c"
+                }
+              },
+              {
+                "package": "@tanstack/router-core",
+                "version": "1.124.2",
+                "url": "https://registry.npmjs.org/@tanstack/router-core/-/router-core-1.124.2.tgz",
+                "integrity": "sha512-WpxgG5qbaCNZpmobobB9AWfH18jBD5g1lyFKyHUuPnbUZ19QhmKdEUIto2IDeS/vrSpx2BX7zZnZ/5C2Eg7bkw==",
+                "archiveSha256": "35e79ca86e9aebbcf6f0869cd042bdf21db090d6a2c1af47468089dd06dcc5dd",
+                "bytes": 300869,
+                "lockSlot": "node_modules/@tanstack/router-core",
+                "verifiedEntries": {
+                  "package.json": "3ce4f1d8b7ad7f7d142794affb402715005fde691b7d4bc67650e8e4383c719f",
+                  "dist/cjs/index.cjs": "0143f41d34fa01a509c937e0b68b39572f1557a85061dd6893365a06eff2535c"
+                }
+              }
+            ],
+            "held": {
+              "react": {
+                "version": "18.3.1",
+                "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="
+              },
+              "react-dom": {
+                "version": "18.3.1",
+                "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+              },
+              "jsdom": {
+                "version": "26.1.0",
+                "integrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg=="
+              }
+            }
+          }
+        },
+        "results": {
+          "before": {
+            "route": "/post",
+            "history": "/post",
+            "search": {
+              "panel": "open"
+            },
+            "visiblePost": true
+          },
+          "broken": {
+            "route": "/",
+            "history": "/",
+            "search": {
+              "panel": "open"
+            },
+            "visiblePost": false
+          },
+          "fixed": {
+            "route": "/post",
+            "history": "/post",
+            "search": {
+              "panel": "open"
+            },
+            "visiblePost": true
+          },
+          "explicitControl": {
+            "route": "/post",
+            "history": "/post",
+            "search": {
+              "panel": "open"
+            },
+            "visiblePost": true
+          }
+        }
+      }
+    },
+    "linux": {
+      "artifact": 15330494282,
+      "zipSha256": "d9925531a9f6933f07ea0df475cd8858638e15a14860bbfa77e1bd835d2d57b9",
+      "receiptSha256": "76716f6fff350483e6ff3c05605dc44e8d3ec99fb8204981f1e7aaaed09d9b93",
+      "receipt": {
+        "issue": "https://github.com/TanStack/router/issues/4526",
+        "fix": "09e152a897a558e10e81fe86505a8c56778677a6",
+        "release": "https://github.com/TanStack/router/releases/tag/v1.124.2",
+        "scope": "SYNTHETIC_REACT_RECIPIENT",
+        "lockProvenance": "REPOSITORY_FROZEN_LOCKS",
+        "platform": "linux",
+        "node": "v24.18.0",
+        "npm": "11.16.0",
+        "oracleSha256": "0d9bc7e25e5768e88ca9d4d1f9d03cf4af7ac7baab0b1f66a1432b3206e523a9",
+        "roles": {
+          "before": {
+            "lockSha256": "1d343bd63d3fadc8639db77dafa3ad50417a0aff65ec3865ec2f5ad6bfbaa480",
+            "archives": [
+              {
+                "package": "@tanstack/react-router",
+                "version": "1.120.13",
+                "url": "https://registry.npmjs.org/@tanstack/react-router/-/react-router-1.120.13.tgz",
+                "integrity": "sha512-WAw5ZBo9Z3KQJMbxTK8O/3TW38K/F+ef1MzmA7uPrROMeNcBeZOEvhqeE4cKQbpnyWzIdWzNITjHs6wjn1ydzQ==",
+                "archiveSha256": "3278095f2cf8c7c3f6a50a1aa98df535f8534d4752371e166f6b61abf934518a",
+                "bytes": 363066,
+                "lockSlot": "node_modules/@tanstack/react-router",
+                "verifiedEntries": {
+                  "package.json": "e1779b6292bd77bb0fe0743cd7263aa6914e24268ea32309f48edbf8f7cfc22d",
+                  "dist/cjs/index.cjs": "b5f3af99113b28de456b5bd4ce32fb5d5929dd22115373f1f797f1656c9fa15c"
+                }
+              },
+              {
+                "package": "@tanstack/router-core",
+                "version": "1.120.13",
+                "url": "https://registry.npmjs.org/@tanstack/router-core/-/router-core-1.120.13.tgz",
+                "integrity": "sha512-6elPiA6XSrAg6riKzl+lqYuHSp38++oWvEP50I6kSBDp0QmP/NKVYM0SL/g2R85AFD/hL9sFm+P5aTXzMgrPaA==",
+                "archiveSha256": "302eb39a6464d36a1f60f00274681a2060e8aff2ff105d72c81858af263d16a4",
+                "bytes": 245457,
+                "lockSlot": "node_modules/@tanstack/router-core",
+                "verifiedEntries": {
+                  "package.json": "fd08f9b04142d34be5b7f9254f79108fc7421502fa8d214cbca821b7d4fee824",
+                  "dist/cjs/index.cjs": "0ecbce98618ac1becc44739a9bccf408c1c2f8fad3b256465e1723190227393d"
+                }
+              }
+            ],
+            "held": {
+              "react": {
+                "version": "18.3.1",
+                "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="
+              },
+              "react-dom": {
+                "version": "18.3.1",
+                "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+              },
+              "jsdom": {
+                "version": "26.1.0",
+                "integrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg=="
+              }
+            }
+          },
+          "broken": {
+            "lockSha256": "7d1917d74872f38b1999514c71ba70c5e7c6d90fb223eae2da6c31328974f59e",
+            "archives": [
+              {
+                "package": "@tanstack/react-router",
+                "version": "1.121.34",
+                "url": "https://registry.npmjs.org/@tanstack/react-router/-/react-router-1.121.34.tgz",
+                "integrity": "sha512-nQYUXh459/YX9tDOGUqBb8yCiUw4JjcCf1o9wtb9fMxy3hnP0iQNU2TeV1A1N4KCGKXV3ZzkhpBb6sJe3kd43Q==",
+                "archiveSha256": "b0092bffc1d608ef58c22b91fd2a946b0e7b78891d7b116a03e68611171e793b",
+                "bytes": 366851,
+                "lockSlot": "node_modules/@tanstack/react-router",
+                "verifiedEntries": {
+                  "package.json": "76938d817d75a0623e8c3af7fa90f69ea89ac4bd21dbf5ee4945cc6d333cd02d",
+                  "dist/cjs/index.cjs": "b5f3af99113b28de456b5bd4ce32fb5d5929dd22115373f1f797f1656c9fa15c"
+                }
+              },
+              {
+                "package": "@tanstack/router-core",
+                "version": "1.121.34",
+                "url": "https://registry.npmjs.org/@tanstack/router-core/-/router-core-1.121.34.tgz",
+                "integrity": "sha512-CRH9dC8uLfFOKUGTbtOcMPv+weNVt2xs+me34KLX0Yja2yHG99oAUCBwamXsVQPpfjLFPYeJuKyo98+Mg+Ppeg==",
+                "archiveSha256": "2ff9dbeddc85d0070ea77f0fbb1155bbc57c287fd78a18ab6ba61d0deaa5c11c",
+                "bytes": 259251,
+                "lockSlot": "node_modules/@tanstack/router-core",
+                "verifiedEntries": {
+                  "package.json": "f06b9c34f5b2bbc4655c4b594fcd083aa978956c0a18670cf2de6ee491e317da",
+                  "dist/cjs/index.cjs": "0143f41d34fa01a509c937e0b68b39572f1557a85061dd6893365a06eff2535c"
+                }
+              }
+            ],
+            "held": {
+              "react": {
+                "version": "18.3.1",
+                "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="
+              },
+              "react-dom": {
+                "version": "18.3.1",
+                "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+              },
+              "jsdom": {
+                "version": "26.1.0",
+                "integrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg=="
+              }
+            }
+          },
+          "fixed": {
+            "lockSha256": "488ae18bfc3789c3dbffd53fc420028c9bce1c7bc147131ab1db50392fc957ce",
+            "archives": [
+              {
+                "package": "@tanstack/react-router",
+                "version": "1.124.2",
+                "url": "https://registry.npmjs.org/@tanstack/react-router/-/react-router-1.124.2.tgz",
+                "integrity": "sha512-iDgcmtx8Ca8dFZWapp5i+pRRX3+Wp1zk9RCIvAXS+GmDYJFbBNZbYv5+lc9E/z50ScfR+lfovACMveSNnQA/JA==",
+                "archiveSha256": "736c3bd611010eda7c091852fa64c741b65ea191d732b93867ad1e321d97d1d9",
+                "bytes": 376094,
+                "lockSlot": "node_modules/@tanstack/react-router",
+                "verifiedEntries": {
+                  "package.json": "0fb531daf086583b3eaebff6bd9090e29ebe0db0a42cb01e272da480ac2229e5",
+                  "dist/cjs/index.cjs": "b5f3af99113b28de456b5bd4ce32fb5d5929dd22115373f1f797f1656c9fa15c"
+                }
+              },
+              {
+                "package": "@tanstack/router-core",
+                "version": "1.124.2",
+                "url": "https://registry.npmjs.org/@tanstack/router-core/-/router-core-1.124.2.tgz",
+                "integrity": "sha512-WpxgG5qbaCNZpmobobB9AWfH18jBD5g1lyFKyHUuPnbUZ19QhmKdEUIto2IDeS/vrSpx2BX7zZnZ/5C2Eg7bkw==",
+                "archiveSha256": "35e79ca86e9aebbcf6f0869cd042bdf21db090d6a2c1af47468089dd06dcc5dd",
+                "bytes": 300869,
+                "lockSlot": "node_modules/@tanstack/router-core",
+                "verifiedEntries": {
+                  "package.json": "3ce4f1d8b7ad7f7d142794affb402715005fde691b7d4bc67650e8e4383c719f",
+                  "dist/cjs/index.cjs": "0143f41d34fa01a509c937e0b68b39572f1557a85061dd6893365a06eff2535c"
+                }
+              }
+            ],
+            "held": {
+              "react": {
+                "version": "18.3.1",
+                "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="
+              },
+              "react-dom": {
+                "version": "18.3.1",
+                "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+              },
+              "jsdom": {
+                "version": "26.1.0",
+                "integrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg=="
+              }
+            }
+          }
+        },
+        "results": {
+          "before": {
+            "route": "/post",
+            "history": "/post",
+            "search": {
+              "panel": "open"
+            },
+            "visiblePost": true
+          },
+          "broken": {
+            "route": "/",
+            "history": "/",
+            "search": {
+              "panel": "open"
+            },
+            "visiblePost": false
+          },
+          "fixed": {
+            "route": "/post",
+            "history": "/post",
+            "search": {
+              "panel": "open"
+            },
+            "visiblePost": true
+          },
+          "explicitControl": {
+            "route": "/post",
+            "history": "/post",
+            "search": {
+              "panel": "open"
+            },
+            "visiblePost": true
+          }
+        }
+      }
+    }
+  }
+}
