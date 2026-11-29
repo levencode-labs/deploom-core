@@ -1,0 +1,97 @@
+{
+  "wheel": {
+    "mcp": "5a75b4c163c509693d78fba98c916a7fd34f508e",
+    "core": "012ebb579eeaa7d40de340f8ec3d99f4310b0a21",
+    "wheel": "deploom_mcp-0.2.35-py3-none-any.whl",
+    "bytes": 3254211,
+    "sha256": "afc6ad9303b812378038d415e718f8fcea809a023607a2b992876157dfabeeec"
+  },
+  "parity": [
+    {
+      "crossDomainRejected": true,
+      "equalRevisionRejected": true,
+      "exactRecordParity": true,
+      "installedLegacyWheel": true,
+      "legacyConsumer": "0.2.33",
+      "lookupSemantics": true,
+      "records": 1530,
+      "schema": 2,
+      "stageBLookups": {
+        "exactQueries": 9,
+        "records": 5,
+        "schema": 2,
+        "unsupportedManagerQueries": 6
+      }
+    },
+    {
+      "crossDomainRejected": true,
+      "equalRevisionRejected": "covered-by-separate-full-parity",
+      "exactRecordParity": true,
+      "installedLegacyWheel": true,
+      "legacyConsumer": "0.2.33",
+      "lookupSemantics": true,
+      "records": 1530,
+      "schema": 2,
+      "stageBLookups": {
+        "exactQueries": 9,
+        "records": 5,
+        "schema": 2,
+        "unsupportedManagerQueries": 6
+      }
+    },
+    {
+      "equalRevisionReplacement": "REJECTED",
+      "evidenceLevels": {
+        "fixture-behavior": 206,
+        "module-load": 124,
+        "source-inspection": 70,
+        "source-pinned-metadata": 1103,
+        "typecheck": 27
+      },
+      "installedRuntime": null,
+      "legacyV2": "PASS",
+      "records": 1530,
+      "registryRequests": 0,
+      "scopedV3": "PASS",
+      "signedFreshness": {
+        "v2": {
+          "altered": "REFUSED",
+          "expiresAt": 1796594526,
+          "indexSha256": "863474c85c7bc4ae774594259bbc2d43dd01c704f66bca98ba1c987dabf32916",
+          "issuedAt": 1795989726,
+          "missing": "REFUSED",
+          "records": 1530
+        },
+        "v3": {
+          "altered": "REFUSED",
+          "expiresAt": 1796594526,
+          "indexSha256": "cea18680b7e876963f52e287bc53d82ccc19250e7c6bdee973c61135ff01f2b1",
+          "issuedAt": 1795989726,
+          "missing": "REFUSED",
+          "records": 1530
+        }
+      },
+      "signedMissingScope": "REJECTED",
+      "sourceSha256": "1ce0090f5c0479389be7cc9efb4eaa59a0e5ea3cfe3001fcb9b7a40d479c8992",
+      "stageBLookups": {
+        "currentV2": {
+          "exactQueries": 9,
+          "records": 5,
+          "schema": 2,
+          "unsupportedManagerQueries": 6
+        },
+        "currentV3": {
+          "exactQueries": 9,
+          "records": 5,
+          "schema": 3,
+          "unsupportedManagerQueries": 6
+        },
+        "legacyV2": "PASS"
+      },
+      "v2LookupSemantics": "PASS"
+    }
+  ],
+  "zipSha256": "2b9b0e5d7857263a35b859887b17a2dd3c9353429447df8c7472ded86574addb",
+  "run": 46315278303,
+  "artifact": 15332195001
+}
