@@ -1,5 +1,5 @@
 {
-  "checkpoint": "2026-11-29 15:46:30 UTC",
+  "checkpoint": "2026-11-29 16:18:42 UTC",
   "sources": {
     "DepLoom_Audit_2026-11-29.docx": "9524f35239197f8eb923f842d215bae9225aa00b6375b29d59394004a0fb0e38",
     "DepLoom_Reaudit_2026-11-29.xlsx": "6f2cf3ca4b7fdb018785fc704db2dd0976ae88169baa24b78259e7368654d1f2",
@@ -97,16 +97,17 @@
         "core/D04-published-replay.json",
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/osv_offline.py"
       ],
-      "implementation": "Verified bounded SQLite image, query-only connection, plan-lifetime pin and fail-closed fallback.",
-      "verification": "Same test read a HIGH then an empty reason after same-size change on main; candidate returns SNAPSHOT_INTEGRITY_UNCONFIRMED. 19 focused tests passed. Initial full CI failed in partial plan publishing. Fixed in candidate; full CI passed. MCP reason projection and installed qualification remain open.",
-      "merge": null,
+      "implementation": "Core immutable verified read-only image and historical replay API merged; MCP draft projects the typed integrity reason and reuses the verified connection in historical replay.",
+      "verification": "Before: repeated SQLite connections for two legacy rows; current-security projection dropped the reason. After: 6 MCP tests passed on combined candidate sources, 15 Core tests passed. Candidate MCP wheel awaits coordinated Core gitlink/manifest.",
+      "merge": "Core b1eece610f655a3b370681b4bf2d676f25bab283; MCP pending",
       "publication": null,
       "installed": null,
       "profiles": [
         "Native Windows Python 3.13.17 and local Python 3.14; CI Linux 3.12/3.13 and Windows 3.12"
       ],
       "changeEvidence": [
-        "https://github.com/levencode-labs/deploom-core/pull/28"
+        "https://github.com/levencode-labs/deploom-core/pull/28",
+        "https://github.com/levencode-labs/deploom-mcp/pull/60"
       ]
     },
     {
@@ -141,8 +142,8 @@
         "mcp/published-reproductions.json",
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/server.py"
       ],
-      "implementation": "Validate all state candidates and managed children before writes, suppress tempfile directory write probes.",
-      "verification": "Before fix direct rejection created deploom-mcp and registry-metadata-cache. Final focused native result: 18 passed, one existing symbolic-link privilege skip (WinError 1314). Actual NTFS junction, empty-directory diff, fallback to the second external temp all passed.",
+      "implementation": "MCP and standalone CLI now select fallback candidates without temp-file probes and validate output and cache before mkdir.",
+      "verification": "Both new controls failed before. On Windows Python 3.13.17, 28 passed and 1 symlink-privilege skip; NTFS junction passed. CI requalification after merging main into #55 pending.",
       "merge": null,
       "publication": null,
       "installed": null,
@@ -165,13 +166,19 @@
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/peer_solver_transition.py",
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/peer_solver_model.py"
       ],
-      "implementation": null,
-      "verification": null,
-      "merge": null,
+      "implementation": "Grouped cardinalities return unresolved UNSUPPORTED_TRANSITION_CARDINALITY without safe groups. Both production callers handle the unresolved result.",
+      "verification": "Original audit replay: before safe=true for invalid singleton intermediate, after safe=false. Exhaustive four-state regression and 81 focused tests, two production-call-site smokes, full CI at the PR head. Independent review passed.",
+      "merge": "c0da6ec72fd3a8868c6bc14a167101a31f068890",
       "publication": null,
       "installed": null,
-      "profiles": [],
-      "changeEvidence": []
+      "profiles": [
+        "Native Windows Python 3.12.14, Z3 4.13.0.0",
+        "GitHub native Linux/Windows CI"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-core/pull/31",
+        "https://github.com/levencode-labs/deploom-core/actions/runs/46280742744"
+      ]
     },
     {
       "id": "D08",
@@ -206,13 +213,18 @@
         "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/docs/hosted-audit.js",
         "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/docs/tree-advisories.js"
       ],
-      "implementation": null,
-      "verification": null,
+      "implementation": "Bounded source retrieval, compressed/expanded limits, finite refresh/fallback and stale finding retention in Playground draft.",
+      "verification": "Earlier before/after and 93 passed on each native Windows/Linux job. Real Sites fallback can serve double gzip and chunked length. Candidate is held until the bounded client accepts the normal same-origin archive with unavailable public backup.",
       "merge": null,
       "publication": null,
       "installed": null,
       "profiles": [],
-      "changeEvidence": []
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-playground/pull/13",
+        "https://github.com/levencode-labs/deploom-playground/pull/14",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46282234195",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46281387232"
+      ]
     },
     {
       "id": "G01",
@@ -227,8 +239,8 @@
         "https://github.com/levencode-labs/deploom-core/issues/25",
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/.github/workflows/audit.yml"
       ],
-      "implementation": "Always-reporting native audit gate merged; nine-context strict MCP ruleset prepared.",
-      "verification": "36 local aggregate controls plus two merge-diff fixtures passed. PR jobs and aggregate passed. GitHub Confirm access challenge appeared on Create; effective rule creation/readback and negative enforcement controls pending. Core ruleset 28332559 remained active at intake.",
+      "implementation": "MCP native aggregate in main; main rulesets read back active with no bypass actors and strict GitHub Actions checks (Core 4, MCP 9).",
+      "verification": "Non-draft disposable PRs both blocked with zero runs, then blocked with a failed required check. On the repaired head Core #32 reported behind despite 4 successful checks; MCP #59 reported clean with 9 required checks successful. Core #31 and #28 passed strict settings and merged. A merge attempt on the disposable behind control was rejected by the client approval reviewer before reaching GitHub. MCP behind-control result pending.",
       "merge": "33ae6b0f608364d6144de70f29165b655f23b135 (MCP gate workflow only)",
       "publication": null,
       "installed": null,
@@ -236,7 +248,10 @@
         "GitHub Actions app 15368, Ubuntu/Windows native jobs"
       ],
       "changeEvidence": [
-        "https://github.com/levencode-labs/deploom-mcp/pull/57"
+        "https://github.com/levencode-labs/deploom-mcp/rules/28341197",
+        "https://github.com/levencode-labs/deploom-core/rules/28332559",
+        "https://github.com/levencode-labs/deploom-core/pull/32",
+        "https://github.com/levencode-labs/deploom-mcp/pull/59"
       ]
     },
     {
@@ -252,13 +267,18 @@
         "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/.github/workflows/mirror-playground.yml",
         "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/.github/workflows/osv-snapshot.yml"
       ],
-      "implementation": null,
-      "verification": null,
+      "implementation": "PR regression workflow with pinned Actions, full Windows/Linux test suite and reporting aggregate.",
+      "verification": "Negative control PR #14 ran 92 tests on both OS: one intentional failure and failed aggregate. CI passed for updated #13 (93 tests each OS). Required rule and post-publication checks pending.",
       "merge": null,
       "publication": null,
       "installed": null,
       "profiles": [],
-      "changeEvidence": []
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-playground/pull/13",
+        "https://github.com/levencode-labs/deploom-playground/pull/14",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46282234195",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46281387232"
+      ]
     },
     {
       "id": "Q01",
@@ -342,8 +362,8 @@
         "https://github.com/levencode-labs/deploom-core/settings",
         "https://github.com/levencode-labs/deploom-mcp/settings"
       ],
-      "implementation": null,
-      "verification": null,
+      "implementation": "Enabled future release immutability for Core and MCP in GitHub General settings.",
+      "verification": "Both repositories showed Enable release immutability checked after reloading General settings. The release workflows invoke the draft/upload/publish sequence. Separate tag rules, negative controls, new-release readback and key-rotation/recovery documentation outstanding.",
       "merge": null,
       "publication": null,
       "installed": null,
@@ -1062,13 +1082,18 @@
         "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/docs/hosted-audit.js",
         "https://github.com/levencode-labs/deploom-playground/blob/edabf1af5dea5669d3480e48f17e3500a6fc546f/docs/tree-advisories.js"
       ],
-      "implementation": null,
-      "verification": null,
+      "implementation": "Bounded source retrieval, compressed/expanded limits, finite refresh/fallback and stale finding retention in Playground draft.",
+      "verification": "Earlier before/after and 93 passed on each native Windows/Linux job. Real Sites fallback can serve double gzip and chunked length. Candidate is held until the bounded client accepts the normal same-origin archive with unavailable public backup.",
       "merge": null,
       "publication": null,
       "installed": null,
       "profiles": [],
-      "changeEvidence": []
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-playground/pull/13",
+        "https://github.com/levencode-labs/deploom-playground/pull/14",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46282234195",
+        "https://github.com/levencode-labs/deploom-playground/actions/runs/46281387232"
+      ]
     },
     {
       "id": "N03",
@@ -1102,7 +1127,7 @@
         {
           "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46280010945",
           "name": "headless-core-ci",
-          "status": "in_progress"
+          "status": "success"
         }
       ]
     },
@@ -1110,11 +1135,11 @@
       "repo": "core",
       "num": 28,
       "pr": "https://github.com/levencode-labs/deploom-core/pull/28",
-      "head": "0d4bada0ef6de937a3fbd1de968763d2b63e1cf0",
-      "merged": null,
+      "head": "f3f17572b585203f917c7a8efa7ff04f45165f11",
+      "merged": "b1eece610f655a3b370681b4bf2d676f25bab283",
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46279361042",
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46282179821",
           "name": "headless-core-ci",
           "status": "success"
         }
@@ -1144,7 +1169,21 @@
         {
           "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46279895442",
           "name": "headless-core-ci",
-          "status": "in_progress"
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "core",
+      "num": 31,
+      "pr": "https://github.com/levencode-labs/deploom-core/pull/31",
+      "head": "aaa08e6d7af3d26762f2eb1ace2ffa090ea72483",
+      "merged": "c0da6ec72fd3a8868c6bc14a167101a31f068890",
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46280742744",
+          "name": "headless-core-ci",
+          "status": "success"
         }
       ]
     },
@@ -1156,11 +1195,6 @@
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46280017923",
-          "name": "audit-native",
-          "status": "in_progress"
-        },
-        {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46280017905",
           "name": "proxy-osv-live",
           "status": "success"
@@ -1168,7 +1202,12 @@
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46280017893",
           "name": "ci",
-          "status": "in_progress"
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46280017923",
+          "name": "audit-native",
+          "status": "success"
         }
       ]
     },
@@ -1176,27 +1215,27 @@
       "repo": "mcp",
       "num": 55,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/55",
-      "head": "c4db4ed4fe5a9db2c93a8e533fb47675ff85e723",
+      "head": "a8d080172c834528658c10d0348c38034d2f9c84",
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46279456901",
-          "name": "audit-native",
-          "status": "success"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46279456900",
-          "name": "d1-pilot-no-agent-preflight",
-          "status": "success"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46279456902",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282934141",
           "name": "ci",
           "status": "in_progress"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46279456892",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282934029",
           "name": "proxy-osv-live",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282934120",
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282934014",
+          "name": "audit-native",
           "status": "success"
         }
       ]
@@ -1209,11 +1248,6 @@
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46279735535",
-          "name": "ci",
-          "status": "in_progress"
-        },
-        {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46279735547",
           "name": "proxy-osv-live",
           "status": "success"
@@ -1221,6 +1255,11 @@
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46279735591",
           "name": "audit-native",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46279735535",
+          "name": "ci",
           "status": "success"
         }
       ]
@@ -1254,15 +1293,71 @@
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46279855071",
           "name": "ci",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "mcp",
+      "num": 60,
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/60",
+      "head": "5372132e7e05b40e200fc34c28fe0c6b7ec0b68f",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282804910",
+          "name": "proxy-osv-live",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282804896",
+          "name": "ci",
           "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46282804866",
+          "name": "audit-native",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "playground",
+      "num": 13,
+      "pr": "https://github.com/levencode-labs/deploom-playground/pull/13",
+      "head": "96caa65fbd4a6ed56e4314807a6f785d96bc404d",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-playground/actions/runs/46282234195",
+          "name": "Playground regression",
+          "status": "success"
         }
       ]
     }
   ],
   "nextActions": [
-    "Read back MCP ruleset after GitHub Confirm access; enforce on safe control PRs.",
-    "Recheck current-head CI for the listed PRs and independent review follow-ups.",
-    "Finish MCP integrity-reason projection, single verified reader in historical replay, and detached POSIX ownership qualification before release acceptance.",
-    "D07 and Playground D09/N02/G02 are being developed independently. Stage 3–6 delivery remains open."
-  ]
+    "Qualify merged Core content and update exact MCP gitlink and release manifest before installed D01/D04 controls.",
+    "Complete D02/D03 detached descendant ownership plus #53 receipt recovery.",
+    "Qualify real Playground single-source fallback, enforce required gate, protect release tags.",
+    "Stages 3–6 remain open."
+  ],
+  "enforcementControls": {
+    "core": {
+      "rule": 28332559,
+      "missing": "9c68560a1bb2ba5f1d28709af4bbb69d8358df5d",
+      "failed": "b18ea642f89de2a40b7883821245a64ef47f2321",
+      "greenBehind": "8e2e211c1d97e74ea3d69fb795b8d54056f073db",
+      "failedRun": 46281460954,
+      "greenRun": 46281805823
+    },
+    "mcp": {
+      "rule": 28341197,
+      "missing": "d843614d644ceb01406a036eb4a416298ab862c1",
+      "failed": "ac40ed024c30685dd7c68145630b49bd6b25fc50",
+      "greenCurrent": "05973bd78b0e78061e05884b8422674a7a7de747",
+      "failedRun": 46281454716,
+      "greenRun": 46281796719
+    }
+  }
 }
