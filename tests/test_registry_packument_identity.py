@@ -13,6 +13,7 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from types import MappingProxyType
 from unittest.mock import patch
 
 import dependency_live_roadmap_generator as core
@@ -148,6 +149,65 @@ class RegistryPackumentIdentityTests(unittest.TestCase):
         self.assertEqual(expected, second.fetch_npm_metadata(PACKAGE))
         self.assertEqual((1, 0), second.metadata_cache_stats())
         self.assertEqual(1, len(self.requests))
+
+    def test_internal_packument_is_owned_immutable_and_public_copy_keeps_json_shape(self):
+        expected = self._packument()
+        expected["versions"][VERSION]["keywords"] = ["one", {"name": "nested"}]
+        self.responses.append({"body": expected})
+        client = self._client()
+        internal, _ = client._fetch_npm_metadata_result(PACKAGE)
+        record = internal["versions"][VERSION]
+        self.assertIs(internal, client._fetch_npm_metadata_result(PACKAGE)[0])
+        with self.assertRaises(TypeError):
+            record["dist"]["tarball"] = "https://unapproved.invalid"
+        with self.assertRaises(TypeError):
+            record["keywords"][1]["name"] = "changed"
+        with self.assertRaises(AttributeError):
+            record["keywords"].append("changed")
+        public = client.fetch_npm_metadata(PACKAGE)
+        self.assertEqual(json.dumps(expected, sort_keys=True), json.dumps(public, sort_keys=True))
+        public["versions"][VERSION]["keywords"][1]["name"] = "changed"
+        public["versions"][VERSION]["dist"]["tarball"] = "https://unapproved.invalid"
+        self.assertEqual(client.fetch_npm_metadata(PACKAGE), expected)
+        self.assertEqual(client.registry_tarball_url(internal, VERSION),
+                         expected["versions"][VERSION]["dist"]["tarball"])
+        from workspace_health_evidence import collect_workspace_health_facts
+        client.draft = True
+        args = {"lag_months": 6, "osv_allowed_names": frozenset()}
+        raw = collect_workspace_health_facts(client, {PACKAGE: expected}, {PACKAGE: [VERSION]}, **args)
+        frozen = collect_workspace_health_facts(client, {PACKAGE: internal}, {PACKAGE: [VERSION]}, **args)
+        self.assertEqual(raw, frozen)
+        self.assertEqual(len(self.requests), 1)
+
+    def test_mutation_of_a_legacy_nested_entry_still_triggers_validation_and_recovery(self):
+        client = self._client()
+        legacy = self._packument()
+        client.npm_cache[PACKAGE] = legacy
+        self.assertEqual(client.fetch_npm_metadata(PACKAGE), legacy)
+        legacy["versions"][VERSION]["dist"]["tarball"] = []
+        self.responses.append({"body": self._packument()})
+        self.assertEqual(client.fetch_npm_metadata(PACKAGE), self._packument())
+        self.assertEqual(len(self.requests), 1)
+
+    def test_foreign_mapping_and_a_validated_value_from_another_context_are_not_reused(self):
+        client = self._client()
+        client.metadata_cache_ttl = 0
+        self.responses.append({"body": self._packument()})
+        old, _ = client._fetch_npm_metadata_result(PACKAGE)
+        for change in ("registry", "request", "foreign"):
+            if change == "registry":
+                client.registry = self.registry + "/second"
+            elif change == "request":
+                client.session.headers["Accept"] = "application/vnd.npm.install-v1+json"
+            context, _ = client.metadata_request_context()
+            # Simulate a value arriving after the new context was established.
+            client._metadata_request_context = context
+            client.npm_cache[PACKAGE] = (MappingProxyType(self._packument()) if change == "foreign" else old)
+            expected = self._packument()
+            expected["dist-tags"]["latest"] = {"registry": "8.0.0", "request": "7.0.0", "foreign": "6.0.0"}[change]
+            self.responses.append({"body": expected})
+            self.assertEqual(client.fetch_npm_metadata(PACKAGE), expected)
+        self.assertEqual(len(self.requests), 4)
 
     def test_absent_optional_identity_fields_remain_supported(self):
         expected = self._packument()

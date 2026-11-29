@@ -13,13 +13,13 @@ def fetch_workspace_packuments(client, names):
     after return. The HTTP supervisor owns its deadline.
     """
     from dependency_live_roadmap_generator import (
-        DraftBudgetExceeded, RegistryInfrastructureError, _registry_prefetch_client,
+        DraftBudgetExceeded, RegistryInfrastructureError, _planning_packument, _registry_prefetch_client,
     )
     names = tuple(dict.fromkeys(names))
     context = client.metadata_request_context()
     deadline = client.deadline
     if len(names) < 2 or context[0] is None or not context[1] or deadline is None:
-        return {name: client.fetch_npm_metadata(name) for name in names}
+        return {name: _planning_packument(client, name) for name in names}
 
     workers = []
     last = {}
@@ -70,4 +70,4 @@ def fetch_workspace_packuments(client, names):
             else:
                 # On timeout the last request can still own this session.
                 future.add_done_callback(lambda _, session=worker.session: session.close())
-    return {name: client.fetch_npm_metadata(name) for name in names}
+    return {name: _planning_packument(client, name) for name in names}

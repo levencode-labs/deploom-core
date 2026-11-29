@@ -4,12 +4,15 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable
 from urllib.parse import urlsplit
 
 from semantic_version import Version
+
+from registry_request_context import request_credentials
 
 SOURCE = "REGISTRY_BULK_ADVISORY"
 _ENDPOINT = "/-/npm/v1/security/advisories/bulk"
@@ -103,6 +106,7 @@ def query_registry_advisories(
     timeout: tuple[float, float],
     trust_omitted_packages: bool = False,
     confirmed_omissions: frozenset[tuple[str, str]] = frozenset(),
+    confirmed_omission_credentials: Mapping[tuple[str, str], str] | None = None,
     max_match_evaluations: int | None = None,
 ) -> dict[tuple[str, str], RegistryAdvisoryEvidence]:
     """Query one trusted registry. The host supplies approval and omission policy.
@@ -110,7 +114,8 @@ def query_registry_advisories(
     `matches(range, version)` or `match_many(pairs)` must implement npm semver.
     A batch result has exactly one bool/None per comparison in the same order;
     None denotes an unsupported range. Missing package keys are unknown unless the host
-    has established that omission is the registry's negative response.
+    has established that omission is the registry's negative response. Credential-bound
+    confirmations are effective only when the dispatched POST used the same credentials.
     """
     requested = tuple(dict.fromkeys(pairs))
     if not requested:
@@ -138,6 +143,12 @@ def query_registry_advisories(
         ) as response:
             if response.status_code != 200:
                 return unknown("REGISTRY_HTTP_ERROR")
+            if confirmed_omission_credentials:
+                credentials = request_credentials(getattr(response, "request", None), "POST")
+                if credentials is not None:
+                    confirmed_omissions = confirmed_omissions.union(
+                        pair for pair, expected in confirmed_omission_credentials.items() if expected == credentials
+                    )
             body = bytearray()
             for chunk in response.iter_content(chunk_size=65536):
                 if len(body) + len(chunk) > _MAX_BODY_BYTES:
