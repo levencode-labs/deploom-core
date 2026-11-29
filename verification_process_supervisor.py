@@ -363,6 +363,7 @@ def _quiesce_owned_tree(
     progress: Optional[ProgressCallback],
     progress_label: str,
     hard_timeout_seconds: float = 12.0,
+    signal_posix_group: bool = True,
 ) -> tuple[str, int, int, int]:
     """Terminate descendants and prove the strongest available quiescence."""
     started = time.monotonic()
@@ -392,7 +393,7 @@ def _quiesce_owned_tree(
         quiescence_ms = int((time.monotonic() - started) * 1000)
         return "guaranteed-tree", terminated, 0, quiescence_ms
 
-    if pgid > 0:
+    if signal_posix_group and pgid > 0:
         terminated += _kill_posix_process_group(pgid)
 
     if _LINUX_SUBREAPER:
@@ -447,7 +448,8 @@ def _quiesce_owned_tree(
         try:
             os.killpg(pgid, 0)
             remaining = 1
-            _kill_posix_process_group(pgid)
+            if signal_posix_group:
+                _kill_posix_process_group(pgid)
             time.sleep(0.05)
         except ProcessLookupError:
             remaining = 0
@@ -600,59 +602,12 @@ def run_supervised(
     interval = max(1, int(progress_interval_seconds or 15))
     if timeout_seconds > 0:
         interval = min(interval, max(1, int(timeout_seconds)))
-    if namespace is None:
-        process: subprocess.Popen[str] = subprocess.Popen(launch_args, **popen_kwargs)
-    else:
-        process = None
-        try:
-            process = subprocess.Popen(namespace.launch(popen_kwargs), **popen_kwargs)
-            namespace.attach(process, started + (timeout_seconds if timeout_seconds > 0 else 5))
-        except BaseException as exc:
-            namespace.cleanup(process)
-            if process is not None and process.stdout is not None:
-                process.stdout.close()
-            if isinstance(exc, (OSError, LinuxPidNamespaceError)):
-                raise ProcessSupervisionError("PROCESS_SUPERVISION_LINUX_NAMESPACE_UNPROVEN") from exc
-            raise
-    # A handful of historical unit tests use minimal Popen doubles. Keep that
-    # seam without weakening production: real subprocess.Popen always exposes
-    # stdout/wait and therefore always takes the supervised path below.
-    if not hasattr(process, "wait") or not hasattr(process, "stdout"):
-        stdout, _stderr = process.communicate(timeout=None if timeout_seconds == 0 else max(1, int(timeout_seconds)))
-        completed = subprocess.CompletedProcess(
-            list(argv), int(getattr(process, "returncode", 0) or 0),
-            stdout=stdout or "", stderr=None,
-        )
-        setattr(completed, "supervision", SupervisionMetadata(quality="test-double"))
-        setattr(completed, "captured_bytes", len((stdout or "").encode("utf-8", errors="replace")))
-        setattr(completed, "dropped_bytes", 0)
-        setattr(completed, "output_truncated", False)
-        return completed
-    pgid = process.pid if os.name != "nt" else 0
-    job = _WindowsJob() if os.name == "nt" else None
-    if job is not None:
-        attached = job.attach(process)
-        if not attached:
-            try:
-                process.kill()
-            except OSError:
-                pass
-            job.close()
-            raise ProcessSupervisionError(
-                "PROCESS_SUPERVISION_UNAVAILABLE: Windows Job Object attach failed"
-                + (f" ({job.error})" if job.error else "")
-            )
-        try:
-            _resume_windows_process(process)
-        except ProcessSupervisionError:
-            job.terminate(exit_code=1)
-            job.close()
-            raise
-        _emit(progress, f"{progress_label}: process supervisor=windows-job-object; attachBeforeExecution=true; pid={process.pid}")
-    elif namespace is None and _LINUX_SUBREAPER:
-        _emit(progress, f"{progress_label}: process supervisor=linux-subreaper-session; pid={process.pid}")
-    elif namespace is None:
-        _emit(progress, f"{progress_label}: process supervisor=posix-process-group-best-effort; pid={process.pid}")
+    process = None
+    job = None
+    pgid = 0
+    reader_thread = None
+    reader_started = False
+    tree_closed = False
 
     def reader() -> None:
         stream = process.stdout
@@ -679,27 +634,70 @@ def run_supervised(
             except (OSError, ValueError):
                 pass
 
-    reader_thread = threading.Thread(
-        target=reader,
-        name=f"deploom-output-{process.pid}",
-        daemon=True,
-    )
     next_progress = started + interval
     timed_out = False
     return_code = 0
     metadata: Optional[SupervisionMetadata] = None
 
-    def terminate_owned():
+    def terminate_owned(*, report_progress=False):
         if namespace is None:
-            terminate_process_tree(process, job=job, progress=progress, progress_label=progress_label)
+            terminate_process_tree(
+                process, job=job, progress=progress if report_progress else None,
+                progress_label=progress_label,
+            )
         else:
             namespace.terminate()
 
     try:
+        if namespace is None:
+            process = subprocess.Popen(launch_args, **popen_kwargs)
+        else:
+            try:
+                process = subprocess.Popen(namespace.launch(popen_kwargs), **popen_kwargs)
+                namespace.attach(process, started + (timeout_seconds if timeout_seconds > 0 else 5))
+            except (OSError, LinuxPidNamespaceError) as exc:
+                raise ProcessSupervisionError("PROCESS_SUPERVISION_LINUX_NAMESPACE_UNPROVEN") from exc
+
+        # Historical minimal Popen doubles expose communicate but no wait/stdout.
+        if not hasattr(process, "wait") or not hasattr(process, "stdout"):
+            tree_closed = True
+            stdout, _stderr = process.communicate(timeout=None if timeout_seconds == 0 else max(1, int(timeout_seconds)))
+            completed = subprocess.CompletedProcess(
+                list(argv), int(getattr(process, "returncode", 0) or 0),
+                stdout=stdout or "", stderr=None,
+            )
+            setattr(completed, "supervision", SupervisionMetadata(quality="test-double"))
+            setattr(completed, "captured_bytes", len((stdout or "").encode("utf-8", errors="replace")))
+            setattr(completed, "dropped_bytes", 0)
+            setattr(completed, "output_truncated", False)
+            return completed
+
+        if os.name == "nt":
+            job = _WindowsJob()
+            if not job.attach(process):
+                raise ProcessSupervisionError(
+                    "PROCESS_SUPERVISION_UNAVAILABLE: Windows Job Object attach failed"
+                    + (f" ({job.error})" if job.error else "")
+                )
+            _resume_windows_process(process)
+            backend = "windows-job-object; attachBeforeExecution=true"
+        else:
+            pgid = process.pid
+            if namespace is not None:
+                backend = "linux-pid-namespace; attachBeforeExecution=true"
+            elif _LINUX_SUBREAPER:
+                backend = "linux-subreaper-session"
+            else:
+                backend = "posix-process-group-best-effort"
+
+        reader_thread = threading.Thread(
+            target=reader,
+            name=f"deploom-output-{process.pid}",
+            daemon=True,
+        )
         reader_thread.start()
-        if namespace is not None:
-            _emit(progress, f"{progress_label}: process supervisor=linux-pid-namespace; "
-                            f"attachBeforeExecution=true; pid={process.pid}")
+        reader_started = True
+        _emit(progress, f"{progress_label}: process supervisor={backend}; pid={process.pid}")
         while process.poll() is None:
             now = time.monotonic()
             elapsed = now - started
@@ -710,7 +708,7 @@ def run_supervised(
                     f"{progress_label}: HARD_TIMEOUT after {int(elapsed)}s; "
                     f"terminating owned process tree pid={process.pid}",
                 )
-                terminate_owned()
+                terminate_owned(report_progress=True)
                 break
             if now >= next_progress:
                 _emit(
@@ -747,6 +745,7 @@ def run_supervised(
         reader_thread.join(timeout=3.0)
         if namespace is not None and reader_thread.is_alive():
             raise ProcessSupervisionError("PROCESS_SUPERVISION_LINUX_NAMESPACE_OUTPUT_REMAINS")
+        tree_closed = True
         output, captured_bytes, dropped_bytes, truncated = capture.render()
         metadata = SupervisionMetadata(
             quality=quality,
@@ -782,9 +781,37 @@ def run_supervised(
         setattr(completed, "output_truncated", truncated)
         return completed
     finally:
-        if namespace is not None:
-            namespace.cleanup(process)
-        elif process.poll() is None:
-            terminate_owned()
-        if job is not None:
-            job.close()
+        try:
+            if namespace is not None:
+                try:
+                    if namespace.pidfd is not None and not tree_closed:
+                        namespace.terminate()
+                        if not namespace.closed(3):
+                            raise ProcessSupervisionError("PROCESS_SUPERVISION_LINUX_NAMESPACE_INIT_REMAINS")
+                finally:
+                    namespace.cleanup(process)
+            elif process is not None and not tree_closed:
+                # Do not call a failed progress callback or signal a recycled POSIX group.
+                if process.returncode is None or (job is not None and job.attached):
+                    terminate_owned()
+                try:
+                    process.wait(timeout=5.0)
+                except subprocess.TimeoutExpired as exc:
+                    raise ProcessSupervisionError(
+                        f"PROCESS_SUPERVISION_PARENT_REMAINS: pid={process.pid}"
+                    ) from exc
+                if os.name != "nt" or (job is not None and job.attached):
+                    _quiesce_owned_tree(
+                        process, job=job, pgid=pgid, linux_token=linux_token,
+                        progress=None, progress_label=progress_label, signal_posix_group=False,
+                    )
+        finally:
+            if job is not None:
+                job.close()
+            if process is not None and not tree_closed and process.stdout is not None:
+                if reader_started:
+                    reader_thread.join(timeout=3.0)
+                    if reader_thread.is_alive():
+                        raise ProcessSupervisionError("PROCESS_SUPERVISION_OUTPUT_REMAINS")
+                else:
+                    process.stdout.close()
