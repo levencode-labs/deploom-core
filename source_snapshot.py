@@ -1577,21 +1577,33 @@ def _retain_live_source_watcher(snapshot, candidate, live_root, live_project):
     # Only the complete manifest comparison can establish the first boundary.
     # Delivery and both identities must still match before publishing a watcher.
     watcher, root_identity, project_identity = candidate
-    if watcher.errors or not _drain_watcher(watcher, live_root):
-        return False
-    if (
-        not watcher._thread or not watcher._thread.is_alive()
-        or watcher.errors or _content_relevant_events(list(watcher.events))
-        or _tree_object_identity(live_root) != root_identity
-        or _tree_object_identity(live_project) != project_identity
-    ):
-        return False
-    key = _active_key(snapshot.original_project_path)
-    with _LOCK:
-        if key in _LIVE_SOURCE_WATCHERS:
-            return False
-        _LIVE_SOURCE_WATCHERS[key] = snapshot, watcher, root_identity, project_identity
-    return True
+    drained = not watcher.errors and _drain_watcher(watcher, live_root)
+    thread_alive = drained and watcher._thread and watcher._thread.is_alive()
+    if watcher.errors:
+        reason = "OVERFLOW" if any("overflow" in error.lower() for error in watcher.errors) else "DELIVERY"
+    elif not drained:
+        reason = "DRAIN"
+    elif not thread_alive:
+        reason = "THREAD"
+    elif _content_relevant_events(list(watcher.events)):
+        reason = "RELEVANT_EVENT"
+    elif (_tree_object_identity(live_root) != root_identity
+          or _tree_object_identity(live_project) != project_identity):
+        reason = "IDENTITY"
+    else:
+        key = _active_key(snapshot.original_project_path)
+        with _LOCK:
+            if key not in _LIVE_SOURCE_WATCHERS:
+                _LIVE_SOURCE_WATCHERS[key] = snapshot, watcher, root_identity, project_identity
+                return True
+        reason = "EXISTING_WATCHER"
+    emit_observability_event(
+        "source.snapshot.live-continuity",
+        outcome="watcher-retention-refused",
+        failureReason=reason,
+        continuityRestored=False,
+    )
+    return False
 
 
 def source_snapshot_live_source_continuity(
