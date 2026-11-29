@@ -3138,9 +3138,9 @@ class LiveDataClient:
             )
             if cached is not None:
                 try:
-                    # Only reusable anonymous responses can populate the durable cache.
                     metadata = self._admit_owned_packument(
-                        pkg, cached, context, credentials=ANONYMOUS_REQUEST_CREDENTIALS,
+                        pkg, cached, context,
+                        credentials=ANONYMOUS_REQUEST_CREDENTIALS if isinstance(cached, DirectRegistryPackument) else None,
                     )
                 except RegistryMetadataError:
                     pass
@@ -3199,22 +3199,20 @@ class LiveDataClient:
                              and "public" in {d.strip().lower() for d in response.headers.get("Cache-Control", "").split(",")})
                 status = int(getattr(response, "status_code", 0) or 0)
                 prepared = getattr(response, "request", None)
-                credentials = request_credentials(prepared, "GET") if len(hops) == 1 else None
-                sent_headers = getattr(prepared, "headers", None)
-                direct_public = ((reusable or ephemeral) and self.registry == PUBLIC_NPM_REGISTRY
-                                 and getattr(response, "history", None) == [] and getattr(response, "url", None) == url
-                                 and getattr(prepared, "method", None) == "GET" and getattr(prepared, "url", None) == url
-                                 and isinstance(sent_headers, Mapping)
-                                 and not any(key.lower() in {"authorization", "proxy-authorization", "cookie"}
-                                             for key in sent_headers))
+                sent_url = getattr(prepared, "url", None)
+                direct = (len(hops) == 1 and isinstance(sent_url, str)
+                          and getattr(response, "url", None) == sent_url and sent_url.partition("?")[0] == url)
+                credentials = request_credentials(prepared, "GET") if direct else None
+                direct_anonymous = sent_url == url and credentials == ANONYMOUS_REQUEST_CREDENTIALS
                 if status == 304 and stale is not None:
                     response.close()
                     data = stale["data"]
-                    # A 304 cannot establish the provenance of previously unmarked bytes.
-                    if reusable and direct_public and stale.get("directAnonymousOrigin") is True:
+                    # A 304 can retain direct proof only for previously marked bytes.
+                    retains_proof = reusable and direct_anonymous and stale.get("directAnonymousOrigin") is True
+                    if retains_proof:
                         data = DirectRegistryPackument(data)
                     metadata = self._admit_owned_packument(
-                        pkg, data, context if reusable else None, credentials=credentials,
+                        pkg, data, context if reusable else None, credentials=credentials if retains_proof else None,
                     )
                     if reusable:
                         store_packument(self.metadata_cache_dir, self.registry, pkg, data,
@@ -3240,8 +3238,11 @@ class LiveDataClient:
                     return None, reusable
                 response.raise_for_status()
                 data = self._bounded_json(response)
-                if direct_public and status == 200 and isinstance(data, dict) and data.get("name") == pkg:
-                    data = AdvisoryOnlyPackument(data) if ephemeral else DirectRegistryPackument(data)
+                if direct_anonymous and status == 200 and isinstance(data, dict) and data.get("name") == pkg:
+                    if reusable:
+                        data = DirectRegistryPackument(data)
+                    elif ephemeral and self.registry == PUBLIC_NPM_REGISTRY:
+                        data = AdvisoryOnlyPackument(data)
                 metadata = self._admit_owned_packument(
                     pkg, data, context if cacheable else None, credentials=credentials,
                 )
@@ -5123,7 +5124,8 @@ def _prefetch_registry_metadata(
             try:
                 if cached is not None:
                     client.npm_cache[name] = client._admit_owned_packument(
-                        name, cached, context, credentials=ANONYMOUS_REQUEST_CREDENTIALS,
+                        name, cached, context,
+                        credentials=ANONYMOUS_REQUEST_CREDENTIALS if isinstance(cached, DirectRegistryPackument) else None,
                     )
                     continue
             except RegistryMetadataError:
@@ -5694,7 +5696,8 @@ def analyze_project(
         diagnostics = {}
         offline_query = isinstance(client, LiveDataClient) and os.environ.get("DEPLOOM_DRAFT_OSV_DIR")
         excluded_public_version = None
-        if offline_query and lock and (_has_direct_packument_proof(meta) or isinstance(meta, AdvisoryOnlyPackument)):
+        if (offline_query and lock and client.registry == PUBLIC_NPM_REGISTRY
+                and (_has_direct_packument_proof(meta) or isinstance(meta, AdvisoryOnlyPackument))):
             if public_lock_records is None:
                 public_lock_records = direct_public_lock_records(project.path, lock, dependencies)
             if not matches_lock(meta, name, current, public_lock_records.get((name, spec)),

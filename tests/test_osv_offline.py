@@ -381,6 +381,94 @@ class OfflineEvidenceTests(unittest.TestCase):
                 if status == "UNKNOWN":
                     self.assertEqual(evidence.reason, "COVERAGE_UNCONFIRMED")
 
+    def test_corporate_bulk_durable_cache_preserves_only_direct_get_proof(self):
+        import dependency_live_roadmap_generator as core
+
+        registry = "https://registry.example.test/npm"
+        metadata = registry + "/sample"
+        mirror = registry + "/mirror/sample"
+        advisory = registry + "/-/npm/v1/security/advisories/bulk"
+        pair = ("sample", "1.0.0")
+        packument = {"name": pair[0], "versions": {pair[1]: {
+            "name": pair[0], "version": pair[1], "dist": {"tarball": registry + "/sample.tgz"},
+        }}}
+        env = {"DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE": "1", "DEPLOOM_DRAFT_PRIVATE_SCOPES": "",
+               "DEPLOOM_DRAFT_REGISTRY_ADVISORY_SOURCE": registry, "DEPLOOM_DRAFT_CORPORATE_ADVISORY_SOURCE": registry}
+        proven = "NO_REPORTED_ADVISORIES"
+        for label, cold_redirect, legacy, revalidation_redirect, expected in (
+            ("direct", False, False, False, [proven, proven, proven, proven]),
+            ("redirect", True, False, False, ["UNKNOWN"] * 4),
+            ("unmarked", False, True, False, [proven, "UNKNOWN", "UNKNOWN", "UNKNOWN"]),
+            ("redirected-304", False, False, True, [proven, proven, "UNKNOWN", "UNKNOWN"]),
+        ):
+            with self.subTest(profile=label), patch.dict(os.environ, env):
+                client = core.LiveDataClient(
+                    registry, timeout=2, batch_size=8, sleep_sec=0,
+                    metadata_cache_dir=self.root / label, metadata_cache_ttl=20,
+                )
+                self.addCleanup(client.session.close)
+                observed = []
+                outcomes = []
+
+                def send(request, **kwargs):
+                    validator = request.headers.get("If-None-Match")
+                    observed.append((request.method, request.url, validator))
+                    response = requests.Response()
+                    response.url = request.url
+                    response.request = request
+                    response.headers["ETag"] = '"fixture"'
+                    response._content_consumed = True
+                    if request.method == "POST":
+                        self.assertEqual(request.url, advisory)
+                        response.status_code, response._content = 200, b"{}"
+                    else:
+                        self.assertIn(request.url, (metadata, mirror))
+                        redirect = revalidation_redirect if validator else cold_redirect
+                        if redirect and request.url == metadata:
+                            response.status_code, response._content = 302, b""
+                            response.headers["Location"] = mirror
+                        elif validator:
+                            response.status_code, response._content = 304, b""
+                        else:
+                            response.status_code, response._content = 200, json.dumps(packument).encode()
+                    return response
+
+                def assert_coverage():
+                    evidence = client.query_registry_advisory_evidence([pair], registry)[pair]
+                    outcomes.append(evidence.status)
+                    if evidence.status == "UNKNOWN":
+                        self.assertEqual(evidence.reason, "COVERAGE_UNCONFIRMED")
+
+                with patch.object(client.session.get_adapter(metadata), "send", side_effect=send):
+                    with patch("time.time", return_value=self.now):
+                        self.assertEqual(client.fetch_npm_metadata(pair[0]), packument)
+                        assert_coverage()
+                        if legacy:
+                            cache_file = next((self.root / label).rglob("*.json"))
+                            entry = json.loads(cache_file.read_bytes())
+                            entry.pop("directAnonymousOrigin", None)
+                            entry["data"]["directAnonymousOrigin"] = True
+                            cache_file.write_text(json.dumps(entry), encoding="utf-8")
+                        client.npm_cache.clear()
+                        self.assertEqual(client.fetch_npm_metadata(pair[0])["name"], pair[0])
+                        self.assertEqual(client.metadata_cache_stats(), (1, 1))
+                        assert_coverage()
+                    with patch("time.time", return_value=self.now + 40):
+                        client.npm_cache.clear()
+                        self.assertEqual(client.fetch_npm_metadata(pair[0])["name"], pair[0])
+                        assert_coverage()
+                        client.npm_cache.clear()
+                        core._prefetch_registry_metadata(client, [(pair[0], "runtime", pair[1])])
+                        assert_coverage()
+                expected_gets = [("GET", metadata, None)]
+                if cold_redirect:
+                    expected_gets.append(("GET", mirror, None))
+                expected_gets.append(("GET", metadata, '"fixture"'))
+                if revalidation_redirect:
+                    expected_gets.append(("GET", mirror, '"fixture"'))
+                self.assertEqual([event for event in observed if event[0] == "GET"], expected_gets)
+                self.assertEqual(outcomes, expected)
+
     def test_offline_names_never_reach_public_or_unapproved_endpoints(self):
         import dependency_live_roadmap_generator as core
         registry = "https://example.test/corporate"
