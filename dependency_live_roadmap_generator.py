@@ -160,7 +160,7 @@ from constraint_cache import (
     matching_dependency_failure_signature,
 )
 from copy import copy as shallow_copy
-from registry_request_context import request_context
+from registry_request_context import ANONYMOUS_REQUEST_CREDENTIALS, request_context, request_credentials
 from public_npm_identity import PUBLIC_NPM_REGISTRY, AdvisoryOnlyPackument, matches_lock, published_version
 from registry_metadata_cache import (
     DEFAULT_METADATA_CACHE_TTL_SECONDS,
@@ -3089,10 +3089,10 @@ class LiveDataClient:
             return data.identity == (self.registry, context, pkg)
         return valid_registry_packument_shape(data, expected_name=pkg)
 
-    def _admit_owned_packument(self, pkg, data, context):
+    def _admit_owned_packument(self, pkg, data, context, *, credentials=None):
         if context is not None:
             try:
-                return ValidatedRegistryPackument(self.registry, context, pkg, data)
+                return ValidatedRegistryPackument(self.registry, context, pkg, data, request_credentials=credentials)
             except ValueError as exc:
                 raise RegistryMetadataError(str(exc)) from None
         issue = registry_packument_error(data, expected_name=pkg)
@@ -3138,7 +3138,10 @@ class LiveDataClient:
             )
             if cached is not None:
                 try:
-                    metadata = self._admit_owned_packument(pkg, cached, context)
+                    # Only reusable anonymous responses can populate the durable cache.
+                    metadata = self._admit_owned_packument(
+                        pkg, cached, context, credentials=ANONYMOUS_REQUEST_CREDENTIALS,
+                    )
                 except RegistryMetadataError:
                     pass
                 else:
@@ -3196,6 +3199,7 @@ class LiveDataClient:
                              and "public" in {d.strip().lower() for d in response.headers.get("Cache-Control", "").split(",")})
                 status = int(getattr(response, "status_code", 0) or 0)
                 prepared = getattr(response, "request", None)
+                credentials = request_credentials(prepared, "GET") if len(hops) == 1 else None
                 sent_headers = getattr(prepared, "headers", None)
                 direct_public = ((reusable or ephemeral) and self.registry == PUBLIC_NPM_REGISTRY
                                  and getattr(response, "history", None) == [] and getattr(response, "url", None) == url
@@ -3209,7 +3213,9 @@ class LiveDataClient:
                     # A 304 cannot establish the provenance of previously unmarked bytes.
                     if reusable and direct_public and stale.get("directAnonymousOrigin") is True:
                         data = DirectRegistryPackument(data)
-                    metadata = self._admit_owned_packument(pkg, data, context if reusable else None)
+                    metadata = self._admit_owned_packument(
+                        pkg, data, context if reusable else None, credentials=credentials,
+                    )
                     if reusable:
                         store_packument(self.metadata_cache_dir, self.registry, pkg, data,
                                         self.metadata_cache_tool_version, context=context or "", validators=stale["validators"])
@@ -3236,7 +3242,9 @@ class LiveDataClient:
                 data = self._bounded_json(response)
                 if direct_public and status == 200 and isinstance(data, dict) and data.get("name") == pkg:
                     data = AdvisoryOnlyPackument(data) if ephemeral else DirectRegistryPackument(data)
-                metadata = self._admit_owned_packument(pkg, data, context if cacheable else None)
+                metadata = self._admit_owned_packument(
+                    pkg, data, context if cacheable else None, credentials=credentials,
+                )
                 if cacheable:
                     self.npm_cache[pkg] = metadata
                 if reusable and self.metadata_cache_dir is not None and self.metadata_cache_ttl > 0:
@@ -3309,26 +3317,27 @@ class LiveDataClient:
                 comparisons, timeout_seconds=timeout[1] if isinstance(timeout, tuple) else timeout,
             )
 
-        confirmed = set()
+        confirmed = {}
         if not anonymous_public and _corporate_advisory_fallback(self.registry):
             context, _ = self.metadata_request_context()
             for name, version in permitted:
                 meta = self.npm_cache.get(name)
                 if (context is None or context != self._metadata_request_context
                         or type(meta) is not ValidatedRegistryPackument
-                        or meta.identity != (self.registry, context, name)):
+                        or meta.identity != (self.registry, context, name)
+                        or meta.request_credentials is None):
                     continue
                 entry = (meta.get("versions") or {}).get(version) or {}
                 if (meta.get("name") == name and entry.get("name") == name and entry.get("version") == version
                         and self.registry_artifact_url_allowed(self.registry_tarball_url(meta, version))):
-                    confirmed.add((name, version))
+                    confirmed[name, version] = meta.request_credentials
 
         def query():
             with _stateless_npm_session() if anonymous_public else nullcontext(self.session) as session:
                 return query_registry_advisories(
                     session, self.registry, approved_registry, permitted,
-                    match_many=match_many, timeout=self._budgeted_timeout(), confirmed_omissions=frozenset(confirmed),
-                    max_match_evaluations=max_match_evaluations,
+                    match_many=match_many, timeout=self._budgeted_timeout(),
+                    confirmed_omission_credentials=confirmed, max_match_evaluations=max_match_evaluations,
                 )
         evidence = self._supervised(query)
         return {**blocked, **evidence}
@@ -5113,7 +5122,9 @@ def _prefetch_registry_metadata(
             cached = load_packument(cache_dir, client.registry, name, cache_ttl, context=context or "")
             try:
                 if cached is not None:
-                    client.npm_cache[name] = client._admit_owned_packument(name, cached, context)
+                    client.npm_cache[name] = client._admit_owned_packument(
+                        name, cached, context, credentials=ANONYMOUS_REQUEST_CREDENTIALS,
+                    )
                     continue
             except RegistryMetadataError:
                 pass

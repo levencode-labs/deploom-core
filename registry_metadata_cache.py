@@ -115,15 +115,17 @@ class ValidatedRegistryPackument(Mapping):
     """
 
     identity: tuple[str, str, str]
+    request_credentials: str | None
     direct: bool
     __data: dict
     __copy_source: str | None
 
-    def __init__(self, registry, context, name, fresh_json):
+    def __init__(self, registry, context, name, fresh_json, *, request_credentials=None):
         issue = diagnostics.registry_packument_error(fresh_json, expected_name=name)
         if issue:
             raise ValueError(issue)
         object.__setattr__(self, "identity", (registry, context, name))
+        object.__setattr__(self, "request_credentials", request_credentials)
         object.__setattr__(self, "direct", isinstance(fresh_json, DirectRegistryPackument))
         object.__setattr__(self, "_ValidatedRegistryPackument__data", fresh_json)
         object.__setattr__(self, "_ValidatedRegistryPackument__copy_source", None)

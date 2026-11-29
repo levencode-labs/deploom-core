@@ -9,6 +9,8 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
+import requests
+
 import osv_offline
 
 
@@ -257,7 +259,6 @@ class OfflineEvidenceTests(unittest.TestCase):
 
     def test_corporate_omission_only_for_confirmed_registry_version(self):
         import dependency_live_roadmap_generator as core
-        from unittest.mock import MagicMock
         registry = "https://registry.example.test/npm"
         name = "@team/sample"
         version = "1.0.0"
@@ -266,20 +267,31 @@ class OfflineEvidenceTests(unittest.TestCase):
         client.session.headers["Authorization"] = "fixture-a"
         packument = {"name": name, "versions": {version: {"name": name, "version": version,
             "dist": {"tarball": registry + "/@team/sample/-/sample-1.0.0.tgz"}}}}
-        client.session.post = MagicMock()
-        response = client.session.post.return_value.__enter__.return_value
-        response.status_code = 200
-        response.iter_content.return_value = [b"{}"]
+        observed_gets = []
+        advisory_status = 200
+
+        def send(request, **kwargs):
+            response = requests.Response()
+            response.request = request
+            response.url = request.url
+            if request.method == "GET":
+                observed_gets.append(request.headers["Authorization"])
+                response.status_code = 200
+                response._content = json.dumps(packument).encode()
+            elif request.method == "POST":
+                response.status_code = advisory_status
+                response._content = b"{}"
+            else:
+                raise AssertionError("unexpected request method")
+            response._content_consumed = True
+            return response
+
         env = {"DEPLOOM_DRAFT_OSV_DIR": str(self.root), "DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE": "1",
                "DEPLOOM_DRAFT_REGISTRY_ADVISORY_SOURCE": registry, "DEPLOOM_DRAFT_CORPORATE_ADVISORY_SOURCE": registry,
                "DEPLOOM_DRAFT_PRIVATE_SCOPES": "@team",
                "DEPLOOM_DRAFT_PRIVATE_METADATA_REGISTRY": registry}
-        with patch.dict(os.environ, env), patch.object(client.session, "get") as get, patch.object(
-                client.session, "send", side_effect=AssertionError("unexpected network")), patch.object(
-                client, "_bounded_json", return_value=packument):
+        with patch.dict(os.environ, env), patch.object(client.session, "send", side_effect=send):
             client.allow_registry_metadata_redirects = False
-            get.return_value.status_code = 200
-            get.return_value.headers = {}
             self.assertEqual(client.fetch_npm_metadata(name), packument)
             self.assertIsInstance(client.npm_cache[name], core.ValidatedRegistryPackument)
             diagnostics = {}
@@ -291,13 +303,83 @@ class OfflineEvidenceTests(unittest.TestCase):
             pair = (name, version)
             evidence = client.query_registry_advisory_evidence([pair], registry)[pair]
             self.assertEqual((evidence.status, evidence.reason), ("UNKNOWN", "COVERAGE_UNCONFIRMED"))
-            get.assert_called_once()
+            self.assertEqual(observed_gets, ["fixture-a"])
             self.assertEqual(client.fetch_npm_metadata(name), packument)
             evidence = client.query_registry_advisory_evidence([pair], registry)[pair]
             self.assertEqual(evidence.status, "NO_REPORTED_ADVISORIES")
-            response.status_code = 503
+            self.assertEqual(observed_gets, ["fixture-a", "fixture-b"])
+            advisory_status = 503
             with self.assertRaises(core.VulnerabilityEvidenceUnavailable):
                 client.query_osv_versions(name, [version])
+
+    def test_corporate_bulk_omission_requires_matching_dispatched_credentials(self):
+        import dependency_live_roadmap_generator as core
+
+        registry = "https://registry.example.test/npm"
+        name, version = "@team/sample", "1.0.0"
+        pair = (name, version)
+        metadata_path = "/npm/@team%2Fsample"
+        advisory_path = "/npm/-/npm/v1/security/advisories/bulk"
+        packument = {"name": name, "versions": {version: {
+            "name": name, "version": version, "dist": {"tarball": registry + "/sample.tgz"},
+        }}}
+        env = {"DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE": "1",
+               "DEPLOOM_DRAFT_REGISTRY_ADVISORY_SOURCE": registry, "DEPLOOM_DRAFT_CORPORATE_ADVISORY_SOURCE": registry,
+               "DEPLOOM_DRAFT_PRIVATE_SCOPES": "@team", "DEPLOOM_DRAFT_PRIVATE_METADATA_REGISTRY": registry}
+
+        for cookie_path, expires_after_metadata, get_cookie, post_cookie, status in (
+            (advisory_path, False, None, "tenant=fixture", "UNKNOWN"),
+            (metadata_path, False, "tenant=fixture", None, "UNKNOWN"),
+            (metadata_path, True, "tenant=fixture", None, "UNKNOWN"),
+            ("/npm", False, "tenant=fixture", "tenant=fixture", "NO_REPORTED_ADVISORIES"),
+            (None, False, None, None, "NO_REPORTED_ADVISORIES"),
+        ):
+            with self.subTest(cookie_path=cookie_path, expires_after_metadata=expires_after_metadata), patch.dict(os.environ, env):
+                client = core.LiveDataClient(
+                    registry, timeout=2, batch_size=8, sleep_sec=0,
+                    metadata_cache_dir=self.root / "metadata-cache", metadata_cache_ttl=600,
+                )
+                self.addCleanup(client.session.close)
+                if cookie_path is not None:
+                    client.session.cookies.set(
+                        "tenant", "fixture", domain="registry.example.test", path=cookie_path, expires=self.now + 60,
+                    )
+                observed = []
+
+                def send(request, **kwargs):
+                    observed.append((request.method, request.path_url, request.headers.get("Cookie")))
+                    response = requests.Response()
+                    response.status_code = 200
+                    response.url = request.url
+                    response.request = request
+                    response._content = json.dumps(packument if request.method == "GET" else {}).encode()
+                    response._content_consumed = True
+                    return response
+
+                with patch.object(client.session, "send", side_effect=send):
+                    with patch("time.time", return_value=self.now):
+                        self.assertEqual(client.fetch_npm_metadata(name), packument)
+                        context = client.metadata_request_context()
+                    with patch("time.time", return_value=self.now + (120 if expires_after_metadata else 0)):
+                        self.assertEqual(client.metadata_request_context(), context)
+                        evidence = client.query_registry_advisory_evidence([pair], registry)[pair]
+                    self.assertEqual(observed, [("GET", metadata_path, get_cookie), ("POST", advisory_path, post_cookie)])
+                    if cookie_path is None:
+                        client.npm_cache.clear()
+                        self.assertEqual(client.fetch_npm_metadata(name), packument)
+                        self.assertEqual(client.metadata_cache_stats(), (1, 1))
+                        warm = client.query_registry_advisory_evidence([pair], registry)[pair]
+                        self.assertEqual(warm.status, "NO_REPORTED_ADVISORIES")
+                        client.npm_cache.clear()
+                        core._prefetch_registry_metadata(client, [(name, "runtime", version)])
+                        warmed = client.query_registry_advisory_evidence([pair], registry)[pair]
+                        self.assertEqual(warmed.status, "NO_REPORTED_ADVISORIES")
+                        self.assertEqual([method for method, _, _ in observed], ["GET", "POST", "POST", "POST"])
+                    else:
+                        self.assertEqual(list((self.root / "metadata-cache").rglob("*.json")), [])
+                self.assertEqual(evidence.status, status)
+                if status == "UNKNOWN":
+                    self.assertEqual(evidence.reason, "COVERAGE_UNCONFIRMED")
 
     def test_offline_names_never_reach_public_or_unapproved_endpoints(self):
         import dependency_live_roadmap_generator as core
