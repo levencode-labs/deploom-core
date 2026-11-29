@@ -158,8 +158,27 @@ def _names(value):
     return {item.strip() for item in value.split(",") if item.strip()}
 
 
+@lru_cache(maxsize=16)
+def normalize_private_scopes(raw):
+    if not raw.strip():
+        return frozenset()
+    scopes = set()
+    for item in raw.split(","):
+        scope = item.strip()
+        name = scope.removeprefix("@")
+        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.~-]{0,213}", name):
+            raise ValueError("Invalid host private scope configuration")
+        scopes.add("@" + name.lower())
+        if not scope.startswith("@"):
+            scopes.add(name.lower())
+    return frozenset(scopes)
+
+
 def private_package(package, private_scopes):
-    return package.partition("/")[0].casefold() in {scope.casefold() for scope in _names(private_scopes)}
+    try:
+        return package.partition("/")[0].lower() in normalize_private_scopes(private_scopes)
+    except ValueError:
+        return True
 
 
 def assess(directory, package, versions, private_scopes="", public_names="", *, edition=None):
