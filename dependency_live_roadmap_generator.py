@@ -3323,7 +3323,8 @@ class LiveDataClient:
         if (isinstance(meta, (DirectRegistryPackument, AdvisoryOnlyPackument)) and self.registry == PUBLIC_NPM_REGISTRY
                 and self.metadata_request_context() == (self._metadata_request_context, True)):
             for version, assessment in assessments.items():
-                if (assessment.reason in {"", "SNAPSHOT_INTEGRITY_UNCONFIRMED", "SNAPSHOT_READ_ERROR"} or _private_package(pkg) or not osv_offline.is_exact_version(version)
+                if (assessment.reason in osv_offline.NO_REGISTRY_FALLBACK or _private_package(pkg)
+                        or not osv_offline.is_exact_version(version)
                         or published_version(meta, pkg, version) is None):
                     continue
                 if version == excluded_public_version:
@@ -3334,7 +3335,7 @@ class LiveDataClient:
                 elif public_fallback and os.environ.get("DEPLOOM_DRAFT_PUBLIC_ADVISORY_FALLBACK") == "1":
                     public_gaps.append((pkg, version))
         missing = [(pkg, version) for version, item in assessments.items()
-                   if item.reason not in {"", "SNAPSHOT_INTEGRITY_UNCONFIRMED", "SNAPSHOT_READ_ERROR"}
+                   if item.reason not in osv_offline.NO_REGISTRY_FALLBACK
                    and osv_offline.is_exact_version(version)]
         fallback = {}
         if missing and _corporate_advisory_fallback(self.registry):
@@ -27257,7 +27258,6 @@ def _publish_draft_and_exit(
     """
     _draft_progress(client, step="finalize", operation="publish draft", status=status)
     registry = str(getattr(client, "registry", "") or "")
-    del client
     health_by_project = {
         project: compute_project_health(rows, project, None)
         for project, rows in rows_by_project.items()

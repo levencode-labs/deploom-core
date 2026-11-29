@@ -14,6 +14,10 @@ from pathlib import Path
 from semantic_version import Version
 
 
+# An intact assessment or an unreadable edition must not be replaced by an empty registry answer.
+NO_REGISTRY_FALLBACK = frozenset({"", "SNAPSHOT_INTEGRITY_UNCONFIRMED", "SNAPSHOT_READ_ERROR"})
+
+
 @lru_cache(maxsize=8)
 def _run_manifest(base, run_id):
     # A running plan uses one edition even if another client refreshes the pointer.
@@ -58,6 +62,8 @@ def open_edition(directory, *, run_id=None):
             if len(image) != size or hashlib.sha256(image).hexdigest() != manifest.get("databaseSha256", digest):
                 raise ValueError("snapshot digest mismatch")
             conn = sqlite3.connect(":memory:", check_same_thread=False)
+            if not hasattr(conn, "deserialize"):
+                raise ValueError("SQLite image verification unsupported")
             conn.deserialize(image)
             del image
             conn.execute("PRAGMA trusted_schema=OFF")
