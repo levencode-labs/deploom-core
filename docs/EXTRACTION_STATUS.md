@@ -30,10 +30,12 @@ to the minimal import closure.
 These changes were verified by the standalone headless CI on the staging branch
 and by the initial independent-repository CI.
 
-## Pending integration
+## Integration history
 
-The MCP release inventory currently pins the historical Core SHA; it must be
-updated to `DepLoom/core` and a new exact revision **before** treating any
-MCP experiment as using this extracted Core. Do not silently mix versions.
+The independent Core is integrated into MCP. The published MCP 0.2.34 wheel
+bundles Core 0.1.22 at `8c65fc7311062169d1b1e058c5463a39efaed3d9`.
+For a subsequent release, read the exact Core revision from its
+[release manifest](https://github.com/levencode-labs/deploom-mcp/blob/v0.2.34/release-manifest.json)
+and compare it with the wheel under test.
 
 See [integration instructions](INTEGRATION.md).
