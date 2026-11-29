@@ -37,15 +37,16 @@ Desktop project, not to this headless engine.
 
 ## What CI does not prove
 
-- Full cross-workspace joint dependency assignment: Core reports this
-  limitation, but does not yet solve a monorepo jointly.
+- The workspace planner searches bounded, declared candidate domains. A
+  feasible joint assignment covers the modeled owners and peers. Installation,
+  intermediate cohorts and project checks require their own receipts.
 - Physical npm/yarn installability, generated source migration quality,
   browser/runtime correctness or an installed-tree security verdict.
 - Registry/OSV snapshot determinism without frozen external evidence.
 - A causal agent speedup or any effect of the optional Skill.
 
 Those checks belong to the MCP consumer, the separately controlled migration
-benchmark and real-project integration, not to this sub-minute gate.
+benchmark and real-project integration, under their own qualification profiles.
 
 ## Ownership rule
 
