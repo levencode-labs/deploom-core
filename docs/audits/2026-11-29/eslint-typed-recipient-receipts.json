@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "releaseAuthority": "FROZEN_RECIPIENT_FIXTURE_ONLY",
+  "npmHead": "b4326f51f58946464f125d4c9419086784311f33",
+  "npmMainMerge": "0150f076a04bd04690310e928863bcbef10512d3",
+  "workflowRun": 46311441901,
+  "profiles": {
+    "ubuntu-24.04": {
+      "artifactId": 15330610151,
+      "artifactZipSha256": "7fc9e1cabec3cabb6998a8131200c8d8cd55fdbb7a8eb07c4461894689af7e21",
+      "receiptSha256": "3ee59841acd3e01e96269f8afd76434a57cd10a91346fac4424a5df0ee8fa40e",
+      "receipt": {
+        "before": {
+          "installed": [
+            {
+              "name": "eslint",
+              "version": "8.57.1",
+              "artifactIntegrity": "sha512-ypowyDxpVSYpkXr9WPv2PAZCtNip1Mv5KTW0SCurXv/9iOpcrH9PaqUElksqEB6pChqHGDRCFTyrZlGhnLNGiA==",
+              "bytes": 566631,
+              "sha256": "d1b7839d38cd5738b2242eab4e00771c212e71cc2580468b97934f0fc2f2de3b"
+            },
+            {
+              "name": "@typescript-eslint/parser",
+              "version": "7.18.0",
+              "artifactIntegrity": "sha512-4Z+L8I2OqhZV8qA132M4wNL30ypZGYOQVBfMgxDH/K5UX0PNqTu1c6za9ST5r9+tavvHiTWmBnKzpCJ/GlVFtg==",
+              "bytes": 6032,
+              "sha256": "de72bcc67c530e0134252f7ebc87174fb7f9be78d787385b5cea39ced312d55d"
+            },
+            {
+              "name": "@typescript-eslint/eslint-plugin",
+              "version": "7.18.0",
+              "artifactIntegrity": "sha512-94EQTWZ40mzBc42ATNIBimBEDltSJ9RQHCC8vc/PDbxi4k8dVwUAv4o98dk50M1zB+JGFxp43FP7f8+FP8R6Sw==",
+              "bytes": 522931,
+              "sha256": "99656c765e7f13aa9d15193667238f36a19dfcb77a0f63dcc24a1bef161a702f"
+            },
+            {
+              "name": "typescript",
+              "version": "5.4.5",
+              "artifactIntegrity": "sha512-vcI4UpRgg81oIRUFwR0WSIHKt11nJ7SAVlYNIu+QpqeyXP+gpQJy/Z4+F0aGxSE4MqwjyXvW/TzgkLAx2AGHwQ==",
+              "bytes": 5825770,
+              "sha256": "154fae77169f04155ac52d521ac59abb07c9be29ea3744732adbf9f14abb2440"
+            }
+          ],
+          "lockSha256": "57b5e9b9050c0c1d1acfd91bb7fbae4d01f6db2f159103c3c36892b313504c20",
+          "valid": [],
+          "invalid": [
+            {
+              "ruleId": "@typescript-eslint/no-floating-promises",
+              "messageId": "floatingVoid",
+              "severity": 2,
+              "line": 1,
+              "column": 1,
+              "fatal": false
+            }
+          ]
+        },
+        "heldExit": 2,
+        "after": {
+          "installed": [
+            {
+              "name": "eslint",
+              "version": "9.39.1",
+              "artifactIntegrity": "sha512-BhHmn2yNOFA9H9JmmIVKJmd288g9hrVRDkdoIgRCRuSySRUHH7r/DI6aAXW9T1WwUuY3DFgrcaqB+deURBLR5g==",
+              "bytes": 637095,
+              "sha256": "470c0b8b46a7dd5b0bdc63bf6b4c8793e8521c5350491a9522fa5c9c73bf9218"
+            },
+            {
+              "name": "@typescript-eslint/parser",
+              "version": "8.46.0",
+              "artifactIntegrity": "sha512-n1H6IcDhmmUEG7TNVSspGmiHHutt7iVKtZwRppD7e04wha5MrkV1h3pti9xQLcCMt6YWsncpoT0HMjkH1FNwWQ==",
+              "bytes": 4316,
+              "sha256": "6354acc54648a4e8809dbbd65b48c0a1f81521fe78d5b70aab334c1425707009"
+            },
+            {
+              "name": "@typescript-eslint/eslint-plugin",
+              "version": "8.46.0",
+              "artifactIntegrity": "sha512-hA8gxBq4ukonVXPy0OKhiaUh/68D0E88GSmtC1iAEnGaieuDi38LhS7jdCHRLi6ErJBNDGCzvh5EnzdPwUc0DA==",
+              "bytes": 311252,
+              "sha256": "1aee939b0193f7bc5bdcbbcbd706f5fd1dcc7f77a5d8d7494506a22288b0c4c8"
+            },
+            {
+              "name": "typescript",
+              "version": "5.4.5",
+              "artifactIntegrity": "sha512-vcI4UpRgg81oIRUFwR0WSIHKt11nJ7SAVlYNIu+QpqeyXP+gpQJy/Z4+F0aGxSE4MqwjyXvW/TzgkLAx2AGHwQ==",
+              "bytes": 5825770,
+              "sha256": "154fae77169f04155ac52d521ac59abb07c9be29ea3744732adbf9f14abb2440"
+            }
+          ],
+          "lockSha256": "d5369076758187608b3cf9185bff5c587bcca60a3846ebfd4f7a47205d24cc23",
+          "valid": [],
+          "invalid": [
+            {
+              "ruleId": "@typescript-eslint/no-floating-promises",
+              "messageId": "floatingVoid",
+              "severity": 2,
+              "line": 1,
+              "column": 1,
+              "fatal": false
+            }
+          ]
+        },
+        "heldPeer": "ERESOLVE"
+      }
+    },
+    "windows-latest": {
+      "artifactId": 15330096852,
+      "artifactZipSha256": "105eabea8f77f67646454fd9a45ea3e1d41c7bbc829b4242e288292cba624920",
+      "receiptSha256": "88e63d6427384f772ae6768905a1b0a64e934e66d2c17be08df5b73ea2f058de",
+      "receipt": {
+        "before": {
+          "installed": [
+            {
+              "name": "eslint",
+              "version": "8.57.1",
+              "artifactIntegrity": "sha512-ypowyDxpVSYpkXr9WPv2PAZCtNip1Mv5KTW0SCurXv/9iOpcrH9PaqUElksqEB6pChqHGDRCFTyrZlGhnLNGiA==",
+              "bytes": 566631,
+              "sha256": "d1b7839d38cd5738b2242eab4e00771c212e71cc2580468b97934f0fc2f2de3b"
+            },
+            {
+              "name": "@typescript-eslint/parser",
+              "version": "7.18.0",
+              "artifactIntegrity": "sha512-4Z+L8I2OqhZV8qA132M4wNL30ypZGYOQVBfMgxDH/K5UX0PNqTu1c6za9ST5r9+tavvHiTWmBnKzpCJ/GlVFtg==",
+              "bytes": 6032,
+              "sha256": "de72bcc67c530e0134252f7ebc87174fb7f9be78d787385b5cea39ced312d55d"
+            },
+            {
+              "name": "@typescript-eslint/eslint-plugin",
+              "version": "7.18.0",
+              "artifactIntegrity": "sha512-94EQTWZ40mzBc42ATNIBimBEDltSJ9RQHCC8vc/PDbxi4k8dVwUAv4o98dk50M1zB+JGFxp43FP7f8+FP8R6Sw==",
+              "bytes": 522931,
+              "sha256": "99656c765e7f13aa9d15193667238f36a19dfcb77a0f63dcc24a1bef161a702f"
+            },
+            {
+              "name": "typescript",
+              "version": "5.4.5",
+              "artifactIntegrity": "sha512-vcI4UpRgg81oIRUFwR0WSIHKt11nJ7SAVlYNIu+QpqeyXP+gpQJy/Z4+F0aGxSE4MqwjyXvW/TzgkLAx2AGHwQ==",
+              "bytes": 5825770,
+              "sha256": "154fae77169f04155ac52d521ac59abb07c9be29ea3744732adbf9f14abb2440"
+            }
+          ],
+          "lockSha256": "14f093c5d57b9105b9c99e81259d17ef06eb85b437bd42220d37713547265710",
+          "valid": [],
+          "invalid": [
+            {
+              "ruleId": "@typescript-eslint/no-floating-promises",
+              "messageId": "floatingVoid",
+              "severity": 2,
+              "line": 1,
+              "column": 1,
+              "fatal": false
+            }
+          ]
+        },
+        "heldExit": 2,
+        "after": {
+          "installed": [
+            {
+              "name": "eslint",
+              "version": "9.39.1",
+              "artifactIntegrity": "sha512-BhHmn2yNOFA9H9JmmIVKJmd288g9hrVRDkdoIgRCRuSySRUHH7r/DI6aAXW9T1WwUuY3DFgrcaqB+deURBLR5g==",
+              "bytes": 637095,
+              "sha256": "470c0b8b46a7dd5b0bdc63bf6b4c8793e8521c5350491a9522fa5c9c73bf9218"
+            },
+            {
+              "name": "@typescript-eslint/parser",
+              "version": "8.46.0",
+              "artifactIntegrity": "sha512-n1H6IcDhmmUEG7TNVSspGmiHHutt7iVKtZwRppD7e04wha5MrkV1h3pti9xQLcCMt6YWsncpoT0HMjkH1FNwWQ==",
+              "bytes": 4316,
+              "sha256": "6354acc54648a4e8809dbbd65b48c0a1f81521fe78d5b70aab334c1425707009"
+            },
+            {
+              "name": "@typescript-eslint/eslint-plugin",
+              "version": "8.46.0",
+              "artifactIntegrity": "sha512-hA8gxBq4ukonVXPy0OKhiaUh/68D0E88GSmtC1iAEnGaieuDi38LhS7jdCHRLi6ErJBNDGCzvh5EnzdPwUc0DA==",
+              "bytes": 311252,
+              "sha256": "1aee939b0193f7bc5bdcbbcbd706f5fd1dcc7f77a5d8d7494506a22288b0c4c8"
+            },
+            {
+              "name": "typescript",
+              "version": "5.4.5",
+              "artifactIntegrity": "sha512-vcI4UpRgg81oIRUFwR0WSIHKt11nJ7SAVlYNIu+QpqeyXP+gpQJy/Z4+F0aGxSE4MqwjyXvW/TzgkLAx2AGHwQ==",
+              "bytes": 5825770,
+              "sha256": "154fae77169f04155ac52d521ac59abb07c9be29ea3744732adbf9f14abb2440"
+            }
+          ],
+          "lockSha256": "1552ffd12ad6389f9b689edaa09c0024bcfa6de53a4728cbff7b1e7b5a56f95b",
+          "valid": [],
+          "invalid": [
+            {
+              "ruleId": "@typescript-eslint/no-floating-promises",
+              "messageId": "floatingVoid",
+              "severity": 2,
+              "line": 1,
+              "column": 1,
+              "fatal": false
+            }
+          ]
+        },
+        "heldPeer": "ERESOLVE"
+      }
+    }
+  }
+}

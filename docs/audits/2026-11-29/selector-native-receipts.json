@@ -1,0 +1,439 @@
+{
+  "scope": "NONPUBLISHING native qualification artifacts; selected installation and old offline archive within each native OS",
+  "run": 46307446005,
+  "head": "39f16d3ca8259139e7aafd17a2c5b79c6f01e817",
+  "observations": [
+    {
+      "artifactId": 15329140731,
+      "zipSha256": "ec30e85ec1edd094208b0c33df5f559711377bc60ba8348147a496331fac3a89",
+      "status": "PASS",
+      "profile": "win32-x64",
+      "host": "Windows-2025Server-10.0.26100-SP0",
+      "runs": {
+        "full": [
+          {
+            "installMs": 55955.17269999999,
+            "coldSetupMs": 6145.5601000000115,
+            "warmSetupMs": 1070.2186000000324,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          },
+          {
+            "installMs": 61601.35760000003,
+            "coldSetupMs": 7996.809799999937,
+            "warmSetupMs": 1074.8122999999623,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          },
+          {
+            "installMs": 94373.10849999994,
+            "coldSetupMs": 6533.2091999999875,
+            "warmSetupMs": 1081.2985000000026,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          }
+        ],
+        "selector": [
+          {
+            "installMs": 55293.98329999998,
+            "coldSetupMs": 6543.675500000007,
+            "warmSetupMs": 1083.5399000000052,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-win32-x64"
+            ]
+          },
+          {
+            "installMs": 54967.3158,
+            "coldSetupMs": 6639.9258000000145,
+            "warmSetupMs": 1082.892099999981,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-win32-x64"
+            ]
+          },
+          {
+            "installMs": 57625.80639999999,
+            "coldSetupMs": 6586.439100000007,
+            "warmSetupMs": 1112.5577999999905,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-win32-x64"
+            ]
+          }
+        ]
+      },
+      "medianMs": {
+        "full": {
+          "installMs": 61601.35760000003,
+          "coldSetupMs": 6533.2091999999875,
+          "warmSetupMs": 1074.8122999999623
+        },
+        "selector": {
+          "installMs": 55293.98329999998,
+          "coldSetupMs": 6586.439100000007,
+          "warmSetupMs": 1083.5399000000052
+        }
+      },
+      "proxyAttempts": [],
+      "missingPackage": "REFUSED",
+      "wrongBytes": "REFUSED",
+      "sizesBytes": {
+        "standalone": 50760394,
+        "selector": 8005,
+        "platform": 49681726
+      }
+    },
+    {
+      "artifactId": 15329015993,
+      "zipSha256": "edb5f1180f271721c4f84717ce33af7bdb0177be6ad206e0452935145019cf16",
+      "status": "PASS",
+      "profile": "linux-arm64",
+      "host": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+      "runs": {
+        "full": [
+          {
+            "installMs": 1757.4276200000156,
+            "coldSetupMs": 4360.8590730000005,
+            "warmSetupMs": 699.0172200000018,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          },
+          {
+            "installMs": 1753.090708000002,
+            "coldSetupMs": 4361.498047999987,
+            "warmSetupMs": 702.8157949999922,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          },
+          {
+            "installMs": 1704.7966679999718,
+            "coldSetupMs": 4370.664710000028,
+            "warmSetupMs": 702.8383800000029,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          }
+        ],
+        "selector": [
+          {
+            "installMs": 1691.7844909999928,
+            "coldSetupMs": 4377.445202999979,
+            "warmSetupMs": 691.5678280000179,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-linux-arm64"
+            ]
+          },
+          {
+            "installMs": 1681.0464649999801,
+            "coldSetupMs": 4379.959740000004,
+            "warmSetupMs": 779.1260930000021,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-linux-arm64"
+            ]
+          },
+          {
+            "installMs": 1698.310216999971,
+            "coldSetupMs": 4396.003085999951,
+            "warmSetupMs": 698.7196229999881,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-linux-arm64"
+            ]
+          }
+        ]
+      },
+      "medianMs": {
+        "full": {
+          "installMs": 1753.090708000002,
+          "coldSetupMs": 4361.498047999987,
+          "warmSetupMs": 702.8157949999922
+        },
+        "selector": {
+          "installMs": 1691.7844909999928,
+          "coldSetupMs": 4379.959740000004,
+          "warmSetupMs": 698.7196229999881
+        }
+      },
+      "proxyAttempts": [],
+      "missingPackage": "REFUSED",
+      "wrongBytes": "REFUSED",
+      "sizesBytes": {
+        "standalone": 98537798,
+        "selector": 8005,
+        "platform": 98499806
+      }
+    },
+    {
+      "artifactId": 15328757476,
+      "zipSha256": "b6b54083cbbfacca0c33780026943479aab74da26f121ec96eb79a486c2d033a",
+      "status": "PASS",
+      "profile": "linux-x64",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "runs": {
+        "full": [
+          {
+            "installMs": 2220.3849970000038,
+            "coldSetupMs": 5206.880102999996,
+            "warmSetupMs": 827.4109249999952,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          },
+          {
+            "installMs": 2237.76087200001,
+            "coldSetupMs": 5186.948922,
+            "warmSetupMs": 832.7391459999944,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          },
+          {
+            "installMs": 2230.392870000003,
+            "coldSetupMs": 5146.451037000005,
+            "warmSetupMs": 837.3304590000004,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          }
+        ],
+        "selector": [
+          {
+            "installMs": 2255.6206020000004,
+            "coldSetupMs": 5187.9426140000005,
+            "warmSetupMs": 833.3580940000047,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-linux-x64"
+            ]
+          },
+          {
+            "installMs": 2243.573966999989,
+            "coldSetupMs": 5142.994549999998,
+            "warmSetupMs": 833.5908609999905,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-linux-x64"
+            ]
+          },
+          {
+            "installMs": 2264.2610510000054,
+            "coldSetupMs": 5179.414660999995,
+            "warmSetupMs": 841.1662689999986,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-linux-x64"
+            ]
+          }
+        ]
+      },
+      "medianMs": {
+        "full": {
+          "installMs": 2230.392870000003,
+          "coldSetupMs": 5186.948922,
+          "warmSetupMs": 832.7391459999944
+        },
+        "selector": {
+          "installMs": 2255.6206020000004,
+          "coldSetupMs": 5179.414660999995,
+          "warmSetupMs": 833.5908609999905
+        }
+      },
+      "proxyAttempts": [],
+      "missingPackage": "REFUSED",
+      "wrongBytes": "REFUSED",
+      "sizesBytes": {
+        "standalone": 106323048,
+        "selector": 8005,
+        "platform": 106275060
+      }
+    },
+    {
+      "artifactId": 15327939697,
+      "zipSha256": "b72527b4416fc3a07467ee86b767f51b8d5d5b1d77982b292aff4b719bb15290",
+      "status": "PASS",
+      "profile": "darwin-arm64",
+      "host": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+      "runs": {
+        "full": [
+          {
+            "installMs": 1221.7413749999935,
+            "coldSetupMs": 3666.3153749999965,
+            "warmSetupMs": 570.495667000003,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          },
+          {
+            "installMs": 1212.7465419999908,
+            "coldSetupMs": 3239.679707999997,
+            "warmSetupMs": 551.4207500000055,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          },
+          {
+            "installMs": 1179.9405839999936,
+            "coldSetupMs": 3000.7145409999935,
+            "warmSetupMs": 742.3909169999945,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom"
+            ]
+          }
+        ],
+        "selector": [
+          {
+            "installMs": 1184.448333000006,
+            "coldSetupMs": 3012.3985000000034,
+            "warmSetupMs": 570.878833000009,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-darwin-arm64"
+            ]
+          },
+          {
+            "installMs": 1059.8898329999997,
+            "coldSetupMs": 3771.127583000009,
+            "warmSetupMs": 564.8568750000038,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-darwin-arm64"
+            ]
+          },
+          {
+            "installMs": 1264.0420419999998,
+            "coldSetupMs": 5654.277875000005,
+            "warmSetupMs": 1490.7918750000135,
+            "mcpAndCore": [
+              "0.2.35",
+              "ce9c95886b936c48373ae3e9dfb6f262accde947"
+            ],
+            "installedPackages": [
+              "deploom",
+              "deploom-darwin-arm64"
+            ]
+          }
+        ]
+      },
+      "medianMs": {
+        "full": {
+          "installMs": 1212.7465419999908,
+          "coldSetupMs": 3239.679707999997,
+          "warmSetupMs": 570.495667000003
+        },
+        "selector": {
+          "installMs": 1184.448333000006,
+          "coldSetupMs": 3771.127583000009,
+          "warmSetupMs": 570.878833000009
+        }
+      },
+      "proxyAttempts": [],
+      "missingPackage": "REFUSED",
+      "wrongBytes": "REFUSED",
+      "sizesBytes": {
+        "standalone": 64502332,
+        "selector": 8005,
+        "platform": 64484095
+      }
+    }
+  ]
+}
