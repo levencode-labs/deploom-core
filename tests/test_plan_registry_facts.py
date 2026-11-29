@@ -262,7 +262,7 @@ class PlanRegistryFactsTests(unittest.TestCase):
         initial = _packument(versions=(VERSIONS[0], VERSIONS[-1]))
         target = VERSIONS[-2]
         record = _packument()["versions"][target]
-        for rotated in (False, True):
+        for rotated in (None, "headers", "body"):
             with self.subTest(rotated=rotated):
                 client = self._client()
                 calls = []
@@ -272,9 +272,18 @@ class PlanRegistryFactsTests(unittest.TestCase):
                     if request.url == f"{REGISTRY}/{PACKAGE}":
                         return _response(request, initial, {"Cache-Control": "no-store"})
                     self.assertEqual(f"{REGISTRY}/{PACKAGE}/{target}", request.url)
-                    if rotated:
+                    result = _response(request, record, {"Cache-Control": "no-store"})
+                    if rotated == "headers":
                         session.headers["Authorization"] = "synthetic-rotated"
-                    return _response(request, record, {"Cache-Control": "no-store"})
+                    elif rotated == "body":
+                        original = result.iter_content
+
+                        def read(*args, **kwargs):
+                            session.proxies["https"] = "http://127.0.0.1:9"
+                            yield from original(*args, **kwargs)
+
+                        result.iter_content = read
+                    return result
 
                 with self._scope(client), patch.object(requests.Session, "send", send), patch.object(
                     client, "query_osv_versions", side_effect=_assessed,
@@ -291,6 +300,168 @@ class PlanRegistryFactsTests(unittest.TestCase):
                         self.assertIn(target, core._planning_registry_metadata(client, row)["versions"])
                     self.assertNotIn(PACKAGE, client.npm_cache)
                     self.assertEqual(2, len(calls))
+
+    def test_exact_supplement_from_cacheable_original_is_never_reused(self):
+        project = self._project(lock=True)
+        initial = _packument(versions=(VERSIONS[0], VERSIONS[-1]))
+        target = VERSIONS[-2]
+        record = _packument()["versions"][target]
+        for index, headers in enumerate((
+            {},
+            {"Cache-Control": "no-store"},
+            {"Cache-Control": "no-cache"},
+            {"Set-Cookie": "test-cookie=offered"},
+        )):
+            with self.subTest(headers=headers):
+                client = self._client()
+                client.metadata_cache_dir = self.root / f"exact-cache-{index}"
+                calls = []
+
+                def send(_session, request, **_kwargs):
+                    calls.append(request.url)
+                    if request.url == f"{REGISTRY}/{PACKAGE}":
+                        return _response(request, initial)
+                    self.assertEqual(f"{REGISTRY}/{PACKAGE}/{target}", request.url)
+                    return _response(request, record, headers)
+
+                with self._scope(client), patch.object(requests.Session, "send", send), patch.object(
+                    client, "query_osv_versions", side_effect=_assessed,
+                ), patch.dict(os.environ, {"DEPLOOM_BASELINE_INTENT_JSON": json.dumps({
+                    "objective": core.EXPLICIT_VERSIONS, "exactTargets": {PACKAGE: target},
+                })}):
+                    rows = self._analyze(project, client)
+                    row, = rows[project.name]
+                    saved = client.npm_cache[PACKAGE]
+                    core.apply_decision_contract_targets(rows, client)
+                    self.assertEqual(target, row.target_default)
+                    core.capture_desired_targets(rows)
+                    self.assertEqual([target, VERSIONS[0]], core._candidate_domain(row, "default", client))
+                    self.assertEqual(initial, client.fetch_npm_metadata(PACKAGE))
+                    self.assertEqual(initial, client.fetch_npm_metadata(PACKAGE))
+                    self.assertIs(saved, client.npm_cache[PACKAGE])
+                    other = replace(row, project="other-project", package_dir=str(self.root))
+                    self.assertNotIn(target, core._planning_registry_metadata(client, other)["versions"])
+                    worker = core._registry_prefetch_client(client)
+                    self.addCleanup(worker.session.close)
+                    self.assertEqual(initial, worker.fetch_npm_metadata(PACKAGE))
+                    self.assertEqual(2, len(calls))
+                self.assertNotIn(target, core._planning_registry_metadata(client, row)["versions"])
+
+    def test_path_scoped_credentials_block_exact_lookup_before_dispatch(self):
+        project = self._project(lock=True)
+        client = self._client()
+        initial = _packument(versions=(VERSIONS[0], VERSIONS[-1]))
+        target = VERSIONS[-2]
+        record = _packument()["versions"][target]
+        client.session.cookies.set("synthetic", "exact-only", domain="registry.npmjs.org",
+                                   path=f"/{PACKAGE}/{target}")
+        calls = []
+
+        def send(_session, request, **_kwargs):
+            calls.append(request.url)
+            if request.url == f"{REGISTRY}/{PACKAGE}":
+                self.assertNotIn("Cookie", request.headers)
+                return _response(request, initial)
+            self.assertIn("Cookie", request.headers)
+            return _response(request, record, {"Cache-Control": "no-store"})
+
+        with self._scope(client), patch.object(requests.Session, "send", send), patch.object(
+            client, "query_osv_versions", side_effect=_assessed,
+        ), patch.dict(os.environ, {"DEPLOOM_BASELINE_INTENT_JSON": json.dumps({
+            "objective": core.EXPLICIT_VERSIONS, "exactTargets": {PACKAGE: target},
+        })}):
+            rows = self._analyze(project, client)
+            row, = rows[project.name]
+            core.apply_decision_contract_targets(rows, client)
+            self.assertEqual(core.NO_ACTION, row.target_default)
+            self.assertIn("EXACT_VERSION_REQUEST_CONTEXT_CHANGED", row.target_default_reason)
+            self.assertEqual([f"{REGISTRY}/{PACKAGE}"], calls)
+            self.assertEqual(initial, client.fetch_npm_metadata(PACKAGE))
+
+    def test_transport_change_while_streaming_cannot_label_the_response_for_a_new_route(self):
+        project = self._project()
+        for index, headers in enumerate(({}, {"Cache-Control": "no-store"})):
+            with self.subTest(headers=headers):
+                client = self._client()
+                client.metadata_cache_dir = self.root / f"stream-cache-{index}"
+                streamed = []
+
+                def send(session, request, **_kwargs):
+                    result = _response(request, _packument(), headers)
+                    original = result.iter_content
+
+                    def read(*args, **kwargs):
+                        for chunk in original(*args, **kwargs):
+                            if not streamed:
+                                session.proxies["https"] = "http://127.0.0.1:9"
+                                streamed.append(True)
+                            yield chunk
+
+                    result.iter_content = read
+                    return result
+
+                with self._scope(client), patch.object(requests.Session, "send", send), patch.object(
+                    client, "query_osv_versions", side_effect=_assessed,
+                ) as assess:
+                    row, = self._analyze(project, client)[project.name]
+                    self.assertEqual([True], streamed)
+                    self.assertEqual("registry-failed", row.draft_unknown)
+                    self.assertEqual("UNKNOWN", row.current_security_evidence["status"])
+                    self.assertIsNone(core._planning_registry_metadata(client, row))
+                    self.assertNotIn(PACKAGE, client.npm_cache)
+                    self.assertEqual([], list(client.metadata_cache_dir.rglob("*.json")))
+                    assess.assert_not_called()
+
+    def test_same_plan_rejects_changed_typed_peer_obligations(self):
+        project = self._project()
+        client = self._client()
+        for value in (1, True):
+            packument = _packument()
+            release = packument["versions"]["4.18.0"]
+            release["peerDependencies"] = {"fixture-peer": "^2.0.0"}
+            release["peerDependenciesMeta"] = {"fixture-peer": {"optional": value}}
+            if value is True:
+                after = packument
+            else:
+                before = packument
+        self.assertEqual(before, after, "Python mappings treat 1 and True as equal")
+        bodies = iter((before, after))
+
+        def send(_session, request, **_kwargs):
+            return _response(request, next(bodies), {"Cache-Control": "no-store"})
+
+        with self._scope(client), patch.object(requests.Session, "send", send), patch.object(
+            client, "query_osv_versions", side_effect=_assessed,
+        ):
+            first, = self._analyze(project, client)[project.name]
+            self.assertEqual([("fixture-peer", "^2.0.0", False)], core._peer_entries(first, "4.18.0", client))
+            second, = self._analyze(project, client)[project.name]
+            self.assertEqual("registry-failed", second.draft_unknown)
+            self.assertIsNone(core._planning_registry_metadata(client, first))
+
+    def test_restricted_304_rejects_stale_redirected_subject(self):
+        client = self._client()
+        project = self._project()
+        context, _ = client.metadata_request_context()
+        store_packument(client.metadata_cache_dir, REGISTRY, PACKAGE, _packument(),
+                        context=context, now=time.time() - 700, validators={"ETag": '"redirected-fixture"'})
+        entry = _entry_path(client.metadata_cache_dir, REGISTRY, PACKAGE, context)
+        receipt = entry.read_bytes()
+        self.assertFalse(json.loads(receipt)["directAnonymousOrigin"])
+
+        def send(_session, request, **_kwargs):
+            self.assertEqual(request.headers["If-None-Match"], '"redirected-fixture"')
+            return _response(request, {}, {"Cache-Control": "no-store"}, status=304)
+
+        with self._scope(client), patch.object(requests.Session, "send", send), patch.object(
+            client, "query_osv_versions", side_effect=_assessed,
+        ) as assess:
+            row, = self._analyze(project, client)[project.name]
+            self.assertEqual("registry-failed", row.draft_unknown)
+            self.assertIsNone(core._planning_registry_metadata(client, row))
+            self.assertNotIn(PACKAGE, client.npm_cache)
+            self.assertEqual(receipt, entry.read_bytes())
+            assess.assert_not_called()
 
     def test_offline_lock_record_does_not_elevate_restricted_metadata_to_osv_proof(self):
         project = self._project(lock=True)

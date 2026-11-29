@@ -2972,8 +2972,9 @@ class LiveDataClient:
         response = None
         try:
             if planning_credentials is not None:
+                context, _ = request_context(self.session, url, self.metadata_cache_tool_version, allow_redirects=False)
                 prepared = self.session.prepare_request(requests.Request("GET", url))
-                if request_credentials(prepared, "GET") != planning_credentials:
+                if context is None or request_credentials(prepared, "GET") != planning_credentials:
                     return None, "EXACT_VERSION_REQUEST_CONTEXT_CHANGED"
             response = self._supervised(
                 lambda: self.session.get(
@@ -2985,7 +2986,7 @@ class LiveDataClient:
                 observed = getattr(response, "request", None)
                 if (request_credentials(observed, "GET") != planning_credentials
                         or observed.url != prepared.url or response.url != prepared.url
-                        or response.history):
+                        or observed.headers != prepared.headers or response.history):
                     return None, "EXACT_VERSION_REQUEST_CONTEXT_CHANGED"
             status = int(getattr(response, "status_code", 0) or 0)
             if status in (404, 410):
@@ -2994,6 +2995,12 @@ class LiveDataClient:
                 # 3xx is not an invitation to follow an unknown Location.
                 return None, "EXACT_VERSION_METADATA_UNVERIFIED"
             record = self._bounded_json(response)
+            if planning_credentials is not None:
+                current_context, _ = request_context(
+                    self.session, url, self.metadata_cache_tool_version, allow_redirects=False,
+                )
+                if current_context != context:
+                    return None, "EXACT_VERSION_REQUEST_CONTEXT_CHANGED"
             if (
                 not isinstance(record, dict)
                 or record.get("name") != pkg
@@ -3141,19 +3148,24 @@ class LiveDataClient:
         policy = self._planning_privacy_policy()
         return hashlib.sha256(json.dumps([context, policy]).encode()).hexdigest(), credentials
 
-    def _record_planning_packument(self, key, pkg, data, *, observed=None):
+    def _record_planning_packument(self, key, pkg, data, *, request_binding=None):
         facts = self._planning_packuments
         if facts is None:
             return
-        binding, credentials = self._planning_packument_binding(pkg, observed) if observed is not None else (None, None)
+        if request_binding is None:
+            facts[key] = None
+            return
+        binding, credentials = request_binding
         previous = facts.get(key)
         identity = self.registry, binding, pkg
-        if binding is None or (key in facts and (
-            previous is None or previous.identity != identity or previous != data
-        )):
-            facts[key] = None
-        else:
-            facts[key] = _PlanningRegistryPackument(*identity, data, request_credentials=credentials)
+        if key in facts:
+            # Python equality conflates some distinct JSON values, such as 1
+            # and true. Peer declarations use the exact JSON boolean.
+            if (previous is None or previous.identity != identity
+                    or json.dumps(registry_json_copy(previous), sort_keys=True) != json.dumps(data, sort_keys=True)):
+                facts[key] = None
+            return
+        facts[key] = _PlanningRegistryPackument(*identity, data, request_credentials=credentials)
 
     def _planning_registry_metadata(self, row):
         facts = self._planning_packuments
@@ -3167,6 +3179,33 @@ class LiveDataClient:
                 return metadata
             facts[key] = None
         return None
+
+    def _refresh_planning_exact_version(self, row, target, metadata):
+        facts = self._planning_packuments
+        if facts is None or not isinstance(metadata, ValidatedRegistryPackument):
+            return None, "EXACT_VERSION_REQUEST_CONTEXT_UNCONFIRMED"
+        pkg = row.name
+        binding = self._planning_packument_binding(pkg)
+        context, credentials = binding
+        base_context = context if isinstance(metadata, _PlanningRegistryPackument) else self.metadata_request_context()[0]
+        if (context is None or metadata.identity != (self.registry, base_context, pkg)
+                or metadata.request_credentials != credentials):
+            return None, "EXACT_VERSION_REQUEST_CONTEXT_UNCONFIRMED"
+
+        record, status = self.registry_exact_version_manifest(pkg, target, planning_credentials=credentials)
+        if record is None:
+            return None, status
+        if (facts is not self._planning_packuments or self._planning_registry_metadata(row) is not metadata
+                or self._planning_packument_binding(pkg) != binding):
+            return None, "EXACT_VERSION_REQUEST_CONTEXT_CHANGED"
+
+        # The exact endpoint supplements only this project's planner. A
+        # packument synthesized across responses cannot qualify omission.
+        enriched = registry_json_copy(metadata)
+        enriched["versions"][target] = record
+        result = _PlanningRegistryPackument(self.registry, context, pkg, enriched, request_credentials=credentials)
+        facts[row.project, row.package_dir, pkg] = result
+        return result, status
 
     def _private_metadata_blocked(self, pkg: str) -> bool:
         try:
@@ -3228,7 +3267,6 @@ class LiveDataClient:
 
     def _fetch_npm_metadata_live(self, pkg: str, *, plan_key=None):
         context, durable = self.metadata_request_context()
-        plan_privacy = self._planning_privacy_policy() if plan_key is not None else None
         if context is None or context != self._metadata_request_context:
             self.npm_cache.clear()
             self._metadata_request_context = context
@@ -3281,10 +3319,14 @@ class LiveDataClient:
                 isolated = self.stateless_public_advisories and durable
                 def get_metadata():
                     with _stateless_npm_session() if isolated else nullcontext(self.session) as session:
-                        return session.get(url, timeout=self._budgeted_timeout(), stream=True,
-                                           **({"headers": conditional} if conditional else {}),
-                                           **({"allow_redirects": False} if isolated or not self.allow_registry_metadata_redirects else {}))
-                response = self._supervised(get_metadata)
+                        if self._private_metadata_blocked(pkg):
+                            raise RegistryInfrastructureError("PRIVATE_METADATA_REGISTRY_UNAPPROVED")
+                        binding = self._planning_packument_binding(pkg) if plan_key is not None else None
+                        response = session.get(url, timeout=self._budgeted_timeout(), stream=True,
+                                               **({"headers": conditional} if conditional else {}),
+                                               **({"allow_redirects": False} if isolated or not self.allow_registry_metadata_redirects else {}))
+                        return response, binding
+                response, plan_binding = self._supervised(get_metadata)
                 hops = (*getattr(response, "history", ()), response)
                 active_context = self.metadata_request_context()
                 anonymous = durable and active_context == (context, True)
@@ -3311,15 +3353,20 @@ class LiveDataClient:
                           and getattr(response, "url", None) == sent_url and sent_url.partition("?")[0] == url)
                 credentials = request_credentials(prepared, "GET") if direct else None
                 direct_anonymous = sent_url == url and credentials == ANONYMOUS_REQUEST_CREDENTIALS
-                plan_observed = prepared if (
-                    plan_key is not None and credentials is not None and context is not None
-                    and active_context == (context, durable) and plan_privacy == self._planning_privacy_policy()
-                ) else None
+                def plan_context_matches():
+                    return plan_binding is None or (
+                        plan_binding[0] is not None and active_context == (context, durable)
+                        and self._planning_packument_binding(pkg, prepared if direct else None) == plan_binding
+                    )
+
                 if status == 304 and stale is not None:
                     response.close()
                     data = stale["data"]
-                    # A 304 can retain direct proof only for previously marked bytes.
-                    retains_proof = reusable and direct_anonymous and stale.get("directAnonymousOrigin") is True
+                    plan_context_valid = plan_context_matches()
+                    reusable = reusable and plan_context_valid
+                    # A validator binds the earlier bytes only to their marked request route.
+                    same_direct_subject = direct_anonymous and stale.get("directAnonymousOrigin") is True
+                    retains_proof = reusable and same_direct_subject
                     if retains_proof:
                         data = DirectRegistryPackument(data)
                     metadata = self._admit_owned_packument(
@@ -3330,7 +3377,10 @@ class LiveDataClient:
                                         self.metadata_cache_tool_version, context=context or "", validators=stale["validators"])
                         self.npm_cache[pkg] = metadata
                     elif plan_key is not None:
-                        self._record_planning_packument(plan_key, pkg, data, observed=plan_observed if conditional else None)
+                        self._record_planning_packument(
+                            plan_key, pkg, data,
+                            request_binding=plan_binding if plan_context_valid and same_direct_subject and conditional else None,
+                        )
                     from verification_observability import emit_observability_event
                     emit_observability_event("planning.metadata.revalidated", status=304)
                     return metadata, reusable
@@ -3346,13 +3396,18 @@ class LiveDataClient:
                     # A real 404 is a deterministic registry fact. Unlike a
                     # timeout/5xx it is safe to memoize as package absence.
                     response.close()
-                    if cacheable:
+                    plan_context_valid = plan_context_matches()
+                    if cacheable and plan_context_valid:
                         self.npm_cache[pkg] = None
                     elif plan_key is not None:
                         self._record_planning_packument(plan_key, pkg, None)
-                    return None, reusable
+                    return None, reusable and plan_context_valid
                 response.raise_for_status()
                 data = self._bounded_json(response)
+                plan_context_valid = plan_context_matches()
+                cacheable = cacheable and plan_context_valid
+                reusable = reusable and plan_context_valid
+                ephemeral = ephemeral and plan_context_valid
                 if direct_anonymous and status == 200 and isinstance(data, dict) and data.get("name") == pkg:
                     if reusable:
                         data = DirectRegistryPackument(data)
@@ -3364,7 +3419,10 @@ class LiveDataClient:
                 if cacheable:
                     self.npm_cache[pkg] = metadata
                 elif plan_key is not None:
-                    self._record_planning_packument(plan_key, pkg, data, observed=plan_observed if status == 200 else None)
+                    self._record_planning_packument(
+                        plan_key, pkg, data,
+                        request_binding=plan_binding if plan_context_valid and direct and status == 200 else None,
+                    )
                 if reusable and self.metadata_cache_dir is not None and self.metadata_cache_ttl > 0:
                     # Best-effort; a cache write failure never aborts the run.
                     store_packument(
@@ -3374,7 +3432,7 @@ class LiveDataClient:
                     )
                 self._bounded_sleep(self.sleep_sec)
                 return metadata, reusable
-            except (DraftBudgetExceeded, RegistryMetadataError):
+            except (DraftBudgetExceeded, RegistryInfrastructureError):
                 raise
             except requests.HTTPError as exc:
                 status = int(getattr(exc.response, "status_code", 0) or 0)
@@ -7448,40 +7506,8 @@ def apply_decision_contract_targets(rows_by_project: Dict[str, List[DependencyRo
                     meta = _planning_registry_metadata(client, row)
                     versions = (meta.get("versions") or {}) if isinstance(meta, Mapping) else {}
                     refresh_status = ""
-                    key = row.project, row.package_dir, row.name
-                    scoped = getattr(client, "_planning_packuments", None) or {}
-                    if not isinstance(versions.get(target), Mapping) and not (key in scoped and meta is None):
-                        # A prefetch/cache snapshot is not proof that the exact
-                        # published version does not exist. The second read is
-                        # version-specific, uses this registry only, validates
-                        # name/version and tarball origin, and never runs npm.
-                        plan_credentials = (
-                            {"planning_credentials": meta.request_credentials}
-                            if isinstance(meta, _PlanningRegistryPackument) else {}
-                        )
-                        record, refresh_status = client.registry_exact_version_manifest(
-                            row.name, target, **plan_credentials,
-                        )
-                        if record is not None and plan_credentials:
-                            # Combine exact-version evidence only while the
-                            # original package view still belongs to this plan.
-                            if _planning_registry_metadata(client, row) is meta:
-                                enriched = registry_json_copy(meta)
-                                enriched["versions"][target] = record
-                                scoped[key] = meta = _PlanningRegistryPackument(
-                                    *meta.identity, enriched, request_credentials=meta.request_credentials,
-                                )
-                            else:
-                                meta, refresh_status = None, "EXACT_VERSION_REQUEST_CONTEXT_CHANGED"
-                        elif record is not None:
-                            if type(meta) is ValidatedRegistryPackument:
-                                meta = meta.mutable_copy()
-                            enriched = dict(meta) if isinstance(meta, Mapping) else {}
-                            indexed = dict(enriched.get("versions") or {})
-                            indexed[target] = record
-                            enriched["versions"] = indexed
-                            client.npm_cache[row.name] = enriched
-                            meta = enriched
+                    if not isinstance(versions.get(target), Mapping) and isinstance(client, LiveDataClient):
+                        meta, refresh_status = client._refresh_planning_exact_version(row, target, meta)
                     if not isinstance(meta, Mapping) or target not in (meta.get("versions") or {}):
                         reason = (
                             "EXACT_TARGET_UNAVAILABLE: target absent from registry metadata; "
