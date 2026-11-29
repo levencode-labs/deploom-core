@@ -1,5 +1,5 @@
 {
-  "checkpoint": "2026-11-29 19:27:31 UTC",
+  "checkpoint": "2026-11-29 19:33:49 UTC",
   "sources": {
     "DepLoom_Audit_2026-11-29.docx": "9524f35239197f8eb923f842d215bae9225aa00b6375b29d59394004a0fb0e38",
     "DepLoom_Reaudit_2026-11-29.xlsx": "6f2cf3ca4b7fdb018785fc704db2dd0976ae88169baa24b78259e7368654d1f2",
@@ -358,8 +358,8 @@
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/.github/workflows/ci.yml"
       ],
       "implementation": "Standalone Core Python range widened only after actual installation, solve/CLI and full suite. MCP additional shared host-Python guard and matrix in #69.",
-      "verification": "Candidate wheel 7fadd7bb…9921d clean installed using public PyPI on native Windows x64 CPython 3.14.3. pip check exited 0, actual stdio initialize/list_tools passed. Installed get_installed_state confirmed MCP 0.2.35 and release inventory for Core 0.1.23 ce9c958…; Stage C signed test edition and production-anchor offline startup passed check_knowledge_user_path.py unchanged. This does not qualify standalone Core packaging or a bundled CLI Python 3.14. Standalone Core pip install failed under CPython 3.14.3 on the declared <3.14 boundary. After the metadata change, a fresh native Windows venv accepted dependencies, pip check, actual solver and installed console entry point. Hosted first attempt: Ubuntu 3.14 PASS. Seven macOS bundle tests refused an implicit /var alias. Fixture now uses its physical directory and separately rejects a real symlink/junction; 21/21 local Windows tests, 3-OS rerun pending in #37. MCP host matrix in #69. Final Core Windows, Linux, macOS 3.14 full suites and installed wheels passed 46298037773. MCP negative first full hosted run identified a separate host-version gate in goal_worker; corrected in #69 with adjacent-version controls.",
-      "merge": "Core a787066ec9bd49e51a6f0d02e6fe308b5a06c8d8; MCP #69 pending",
+      "verification": "Candidate wheel 7fadd7bb…9921d clean installed using public PyPI on native Windows x64 CPython 3.14.3. pip check exited 0, actual stdio initialize/list_tools passed. Installed get_installed_state confirmed MCP 0.2.35 and release inventory for Core 0.1.23 ce9c958…; Stage C signed test edition and production-anchor offline startup passed check_knowledge_user_path.py unchanged. This does not qualify standalone Core packaging or a bundled CLI Python 3.14. Standalone Core pip install failed under CPython 3.14.3 on the declared <3.14 boundary. After the metadata change, a fresh native Windows venv accepted dependencies, pip check, actual solver and installed console entry point. Hosted first attempt: Ubuntu 3.14 PASS. Seven macOS bundle tests refused an implicit /var alias. Fixture now uses its physical directory and separately rejects a real symlink/junction; 21/21 local Windows tests, 3-OS rerun pending in #37. MCP host matrix in #69. Final Core Windows, Linux, macOS 3.14 full suites and installed wheels passed 46298037773. MCP negative first full hosted run identified a separate host-version gate in goal_worker; corrected in #69 with adjacent-version controls. Final MCP head ed3886bc25adfd6d22bfb437f4b97b9f48c6c391 passed 13 jobs in 46299789651 including native 3.14. Prior 3.12/3.13 host jobs also passed.",
+      "merge": "Core a787066ec9bd49e51a6f0d02e6fe308b5a06c8d8; MCP ec01b6088b0a23307878cfe5ce55309cae3d0982",
       "publication": null,
       "installed": "Core standalone matching wheels native Windows, Linux, macOS 3.14 on #37, plus native Windows pip check and Z3 solver. Exact final earlier MCP candidate wheel independently installed Windows x64 3.14.3. Bundled CLI uses its own interpreter.",
       "profiles": [],
@@ -635,7 +635,7 @@
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/iterative_resume.py"
       ],
       "implementation": "Draft MCP #70 adds owner-scoped npm campaign state and begin, prepare, advance, pause, resume and status.",
-      "verification": "Native Windows 32 focused tests. Installed Windows and Linux accepted baseline → tools → react-pair, with fresh frozen install and 4/4 app commands per stage. Real failing intermediate repair retained prior tools checkpoint. Wrong order and foreign checkpoint refused. Artifact receipts in Actions 46300358258. Independent correctness review pending.",
+      "verification": "Native Windows 32 focused tests. Installed Windows and Linux accepted baseline → tools → react-pair, with fresh frozen install and 4/4 app commands per stage. Real failing intermediate repair retained prior tools checkpoint. Wrong order and foreign checkpoint refused. Artifact receipts in Actions 46300358258. Independent correctness review pending. Independent review of cf06c858 identified four blocking conditions: mixed output receipt bytes, Windows live-checkout drain write, mutation before continuation authority, and state-path locking before confirming campaign ownership. Outstanding before merge.",
       "merge": null,
       "publication": null,
       "installed": "Staged MCP wheel, TARGETED_UPGRADE only; public release pending.",
@@ -1003,8 +1003,8 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
       ],
       "implementation": "Pinned Tailwind/Vite upstream source-order fixture and Zod root/v3 HTTP recipient in #169.",
-      "verification": "Run 46300770653 passed. Linux full original Tailwind check showed nested selector missing on 4.3.2 and restored after source declaration reorder. Native Windows/Linux Zod 3.25.76 → 4.6.7 pinned Express 5 profile produced 422 → 500 → 422; compatibility entrypoint remained 422, other routes retained expected status.",
-      "merge": null,
+      "verification": "Run 46300770653 passed. Linux full original Tailwind check showed nested selector missing on 4.3.2 and restored after source declaration reorder. Native Windows/Linux Zod 3.25.76 → 4.6.7 pinned Express 5 profile produced 422 → 500 → 422; compatibility entrypoint remained 422, other routes retained expected status. Integrated head da1bb61d7fd10b0a695f2870d8b0ae704eee82db: complete frozen migration workflow and native framework run 46301183830 passed.",
+      "merge": "faa318754472c4fa90baf4a1723fd7ba4a661a3f",
       "publication": null,
       "installed": null,
       "profiles": [],
@@ -1094,8 +1094,8 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
       ],
       "implementation": "Mounted Express request/error dispatch; executed generated Prisma enum consumer and deployed actual reversible fixture changes into isolated SQLite with readback.",
-      "verification": "Express & Prisma Windows and Linux run 46300325232; generated enum Windows and Linux run 46300325211. Integrated head rerunning. Correct baseline and repaired phase preserved data; held migration refused prior to writes, idempotent re-deploy. CI artifacts 15325713232 and 15325283097.",
-      "merge": null,
+      "verification": "Express & Prisma Windows and Linux run 46300325232; generated enum Windows and Linux run 46300325211. Integrated head rerunning. Correct baseline and repaired phase preserved data; held migration refused prior to writes, idempotent re-deploy. CI artifacts 15325713232 and 15325283097. Integrated head 3fabefcd61a3e64defe90c76445a0e627e717757 passed full migration workflow 46300817089, generated client 46300817088 and receiving workflow 46300817106.",
+      "merge": "9e8031429405f03d5bfb77edcfaaa33790030caa",
       "publication": null,
       "installed": null,
       "profiles": [],
@@ -1895,22 +1895,22 @@
       "num": 69,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/69",
       "head": "ed3886bc25adfd6d22bfb437f4b97b9f48c6c391",
-      "merged": null,
+      "merged": "ec01b6088b0a23307878cfe5ce55309cae3d0982",
       "ci": [
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46299789652",
           "name": "audit-native",
-          "status": "queued"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46299789651",
-          "name": "ci",
-          "status": "queued"
+          "status": "success"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46299789650",
           "name": "proxy-osv-live",
-          "status": "queued"
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46299789651",
+          "name": "ci",
+          "status": "success"
         }
       ]
     },
@@ -2034,13 +2034,13 @@
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46300358258",
-          "name": "ci",
-          "status": "in_progress"
-        },
-        {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46300358350",
           "name": "audit-native",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46300358258",
+          "name": "ci",
           "status": "success"
         }
       ]
@@ -2050,27 +2050,27 @@
       "num": 168,
       "pr": "https://github.com/levencode-labs/deploom-npm/pull/168",
       "head": "3fabefcd61a3e64defe90c76445a0e627e717757",
-      "merged": null,
+      "merged": "9e8031429405f03d5bfb77edcfaaa33790030caa",
       "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817088",
+          "name": "Prisma mapped enum fixture",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817089",
+          "name": "Migration fixtures",
+          "status": "success"
+        },
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817079",
           "name": "Stage A installed release qualification",
           "status": "skipped"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817088",
-          "name": "Prisma mapped enum fixture",
-          "status": "in_progress"
-        },
-        {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817072",
           "name": "Scan release sources",
           "status": "success"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817089",
-          "name": "Migration fixtures",
-          "status": "in_progress"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817106",
@@ -2093,36 +2093,36 @@
       "repo": "npm",
       "num": 169,
       "pr": "https://github.com/levencode-labs/deploom-npm/pull/169",
-      "head": "c1c73f29eee3ee32da12b1964624636cd58b7fed",
-      "merged": null,
+      "head": "da1bb61d7fd10b0a695f2870d8b0ae704eee82db",
+      "merged": "faa318754472c4fa90baf4a1723fd7ba4a661a3f",
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770622",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46301183870",
           "name": "Stage A installed release qualification",
           "status": "skipped"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770603",
-          "name": "Public data checks",
-          "status": "success"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770595",
-          "name": "Scan release sources",
-          "status": "success"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770588",
-          "name": "Migration fixtures",
-          "status": "success"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770653",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46301183830",
           "name": "Tailwind and Zod framework recipients",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300743487",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46301183806",
+          "name": "Public data checks",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46301183799",
+          "name": "Scan release sources",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46301183828",
+          "name": "Migration fixtures",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46301180064",
           "name": "Public data checks",
           "status": "success"
         }
@@ -2286,6 +2286,12 @@
       "requirement": "Printed MCP connection works with supported OpenCode app.",
       "before": "Native 2.2.5 emits mcp.servers; CLI printed legacy mcp.<name>.",
       "after": "Draft #68 current native shape plus explicit legacy; full live model path pending."
+    },
+    {
+      "id": "FOLLOWUP-P01-RECEIPT-AND-STATE",
+      "status": "OPEN",
+      "pr": "https://github.com/levencode-labs/deploom-mcp/pull/70",
+      "verification": "Native Windows 32 focused tests. Installed Windows and Linux accepted baseline → tools → react-pair, with fresh frozen install and 4/4 app commands per stage. Real failing intermediate repair retained prior tools checkpoint. Wrong order and foreign checkpoint refused. Artifact receipts in Actions 46300358258. Independent correctness review pending. Independent review of cf06c858 identified four blocking conditions: mixed output receipt bytes, Windows live-checkout drain write, mutation before continuation authority, and state-path locking before confirming campaign ownership. Outstanding before merge."
     }
   ],
   "candidates": {
