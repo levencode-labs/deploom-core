@@ -6,43 +6,37 @@ the existing GitHub SSH identity. No local PAT, `gh auth login`, browser upload 
 global proxy change is required. GitHub Actions uses its short-lived built-in
 repository token; only the final publishing job has `contents: write`.
 
-## Normal patch release
+## Release from protected main
 
-First commit, review and merge the intended source changes into `main`. The
-launcher deliberately refuses to stage arbitrary dirty or untracked files.
-Then, from the repository root in PowerShell:
+Prepare the next unused SemVer version on a release branch. Update the package
+version in `pyproject.toml`. For MCP, include the version in
+`src/deploom_mcp/__init__.py` and regenerate `release-manifest.json` with
+`python scripts/update_release_manifest.py` against the staged Core gitlink.
+Update any installation examples that name the release archive. Core keeps
+its separate engine `VERSION` identifier.
 
-```powershell
-git switch main
-git pull --ff-only
-# MCP only: initialize the already reviewed Core pin.
-git submodule update --init --recursive
-
-# Read-only local inspection; no version edit, push or API request.
-.\push-github-branch-and-tag.ps1 -Python python -DryRun
-
-# Create the next package patch, then atomically push main + annotated tag.
-.\push-github-branch-and-tag.ps1 -Python python -NewRelease
-```
-
-If HTTPS is blocked but SSH is available, initialize MCP with the following
-process-local URL rewrite instead (no global Git/proxy settings are changed):
+Submit the branch as a pull request. Merge it after the required checks pass.
+Record the merge SHA and run the applicable installation checks on that exact
+revision. Verify that main CI for the same SHA passed. In a clean checkout,
+fetch main and tags, then create a new annotated tag pointing to the accepted
+commit. Set both variables to values from that acceptance record.
 
 ```powershell
-git -c 'url.git@github.com:.insteadOf=https://github.com/' submodule update --init --recursive
+git fetch origin main --tags
+if ($LASTEXITCODE) { throw 'Fetch failed' }
+if ((git rev-parse origin/main) -ne $releaseSha) { throw 'Requalify the updated main' }
+if ((git show "${releaseSha}:pyproject.toml") -notcontains "version = `"$releaseVersion`"") { throw 'Package version differs' }
+git tag -a "v$releaseVersion" $releaseSha -m "Release v$releaseVersion"
+if ($LASTEXITCODE) { throw 'Tag already exists or creation failed' }
+git push origin "refs/tags/v$releaseVersion"
+if ($LASTEXITCODE) { throw 'Check the remote tag and workflow before retrying' }
 ```
 
-Omit the `git submodule` command in Core. `-Python` may name an existing virtual
-environment interpreter. Package versioning is separate from Core's retained
-engine `VERSION`: the launcher does not rewrite that engine identifier. MCP
-synchronizes `pyproject.toml`, `__version__` and the manifest's `mcpVersion`; it
-never silently changes the Core gitlink, Skill, migration scope or README.
-A Core pin update must be committed and reviewed before an MCP release.
-
-The launcher requires `main`, the exact public SSH `origin`, a synchronized
-source commit and a clean worktree. It commits only version-bearing files. It
-never uses a destructive rollback, force push or tag replacement. New edits made
-during the release cause a stop and remain intact.
+The active rulesets require PR checks for main and protect matching version
+tags against update and deletion. The legacy `-NewRelease` launcher attempts
+an atomic main and tag push. Use the protected-main route above for these
+repositories. After the tag push, follow the ordinary Component release
+workflow and its exact-SHA, artifact and draft checks below.
 
 ## What happens automatically
 
@@ -63,33 +57,33 @@ A green release does not expand the supported migration matrix or replace real
 project acceptance. These tools never replace an existing tag or different published asset bytes;
 they do not configure additional repository-admin tag rulesets.
 
+## Signing and recovery
+
+The publisher uses the repository-scoped GitHub Actions token. The Ed25519 key
+for migration knowledge belongs to the separate knowledge publisher. For a
+planned rotation, release and verify compatible readers with the reviewed new
+trust pin before switching the publisher. Test old and new editions on both
+client versions, including offline verification and rejection of unknown keys.
+For a suspected compromise, suspend signing, record the affected revisions and
+distribute the reviewed replacement trust policy through the normal release
+chain. Private keys stay in the protected signing environment. Preserve prior
+artifacts for investigation. Publish repaired content under a new revision or
+version and verify it from an ordinary installation.
+
 ## Completion and retries
 
-`PUSHED_AWAITING_WORKFLOW` means the Git refs were verified over SSH, but workflow discovery and completion have not
-yet been observed; it does **not** claim that the packages are public. Follow the printed
-workflow URL and check the final publishing job and four release assets.
-Optionally wait through the public GitHub API:
+Read the tag and its peeled commit from the remote, then find the Component
+release workflow for that tag. Verify its source SHA against the recorded
+merge SHA. If publication failed, rerun the failed jobs for that workflow.
+The publish job downloads the qualified artifact ID and verifies the bundle
+digest and the checksum manifest. It accepts identical existing assets, fills
+missing draft assets and rejects conflicting names, sizes or digests.
 
 ```powershell
-.\push-github-branch-and-tag.ps1 -Python python -Tag vX.Y.Z -WaitMinutes 20
+git ls-remote --tags origin "refs/tags/v$releaseVersion" "refs/tags/v$releaseVersion^{}"
 ```
 
-Use the **same actual tag printed by the first attempt**, not the example above.
-If local HTTPS/API access is unavailable, use the Actions URL; the script does
-not change proxy settings. SSH can still trigger the complete server workflow.
-
-Durable state lives in ignored `.component-release/`. Repeating the command on
-the same source resumes the same attempt without another patch bump. A native
-process lock prevents concurrent launchers; remote tag object/target and main
-ancestry are rechecked before recording a successful push. Do not
-delete that state while a release is pending. If publication alone failed, use
-Actions **Re-run failed jobs**: it reuses the original qualified artifact bundle.
-Do not rerun all jobs to replace previously uploaded binary bytes. The publish job downloads the exact artifact ID from that run and verifies its
-bundle digest and the independently bound checksum-manifest hash. The publisher
-accepts matching existing assets, uploads missing draft assets, and rejects any
-name, size or digest conflict; it never uses `--clobber`.
-
 If CI found a source defect, preserve the failed tag, fix and merge the source,
-then run with `-NewRelease` for a new patch. If source or remote state changes
+then prepare and qualify a new patch version through its own PR. If source or remote state changes
 unexpectedly, inspect the recorded commit/tag and worktree before continuing.
 Never move an already published tag to make a failed attempt look successful.

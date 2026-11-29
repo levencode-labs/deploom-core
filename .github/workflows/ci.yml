@@ -59,3 +59,62 @@ jobs:
           python-version: '3.12'
       - name: Require real namespace and detached-child closure
         run: python -m unittest discover -s tests -p test_linux_pid_namespace.py -v
+
+  native-macos-ownership:
+    name: macOS arm64 Core process and installed CLI
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
+      - name: Identify native platform
+        run: |
+          uname -sm
+          test "$(uname -m)" = arm64
+          python -VV
+      - name: Source process lifecycle tests
+        run: python -m unittest discover -s tests -p test_verification_process_supervisor.py -v
+      - name: Installed Core CLI and platform ownership behavior
+        run: |
+          python -m pip install .
+          python -I -m dependency_live_roadmap_generator --help
+          python -I - <<'PY'
+          import sys
+          from pathlib import Path
+          import verification_process_supervisor as supervisor
+
+          assert Path(supervisor.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+          command = [sys.executable, "-c", "print('installed macOS planner process')"]
+          result = supervisor.run_supervised(command, Path.cwd(), timeout_seconds=5)
+          assert result.returncode == 0 and "installed macOS planner process" in result.stdout
+          assert result.supervision.quality == "best-effort"
+          try:
+              supervisor.run_supervised(command, Path.cwd(), timeout_seconds=5, require_guaranteed_tree=True)
+          except supervisor.ProcessSupervisionError as exc:
+              assert str(exc) == "PROCESS_SUPERVISION_GUARANTEED_BACKEND_UNAVAILABLE"
+          else:
+              raise AssertionError("required tree ownership must refuse the group-only profile")
+          PY
+
+  native-macos-ownership-312:
+    name: macOS arm64 Core process (py3.12)
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Identify native platform
+        run: |
+          uname -sm
+          test "$(uname -m)" = arm64
+          python -VV
+      - name: Source process lifecycle tests
+        run: python -m unittest discover -s tests -p test_verification_process_supervisor.py -v

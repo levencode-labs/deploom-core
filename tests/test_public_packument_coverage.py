@@ -1,4 +1,5 @@
 """Actual metadata request provenance and exact-version public OSV coverage."""
+import hashlib
 import json
 import os
 import sqlite3
@@ -26,7 +27,8 @@ class PublicPackumentCoverageTests(unittest.TestCase):
         with closing(sqlite3.connect(db)) as conn:
             conn.execute("CREATE TABLE advisory(name, id, severity, versions, ranges)")
         self.pointer = self.root / "active.json"
-        self.manifest = dict(schema=1, ecosystem="npm", sha256=digest, unpacked=db.stat().st_size, published=int(time.time()))
+        self.manifest = dict(schema=1, ecosystem="npm", sha256=digest, unpacked=db.stat().st_size,
+                             databaseSha256=hashlib.sha256(db.read_bytes()).hexdigest(), published=int(time.time()))
         self.pointer.write_text(json.dumps(self.manifest))
         env = patch.dict(os.environ, {"DEPLOOM_DRAFT_OSV_DIR": str(self.root),
                                       "DEPLOOM_DRAFT_PUBLIC_NAMES": "", "DEPLOOM_DRAFT_PRIVATE_SCOPES": ""})
