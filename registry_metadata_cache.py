@@ -32,6 +32,8 @@ Contract and safety boundaries:
 """
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 import datetime as dt
 import hashlib
 import json
@@ -42,6 +44,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+import registry_candidate_diagnostics as diagnostics
 from substrate_identity import tool_build_id
 
 CACHE_SCHEMA_VERSION = 1
@@ -55,6 +58,94 @@ _WINDOWS_PERMISSION_MAX_RETRIES = 4
 
 class DirectRegistryPackument(dict):
     """Metadata from an anonymous direct response to the requested package URL."""
+
+
+def _readonly_json(value):
+    if isinstance(value, dict):
+        return _ReadOnlyObject(value)
+    if isinstance(value, list):
+        return _ReadOnlyArray(value)
+    return value
+
+
+@dataclass(frozen=True, slots=True, repr=False, eq=False)
+class _ReadOnlyObject(Mapping):
+    __data: dict
+
+    def __getitem__(self, key):
+        return _readonly_json(self.__data[key])
+
+    def __iter__(self):
+        return iter(self.__data)
+
+    def __len__(self):
+        return len(self.__data)
+
+
+@dataclass(frozen=True, slots=True, repr=False, eq=False)
+class _ReadOnlyArray(Sequence):
+    __data: list
+
+    def __getitem__(self, key):
+        return _readonly_json(self.__data[key])
+
+    def __len__(self):
+        return len(self.__data)
+
+    def __eq__(self, other):
+        if not isinstance(other, (list, _ReadOnlyArray)):
+            return NotImplemented
+        return len(self) == len(other) and all(left == right for left, right in zip(self, other))
+
+
+def registry_json_copy(value):
+    if isinstance(value, Mapping):
+        return {key: registry_json_copy(item) for key, item in value.items()}
+    if isinstance(value, (tuple, list, _ReadOnlyArray)):
+        return [registry_json_copy(item) for item in value]
+    return value
+
+
+@dataclass(frozen=True, slots=True, repr=False, eq=False, init=False)
+class ValidatedRegistryPackument(Mapping):
+    """Own newly decoded registry JSON, exposing only read-only views of its data.
+
+    Construct only at live/disk admission, while the decoded tree is still
+    private to the loader. Reusing a caller-supplied dict cannot grant this type.
+    """
+
+    identity: tuple[str, str, str]
+    request_credentials: str | None
+    direct: bool
+    __data: dict
+    __copy_source: str | None
+
+    def __init__(self, registry, context, name, fresh_json, *, request_credentials=None):
+        issue = diagnostics.registry_packument_error(fresh_json, expected_name=name)
+        if issue:
+            raise ValueError(issue)
+        object.__setattr__(self, "identity", (registry, context, name))
+        object.__setattr__(self, "request_credentials", request_credentials)
+        object.__setattr__(self, "direct", isinstance(fresh_json, DirectRegistryPackument))
+        object.__setattr__(self, "_ValidatedRegistryPackument__data", fresh_json)
+        object.__setattr__(self, "_ValidatedRegistryPackument__copy_source", None)
+
+    def __getitem__(self, key):
+        return _readonly_json(self.__data[key])
+
+    def __iter__(self):
+        return iter(self.__data)
+
+    def __len__(self):
+        return len(self.__data)
+
+    def mutable_copy(self):
+        source = self.__copy_source
+        if source is None:
+            source = json.dumps(self.__data, ensure_ascii=False, separators=(",", ":"))
+            object.__setattr__(self, "_ValidatedRegistryPackument__copy_source", source)
+        data = json.loads(source)
+        return DirectRegistryPackument(data) if self.direct else data
 
 
 def _sha256(value: str) -> str:

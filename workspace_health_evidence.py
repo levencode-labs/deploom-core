@@ -8,6 +8,7 @@ import json
 from typing import Iterable, Mapping
 
 from registry_advisory_evidence import SOURCE as REGISTRY_BULK_ADVISORY
+from registry_metadata_cache import registry_json_copy
 from workspace_health_policy import WorkspaceHealthFact
 
 
@@ -95,11 +96,11 @@ def collect_workspace_health_facts(
                                   [(a.identifier, a.severity, a.vulnerable_range) for a in record.advisories]]
             facts[name, version] = WorkspaceHealthFact(lag_ok, severities)
             manifest = meta.get("versions", {}).get(version, {})
-            manifest = manifest if isinstance(manifest, dict) else {}
+            manifest = manifest if isinstance(manifest, Mapping) else {}
             rows.append([name, version, latest, observed.isoformat() if observed else None,
                          latest_date.isoformat() if latest_date else None, lag_ok,
                          sorted(severities) if severities is not None else None,
-                         {key: manifest.get(key) for key in ("name", "version", "peerDependencies",
+                         {key: registry_json_copy(manifest.get(key)) for key in ("name", "version", "peerDependencies",
                                                               "peerDependenciesMeta", "engines", "dist")}])
             if provenance is not None:
                 rows[-1].append(provenance)

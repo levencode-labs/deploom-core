@@ -1,4 +1,5 @@
 """Bind an anonymous public npm packument to an exact release and selected lock record."""
+from collections.abc import Mapping
 import base64
 import hashlib
 import re
@@ -14,12 +15,12 @@ def published_version(packument, name, version):
     if packument.get("name") != name:
         return None
     versions = packument.get("versions")
-    record = versions.get(version) if isinstance(versions, dict) else None
-    if not isinstance(record, dict) or record.get("name") != name or record.get("version") != version:
+    record = versions.get(version) if isinstance(versions, Mapping) else None
+    if not isinstance(record, Mapping) or record.get("name") != name or record.get("version") != version:
         return None
     dist = record.get("dist")
     expected = f"{PUBLIC_NPM_REGISTRY}/{name}/-/{name.rsplit('/', 1)[-1]}-{version}.tgz"
-    return dist if isinstance(dist, dict) and dist.get("tarball") == expected else None
+    return dist if isinstance(dist, Mapping) and dist.get("tarball") == expected else None
 
 
 def matches_lock(packument, name, version, record, *, yarn=False):

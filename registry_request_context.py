@@ -6,6 +6,21 @@ from urllib.parse import urlsplit
 import requests
 
 
+def _credential_fingerprint(headers):
+    credentials = [headers.get(name) for name in ("Authorization", "Proxy-Authorization", "Cookie")]
+    return hashlib.sha256(json.dumps(credentials).encode()).hexdigest()
+
+
+ANONYMOUS_REQUEST_CREDENTIALS = _credential_fingerprint({})
+
+
+def request_credentials(request, method):
+    """Identify credentials on a dispatched route without retaining their values."""
+    if not isinstance(request, requests.PreparedRequest) or request.method != method:
+        return None
+    return _credential_fingerprint(request.headers)
+
+
 def request_context(session, url: str, tool_version: str = "", *, allow_redirects: bool = True) -> tuple[str | None, bool]:
     # Arbitrary auth hooks may sign/mutate a request. Do not invoke them merely
     # to key a cache, or reuse metadata obtained under their previous state.
