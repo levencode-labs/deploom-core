@@ -36,6 +36,47 @@ class LiveContinuityDiagnosticTests(unittest.TestCase):
             self.assertEqual(event['finalManifestComparison'],'NOT_RUN_INTERVAL_UNPROVEN')
             self.assertNotIn(str(self.project),repr(event))
             self.assertNotIn(key,core._LIVE_SOURCE_WATCHERS)
+    def test_candidate_retention_reports_bounded_refusal(self):
+        identity = core._tree_object_identity(self.project)
+        snapshot = SimpleNamespace(original_project_path=self.project)
+        private_name = "synthetic-unreported-path.txt"
+        for reason, errors, delivered, alive, events, candidate_identity in (
+            ("OVERFLOW", ["overflow in " + private_name], True, True, [], identity),
+            ("DRAIN", [], False, True, [], identity),
+            ("THREAD", [], True, False, [], identity),
+            ("RELEVANT_EVENT", [], True, True, [(3, private_name)], identity),
+            ("IDENTITY", [], True, True, [], (-1, -1)),
+        ):
+            with self.subTest(reason=reason):
+                watcher = SimpleNamespace(errors=errors, events=events, _thread=SimpleNamespace(is_alive=lambda: alive))
+                with patch.object(core, "_drain_watcher", return_value=delivered), patch.object(core, "emit_observability_event") as emit:
+                    retained = core._retain_live_source_watcher(snapshot, (watcher, candidate_identity, identity), self.project, self.project)
+                self.assertFalse(retained)
+                emit.assert_called_once()
+                self.assertEqual(emit.call_args.args, ("source.snapshot.live-continuity",))
+                facts = emit.call_args.kwargs
+                self.assertEqual(facts["outcome"], "watcher-retention-refused")
+                self.assertEqual(facts["failureReason"], reason)
+                self.assertNotIn(private_name, repr(facts))
+                self.assertNotIn(str(self.project), repr(facts))
+
+    def test_error_during_thread_probe_refuses_retention(self):
+        snapshot = SimpleNamespace(original_project_path=self.project)
+        identity = core._tree_object_identity(self.project)
+        errors = []
+
+        def alive():
+            errors.append("async watcher overflow")
+            return True
+
+        watcher = SimpleNamespace(errors=errors, events=[], _thread=SimpleNamespace(is_alive=alive))
+        key = core._active_key(self.project)
+        self.addCleanup(core._LIVE_SOURCE_WATCHERS.pop, key, None)
+        with patch.object(core, "_drain_watcher", return_value=True), patch.object(core, "emit_observability_event") as emit:
+            self.assertFalse(core._retain_live_source_watcher(snapshot, (watcher, identity, identity), self.project, self.project))
+        self.assertNotIn(key, core._LIVE_SOURCE_WATCHERS)
+        self.assertEqual(emit.call_args.kwargs["failureReason"], "OVERFLOW")
+
     def test_overflow_rejects_equal_endpoint_bytes(self):
         self.check_failure(errors=['ReadDirectoryChangesW buffer overflow for private-path'],expected='OVERFLOW')
     def test_drain_failure_rejects_equal_endpoint_bytes(self):
