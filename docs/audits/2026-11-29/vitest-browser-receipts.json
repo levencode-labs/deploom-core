@@ -1,0 +1,180 @@
+{
+  "run": 46309083260,
+  "head": "09051d0caa8578fa487d5a89f9cc339680f97949",
+  "receipts": {
+    "linux": {
+      "zipSha256": "8a4c0d2c4d6fc77d007171ac6016867d9e8d481d41c4812c85e49334a15335ed",
+      "observations": {
+        "v4": {
+          "lockSha256": "82dcb3f8bf9c0eb801942e5ea5e8ae405fbf5e4150c6c4516fcf44011235a6bf",
+          "archives": {
+            "vite": {
+              "version": "7.3.6",
+              "sha256": "c90bd3ea5e6a301d6aac20d22b314fad893a7ac7b010b91a4ac65bb68dd947a6",
+              "bytes": 543195,
+              "integrity": "sha512-4XP60spRGjSZFf1qYH+dJIkK2znL3zQfl9KkOV9MkkRR/3Dls0dxaBsQPTloEc5BLXWPL9vsOxopxyKoMmDueg=="
+            },
+            "vitest": {
+              "version": "4.1.10",
+              "sha256": "0b999a3e14e4bc096026ea61f1229aace5f2db2b9895245535bd1f8cfef8100e",
+              "bytes": 474402,
+              "integrity": "sha512-R9jUTe5S4Qb0HCd4TNqpC7oGcrMssMRGXLW80ubjWsW9VH5GF8y1Y0SFLY9AbqSk6nt0PnOx4H4WNJYZ13GUPw=="
+            },
+            "@vitest/browser-playwright": {
+              "version": "4.1.10",
+              "sha256": "9ad2ac9bf2fb0773486354ddba0e8c5f6d00f69dfbdad9f11b7555d3d661ed01",
+              "bytes": 14136,
+              "integrity": "sha512-nMoXGEiRpT7m3W7NsbvrM2aKNwiNHZf+zEpUCvMteGjZFvfT96Q9fh7QyB98dvDWXiKvrLxA7bJ1mCOOv+JQPw=="
+            },
+            "playwright": {
+              "version": "1.57.0",
+              "sha256": "459e9c2ad59d103d7e3f8e6c7835d71b32e6e88a4c8711e28c4163b4b463c6c8",
+              "bytes": 871339,
+              "integrity": "sha512-ilYQj1s8sr2ppEJ2YVadYBN0Mb3mdo9J0wQ+UuDhzYqURwSoW4n1Xs5vs7ORwgDGmyEh33tRMeS8KhdkMoLXQw=="
+            }
+          },
+          "phases": [
+            {
+              "phase": "baseline",
+              "exitCode": 0,
+              "specSha256": "7b41e57a37863c63f3e1f5e9a291912a561ed00331896a71c5aabf5d769d3820",
+              "outputSha256": "353d3c4e2ae0300209051978522f90847c5d1b260a0f0f481540855b6af634ea"
+            }
+          ],
+          "chromium": "143.0.7499.4"
+        },
+        "v5": {
+          "lockSha256": "e8ca6d4d93de564a73d24bc8452d89e79e47965164b8c53a60d41cd8a9eaf0d1",
+          "archives": {
+            "vite": {
+              "version": "7.3.6",
+              "sha256": "c90bd3ea5e6a301d6aac20d22b314fad893a7ac7b010b91a4ac65bb68dd947a6",
+              "bytes": 543195,
+              "integrity": "sha512-4XP60spRGjSZFf1qYH+dJIkK2znL3zQfl9KkOV9MkkRR/3Dls0dxaBsQPTloEc5BLXWPL9vsOxopxyKoMmDueg=="
+            },
+            "vitest": {
+              "version": "5.0.0",
+              "sha256": "602c520b9225cbb26d7d9d749169ff0866da24dde092a87cadd4b7c8056f7268",
+              "bytes": 688982,
+              "integrity": "sha512-gpsMNoRhMjMktVxPtstOH4/PJuPyovVaMDr4oDilXaGH1EcqM2OE96SoHT2VIQ6fTGtTjqmHDrEu2X9RQiXf8Q=="
+            },
+            "@vitest/browser-playwright": {
+              "version": "5.0.0",
+              "sha256": "a0f3091ac6d6ec91e5e3d0da8dd52fd2dbee9b24196a6824f458da65ddee607a",
+              "bytes": 15554,
+              "integrity": "sha512-N+gED9y4/8pypaHjz/x0ah3CjoBr+N0hWWT+Gq4VXtMzyB+rUIdHni0ulzpD1j4H77iWy5Jg8PRMlVn6kjxo6g=="
+            },
+            "playwright": {
+              "version": "1.57.0",
+              "sha256": "459e9c2ad59d103d7e3f8e6c7835d71b32e6e88a4c8711e28c4163b4b463c6c8",
+              "bytes": 871339,
+              "integrity": "sha512-ilYQj1s8sr2ppEJ2YVadYBN0Mb3mdo9J0wQ+UuDhzYqURwSoW4n1Xs5vs7ORwgDGmyEh33tRMeS8KhdkMoLXQw=="
+            }
+          },
+          "phases": [
+            {
+              "phase": "held",
+              "exitCode": 1,
+              "specSha256": "7b41e57a37863c63f3e1f5e9a291912a561ed00331896a71c5aabf5d769d3820",
+              "outputSha256": "6e3f28cbe92dd8a0653dedd0ffadb120a7744620880864393516d752a7a7e4ed"
+            },
+            {
+              "phase": "repaired",
+              "exitCode": 0,
+              "specSha256": "9d0f6e1da49e2261ac772c140b4418f7f1fef5e9ccaa3c4e33550c52550d512d",
+              "outputSha256": "e08325df658b0ca33a24f0cd91fd0e3331c658756f090211adaf18512ba0f05f"
+            }
+          ],
+          "chromium": "143.0.7499.4"
+        }
+      }
+    },
+    "win": {
+      "zipSha256": "730140d3b8f00d6566599492de2f3c525f74ec6e7648e08055110fdddda89464",
+      "observations": {
+        "v4": {
+          "lockSha256": "92e96bb1889fc815da417ae86547608889276d9f8a526f66b469c7f3431816cc",
+          "archives": {
+            "vite": {
+              "version": "7.3.6",
+              "sha256": "c90bd3ea5e6a301d6aac20d22b314fad893a7ac7b010b91a4ac65bb68dd947a6",
+              "bytes": 543195,
+              "integrity": "sha512-4XP60spRGjSZFf1qYH+dJIkK2znL3zQfl9KkOV9MkkRR/3Dls0dxaBsQPTloEc5BLXWPL9vsOxopxyKoMmDueg=="
+            },
+            "vitest": {
+              "version": "4.1.10",
+              "sha256": "0b999a3e14e4bc096026ea61f1229aace5f2db2b9895245535bd1f8cfef8100e",
+              "bytes": 474402,
+              "integrity": "sha512-R9jUTe5S4Qb0HCd4TNqpC7oGcrMssMRGXLW80ubjWsW9VH5GF8y1Y0SFLY9AbqSk6nt0PnOx4H4WNJYZ13GUPw=="
+            },
+            "@vitest/browser-playwright": {
+              "version": "4.1.10",
+              "sha256": "9ad2ac9bf2fb0773486354ddba0e8c5f6d00f69dfbdad9f11b7555d3d661ed01",
+              "bytes": 14136,
+              "integrity": "sha512-nMoXGEiRpT7m3W7NsbvrM2aKNwiNHZf+zEpUCvMteGjZFvfT96Q9fh7QyB98dvDWXiKvrLxA7bJ1mCOOv+JQPw=="
+            },
+            "playwright": {
+              "version": "1.57.0",
+              "sha256": "459e9c2ad59d103d7e3f8e6c7835d71b32e6e88a4c8711e28c4163b4b463c6c8",
+              "bytes": 871339,
+              "integrity": "sha512-ilYQj1s8sr2ppEJ2YVadYBN0Mb3mdo9J0wQ+UuDhzYqURwSoW4n1Xs5vs7ORwgDGmyEh33tRMeS8KhdkMoLXQw=="
+            }
+          },
+          "phases": [
+            {
+              "phase": "baseline",
+              "exitCode": 0,
+              "specSha256": "c2594fecf8a6c791533e1e27aae22c57cdc4c0747089776468ffa2e7ed9727bd",
+              "outputSha256": "5b0eb40da1f4ec935c22d20de32f25f51cf70fe015fc6a63a484bdc114543ec2"
+            }
+          ],
+          "chromium": "143.0.7499.4"
+        },
+        "v5": {
+          "lockSha256": "9898490b1cd84385462aa698e299f22ad7a446c8eefa4ec3b79446d893318a72",
+          "archives": {
+            "vite": {
+              "version": "7.3.6",
+              "sha256": "c90bd3ea5e6a301d6aac20d22b314fad893a7ac7b010b91a4ac65bb68dd947a6",
+              "bytes": 543195,
+              "integrity": "sha512-4XP60spRGjSZFf1qYH+dJIkK2znL3zQfl9KkOV9MkkRR/3Dls0dxaBsQPTloEc5BLXWPL9vsOxopxyKoMmDueg=="
+            },
+            "vitest": {
+              "version": "5.0.0",
+              "sha256": "602c520b9225cbb26d7d9d749169ff0866da24dde092a87cadd4b7c8056f7268",
+              "bytes": 688982,
+              "integrity": "sha512-gpsMNoRhMjMktVxPtstOH4/PJuPyovVaMDr4oDilXaGH1EcqM2OE96SoHT2VIQ6fTGtTjqmHDrEu2X9RQiXf8Q=="
+            },
+            "@vitest/browser-playwright": {
+              "version": "5.0.0",
+              "sha256": "a0f3091ac6d6ec91e5e3d0da8dd52fd2dbee9b24196a6824f458da65ddee607a",
+              "bytes": 15554,
+              "integrity": "sha512-N+gED9y4/8pypaHjz/x0ah3CjoBr+N0hWWT+Gq4VXtMzyB+rUIdHni0ulzpD1j4H77iWy5Jg8PRMlVn6kjxo6g=="
+            },
+            "playwright": {
+              "version": "1.57.0",
+              "sha256": "459e9c2ad59d103d7e3f8e6c7835d71b32e6e88a4c8711e28c4163b4b463c6c8",
+              "bytes": 871339,
+              "integrity": "sha512-ilYQj1s8sr2ppEJ2YVadYBN0Mb3mdo9J0wQ+UuDhzYqURwSoW4n1Xs5vs7ORwgDGmyEh33tRMeS8KhdkMoLXQw=="
+            }
+          },
+          "phases": [
+            {
+              "phase": "held",
+              "exitCode": 1,
+              "specSha256": "c2594fecf8a6c791533e1e27aae22c57cdc4c0747089776468ffa2e7ed9727bd",
+              "outputSha256": "0ad33a9cf8baf8d87830e9c0e2707e8dc88ebbd1e22585cee7eb3cbe87059596"
+            },
+            {
+              "phase": "repaired",
+              "exitCode": 0,
+              "specSha256": "e0502980b73e1195900c92f51356b43f5e2b6be5662ae8a149a441089e45c1bb",
+              "outputSha256": "e5b0f31a4c0cad52419cd9867a59e0e1026689868fee5a1a00dda6fa456a6430"
+            }
+          ],
+          "chromium": "143.0.7499.4"
+        }
+      }
+    }
+  }
+}
