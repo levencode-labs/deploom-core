@@ -1,5 +1,7 @@
 """Exercise progress failures with native, finite child processes."""
 
+import os
+import signal
 import subprocess
 import sys
 import unittest
@@ -50,3 +52,34 @@ class ProgressFailureTests(unittest.TestCase):
                                 process.kill()
                                 process.wait(timeout=3)
                             process.stdout.close()
+
+    @unittest.skipUnless(os.name == "posix" and hasattr(os, "waitid"), "requires waitid")
+    def test_posix_cleanup_signals_only_before_reaping_the_group_leader(self):
+        killpg = os.killpg
+        for code, timeout, expected_exit in (
+            ("print('normal completion')", 5, True),
+            ("import time; time.sleep(8)", 1, False),
+        ):
+            with self.subTest(expected_exit=expected_exit):
+                observed = []
+
+                def signal_while_owned(pgid, sig):
+                    status = os.waitid(os.P_PID, pgid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+                    observed.append((pgid, sig, status is not None))
+                    return killpg(pgid, sig)
+
+                with patch("verification_process_supervisor.os.killpg", side_effect=signal_while_owned):
+                    argv = [sys.executable, "-c", code]
+                    if expected_exit:
+                        completed = run_supervised(argv, Path.cwd(), timeout_seconds=timeout)
+                        self.assertEqual(completed.returncode, 0)
+                        self.assertIn("normal completion", completed.stdout)
+                    else:
+                        with self.assertRaises(subprocess.TimeoutExpired):
+                            run_supervised(argv, Path.cwd(), timeout_seconds=timeout)
+                self.assertEqual(len(observed), 1)
+                pid, sent, had_exited = observed[0]
+                self.assertEqual(sent, signal.SIGKILL)
+                self.assertEqual(had_exited, expected_exit)
+                with self.assertRaises(ChildProcessError):
+                    os.waitid(os.P_PID, pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)

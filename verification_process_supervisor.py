@@ -315,14 +315,28 @@ def _pid_is_zombie(pid: int) -> bool:
     return bool(fields and fields[0] == "Z")
 
 
-def _kill_posix_process_group(pgid: int) -> int:
-    try:
-        os.killpg(pgid, signal.SIGKILL)
-        return 1
-    except ProcessLookupError:
-        return 0
-    except OSError:
-        return 0
+def _posix_parent_exited(process: subprocess.Popen[str]) -> bool:
+    """Observe exit without releasing the leader's process/group ID."""
+    if hasattr(os, "waitid"):
+        try:
+            return os.waitid(
+                os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT,
+            ) is not None
+        except ChildProcessError as exc:
+            raise ProcessSupervisionError("PROCESS_SUPERVISION_POSIX_LEADER_REAPED") from exc
+
+    # Python 3.12 on macOS exposes kqueue but has no os.waitid.
+    import select
+
+    with select.kqueue() as watcher:
+        event = select.kevent(
+            process.pid, filter=select.KQ_FILTER_PROC,
+            flags=select.KQ_EV_ADD | select.KQ_EV_ONESHOT, fflags=select.KQ_NOTE_EXIT,
+        )
+        try:
+            return bool(watcher.control([event], 1, 0))
+        except ProcessLookupError:
+            return True
 
 
 def _reap_linux_group_children(pgid: int) -> bool:
@@ -363,11 +377,11 @@ def _quiesce_owned_tree(
     progress: Optional[ProgressCallback],
     progress_label: str,
     hard_timeout_seconds: float = 12.0,
-    signal_posix_group: bool = True,
+    posix_group_signals: int = 0,
 ) -> tuple[str, int, int, int]:
     """Terminate descendants and prove the strongest available quiescence."""
     started = time.monotonic()
-    terminated = 0
+    terminated = posix_group_signals
 
     if os.name == "nt":
         if job is None or not job.attached:
@@ -392,9 +406,6 @@ def _quiesce_owned_tree(
                 )
         quiescence_ms = int((time.monotonic() - started) * 1000)
         return "guaranteed-tree", terminated, 0, quiescence_ms
-
-    if signal_posix_group and pgid > 0:
-        terminated += _kill_posix_process_group(pgid)
 
     if _LINUX_SUBREAPER:
         deadline = started + hard_timeout_seconds
@@ -439,26 +450,10 @@ def _quiesce_owned_tree(
         # authority: descendants can scrub the token or become unreadable.
         return "best-effort", terminated, 0, quiescence_ms
 
-    # macOS/other POSIX: a fresh session gives strong process-group ownership,
-    # but a child can deliberately detach with setsid().  Verification remains
-    # private-copy safe, but callers must not reuse/shared-mount based on this.
-    deadline = started + min(hard_timeout_seconds, 2.0)
-    remaining = 0
-    while time.monotonic() < deadline and pgid > 0:
-        try:
-            os.killpg(pgid, 0)
-            remaining = 1
-            if signal_posix_group:
-                _kill_posix_process_group(pgid)
-            time.sleep(0.05)
-        except ProcessLookupError:
-            remaining = 0
-            break
-        except OSError:
-            remaining = 0
-            break
+    # Only the private group was signalled. Generic POSIX cannot prove closure
+    # for descendants outside that group.
     quiescence_ms = int((time.monotonic() - started) * 1000)
-    return "best-effort", terminated, remaining, quiescence_ms
+    return "best-effort", terminated, 0, quiescence_ms
 
 
 def terminate_process_tree(
@@ -467,7 +462,7 @@ def terminate_process_tree(
     job: Optional[_WindowsJob] = None,
     progress: Optional[ProgressCallback] = None,
     progress_label: str = "command",
-) -> None:
+) -> int:
     if os.name == "nt":
         if job is not None and job.attached and job.terminate():
             _emit(progress, f"{progress_label}: Windows Job Object termination requested; pid={process.pid}")
@@ -476,16 +471,18 @@ def terminate_process_tree(
                 process.kill()
             except OSError:
                 pass
-        return
-    if process.pid:
-        try:
-            os.killpg(process.pid, signal.SIGKILL)
-        except (OSError, ProcessLookupError):
-            if process.poll() is None:
-                try:
-                    process.kill()
-                except OSError:
-                    pass
+        return 0
+
+    if process.returncode is not None:
+        raise ProcessSupervisionError("PROCESS_SUPERVISION_POSIX_LEADER_REAPED")
+    _posix_parent_exited(process)
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        return 0
+    except OSError as exc:
+        raise ProcessSupervisionError("PROCESS_SUPERVISION_POSIX_GROUP_SIGNAL_FAILED") from exc
+    return 1
 
 
 def _trusted_guard_observation(guard,context,argv,launch_args,popen_kwargs,launch_environment):
@@ -639,14 +636,24 @@ def run_supervised(
     return_code = 0
     metadata: Optional[SupervisionMetadata] = None
 
+    posix_group_signals = None
+
+    def parent_exited():
+        if os.name == "nt" or namespace is not None:
+            return process.poll() is not None
+        return _posix_parent_exited(process)
+
     def terminate_owned(*, report_progress=False):
-        if namespace is None:
-            terminate_process_tree(
+        nonlocal posix_group_signals
+        if namespace is not None:
+            namespace.terminate()
+        elif posix_group_signals is None:
+            signals = terminate_process_tree(
                 process, job=job, progress=progress if report_progress else None,
                 progress_label=progress_label,
             )
-        else:
-            namespace.terminate()
+            if os.name != "nt":
+                posix_group_signals = signals
 
     try:
         if namespace is None:
@@ -698,7 +705,7 @@ def run_supervised(
         reader_thread.start()
         reader_started = True
         _emit(progress, f"{progress_label}: process supervisor={backend}; pid={process.pid}")
-        while process.poll() is None:
+        while not parent_exited():
             now = time.monotonic()
             elapsed = now - started
             if timeout_seconds > 0 and elapsed >= timeout_seconds:
@@ -719,6 +726,8 @@ def run_supervised(
                 next_progress = now + interval
             time.sleep(0.05)
 
+        if namespace is None and os.name != "nt":
+            terminate_owned()
         try:
             process.wait(timeout=5.0)
         except subprocess.TimeoutExpired:
@@ -735,6 +744,7 @@ def run_supervised(
             quality, killed, remaining, quiescence_ms = _quiesce_owned_tree(
                 process, job=job, pgid=pgid, linux_token=linux_token,
                 progress=progress, progress_label=progress_label,
+                posix_group_signals=posix_group_signals or 0,
             )
         else:
             closure_started = time.monotonic()
@@ -803,7 +813,8 @@ def run_supervised(
                 if os.name != "nt" or (job is not None and job.attached):
                     _quiesce_owned_tree(
                         process, job=job, pgid=pgid, linux_token=linux_token,
-                        progress=None, progress_label=progress_label, signal_posix_group=False,
+                        progress=None, progress_label=progress_label,
+                        posix_group_signals=posix_group_signals or 0,
                     )
         finally:
             if job is not None:
