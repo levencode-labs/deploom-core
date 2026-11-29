@@ -18,7 +18,8 @@ import time
 import re
 import uuid
 
-from source_snapshot import (verification_source_snapshot_scope,
+from verification_observability import emit_observability_event
+from source_snapshot import (SourceCaptureError, verification_source_snapshot_scope,
     validate_source_snapshot, source_snapshot_live_source_continuity)
 from resolved_dependency_state import (capture_resolved_dependency_state,
     observe_npm_dependency_obligations,npm_root_assignment_from_obligations)
@@ -191,14 +192,31 @@ def verify_current_workspace(project_dir, *, expected_source_key, dependency_pla
                 'dependencyPlanDigest':dependency_plan['obligationPlanDigest'],'approvedLockSha256':dependency_plan['approvedLockSha256'],
                 'environmentDigest':project_environment_fingerprint(env,contract=environment_contract),
                 'toolchain':tools,'buildCommandDigest':_sha(commands[0].encode())}
+        def reject_input(kind, expected=None, observed=None):
+            fields = {"failureReason": kind}
+            if expected is not None and observed is not None:
+                fields.update(expectedDigest=expected, observedDigest=observed)
+            emit_observability_event("workspace.input-rejected", **fields)
+            fail('CURRENT_WORKSPACE_INPUT_CHANGED')
+
         def source_guard():
             if workspace_mode and "rootNpmrcSha256" in dependency_plan:
                 guard_workspace_npmrc(project, dependency_plan)
-            remaining();validate_source_snapshot(snapshot,timeout_seconds=remaining())
-            if (not source_snapshot_live_source_continuity(snapshot,timeout_seconds=remaining())
-                    or (project/'package-lock.json').read_bytes()!=lock
-                    or tools!={'nodeSha256':_sha_file(node),'npmCliSha256':_sha_file(npm)}):
-                fail('CURRENT_WORKSPACE_INPUT_CHANGED')
+            try:
+                validate_source_snapshot(snapshot, timeout_seconds=remaining())
+                continuous = source_snapshot_live_source_continuity(snapshot, timeout_seconds=remaining())
+            except SourceCaptureError as exc:
+                reason = "UNSTABLE_READ" if str(exc).startswith("SOURCE_CAPTURE_UNSTABLE") else "SOURCE_READ_UNCONFIRMED"
+                emit_observability_event("workspace.input-rejected", failureReason=reason)
+                raise
+            if not continuous:
+                reject_input("SOURCE_CONTINUITY")
+            observed_lock = (project / "package-lock.json").read_bytes()
+            if observed_lock != lock:
+                reject_input("LOCK_IDENTITY", _sha(lock), _sha(observed_lock))
+            observed_tools = {"nodeSha256": _sha_file(node), "npmCliSha256": _sha_file(npm)}
+            if observed_tools != tools:
+                reject_input("TOOLCHAIN_IDENTITY", _digest(tools), _digest(observed_tools))
         source_guard()
         installation={'status':'EXISTING_TREE_REQUIRES_PHYSICAL_OBSERVATION','scriptsEnabled':False}
         if materialize:
@@ -260,7 +278,7 @@ def verify_current_workspace(project_dir, *, expected_source_key, dependency_pla
             # The initial observation is internal until the observed tree binds the resolved state.
             state = resolved_state(initial["materializedTreeObservationDigest"])
             if state.lockfile_hash != origin["resolvedLockfileHash"]:
-                fail('CURRENT_WORKSPACE_INPUT_CHANGED')
+                reject_input("RESOLVED_LOCK_IDENTITY", origin["resolvedLockfileHash"], state.lockfile_hash)
             initial["resolvedStateKey"] = state.key
         if not materialize:installation['status']='EXISTING_TREE_PHYSICALLY_OBSERVED'
         for index,command in enumerate(commands,1):

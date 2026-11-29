@@ -1724,6 +1724,8 @@ def source_snapshot_live_source_continuity(
             "source.snapshot.live-continuity",
             snapshotKey=snapshot.key,
             outcome="manifest-mismatch",
+            expectedDigest=snapshot.manifest_key,
+            observedDigest=observed.key,
             authority="SOURCE_TRUTH_GUARD",
         )
         return False
