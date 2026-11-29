@@ -1,5 +1,6 @@
 import unittest
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -226,6 +227,66 @@ class WorkspaceLockChecks(unittest.TestCase):
                 with self.assertRaises(OSError):
                     _workspace_npm_command()
             default.assert_not_called()
+
+    def test_absolute_deadline_counts_setup_and_checks_each_native_launch(self):
+        root = {"workspaces": ["packages/*"]}
+        member = {"name": "app", "version": "1.0.0"}
+        lock = {"lockfileVersion": 3, "packages": {"": root, "packages/app": member}}
+        inputs = {".": json.dumps(root).encode(), "packages/app": json.dumps(member).encode()}
+        native = {"status": "RESOLUTION_PASSED", "code": "LOCK_ASSIGNMENT_AND_PEERS_MATCH", "nodeCount": 2}
+        file_digest = hashlib.file_digest
+        lock_check = check_workspace_lock
+
+        for label, setup_finish, lock_check_finish, absolute_deadline, expected_timeouts in (
+            ("setup passed deadline", 2.3, 2.7, 2.0, []),
+            ("setup left less than a second", 1.2, 1.3, 2.0, []),
+            ("lock preparation passed deadline before peers", 1.0, 3.1, 3.0, [2.0]),
+            ("lock preparation left less than a second before peers", 1.0, 2.1, 3.0, [2.0]),
+            ("cap both launches by the absolute deadline", 1.0, 1.9, 3.0, [2.0, 1.1]),
+            ("exactly one second is sufficient", 1.0, 1.0, 2.0, [1.0, 1.0]),
+            ("absolute deadline preserves the shorter relative cap", 2.3, 2.7, 10.0, [4.0, 3.6]),
+            ("legacy relative timeout starts after setup", 2.3, 2.7, None, [4.0, 3.6]),
+        ):
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as temp:
+                now = 0.9
+
+                def digest(stream, name):
+                    nonlocal now
+                    now = setup_finish
+                    return file_digest(stream, name)
+
+                def check_lock(*args, **kwargs):
+                    nonlocal now
+                    now = lock_check_finish
+                    return lock_check(*args, **kwargs)
+
+                def resolve(argv, workspace, **kwargs):
+                    output = json.dumps(native) if argv[1] == "-e" else ""
+                    return subprocess.CompletedProcess(argv, 0, output)
+
+                with (patch("workspace_npm_preflight._workspace_npm_command", return_value=[__file__, __file__]),
+                      patch("workspace_npm_preflight.hashlib.file_digest", side_effect=digest),
+                      patch("workspace_npm_preflight.check_workspace_lock", side_effect=check_lock),
+                      patch("workspace_npm_preflight.time.monotonic", side_effect=lambda: now),
+                      patch("workspace_npm_preflight.run_supervised", side_effect=resolve) as runner):
+                    deadline = {} if absolute_deadline is None else {"deadline_monotonic": absolute_deadline}
+                    result = run_workspace_npm_preflight(
+                        inputs, json.dumps(lock).encode(), {}, frozenset(),
+                        artifacts=Path(temp) / "artifacts", cache=Path(temp) / "cache",
+                        registry="https://registry.npmjs.org/", timeout_seconds=4, **deadline,
+                    )
+
+                self.assertEqual(len(runner.call_args_list), len(expected_timeouts))
+                for call, expected in zip(runner.call_args_list, expected_timeouts):
+                    self.assertAlmostEqual(call.kwargs["timeout_seconds"], expected)
+                if len(expected_timeouts) == 2:
+                    self.assertEqual(runner.call_args.args[0][1], "-e")
+                    self.assertEqual((result["status"], result["code"]),
+                                     ("RESOLUTION_PASSED", native["code"]))
+                else:
+                    self.assertEqual((result["status"], result["code"]), ("UNKNOWN", "RESOLVER_TIMEOUT"))
+                    self.assertFalse(result["learningAllowed"])
+                    self.assertEqual(list(Path(temp).glob("artifacts/*/receipt.json")), [])
 
     def test_native_timeout_is_unknown_and_never_learned(self):
         projects = {
