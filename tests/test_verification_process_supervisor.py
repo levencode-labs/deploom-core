@@ -71,7 +71,8 @@ class ProgressFailureTests(unittest.TestCase):
                     observed.append((pgid, sig, status is not None))
                     return killpg(pgid, sig)
 
-                with patch("verification_process_supervisor.sys.platform", "posix-direct-profile"), \
+                direct_profile = "posix-direct-profile" if sys.platform == "linux" else sys.platform
+                with patch("verification_process_supervisor.sys.platform", direct_profile), \
                      patch("verification_process_supervisor.os.killpg", side_effect=signal_while_owned):
                     argv = [sys.executable, "-c", code]
                     if expected_exit:

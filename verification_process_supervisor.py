@@ -474,6 +474,22 @@ def _quiesce_owned_tree(
     return "best-effort", terminated, 0, quiescence_ms
 
 
+def _darwin_group_is_quiet(pgid: int) -> bool:
+    """Distinguish a zombie-only group from a denied signal to a live group."""
+    try:
+        snapshot = subprocess.run(
+            ["/bin/ps", "-A", "-o", "pgid=", "-o", "stat="],
+            env={"LC_ALL": "C"}, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL, encoding="ascii", timeout=1, check=True,
+        )
+        rows = [line.split() for line in snapshot.stdout.splitlines() if line.strip()]
+        return bool(rows) and all(len(row) == 2 and row[0].isdigit() for row in rows) and all(
+            int(group) != pgid or state.startswith("Z") for group, state in rows
+        )
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
 def terminate_process_tree(
     process: subprocess.Popen[str],
     *,
@@ -493,11 +509,15 @@ def terminate_process_tree(
 
     if process.returncode is not None:
         raise ProcessSupervisionError("PROCESS_SUPERVISION_POSIX_LEADER_REAPED")
-    _posix_parent_exited(process)
+    parent_exited = _posix_parent_exited(process)
     try:
         os.killpg(process.pid, signal.SIGKILL)
     except ProcessLookupError:
         return 0
+    except PermissionError as exc:
+        if sys.platform == "darwin" and parent_exited and _darwin_group_is_quiet(process.pid):
+            return 0
+        raise ProcessSupervisionError("PROCESS_SUPERVISION_POSIX_GROUP_SIGNAL_FAILED") from exc
     except OSError as exc:
         raise ProcessSupervisionError("PROCESS_SUPERVISION_POSIX_GROUP_SIGNAL_FAILED") from exc
     return 1
@@ -680,6 +700,8 @@ def run_supervised(
         elif linux_owner is not None:
             linux_owner.terminate()
         elif posix_group_signals is None:
+            if os.name != "nt":
+                posix_group_signals = 0
             signals = terminate_process_tree(
                 process, job=job, progress=progress if report_progress else None,
                 progress_label=progress_label,
@@ -853,14 +875,16 @@ def run_supervised(
                     finish_linux_owner()
             elif process is not None and not tree_closed:
                 # Do not call a failed progress callback or signal a recycled POSIX group.
-                if process.returncode is None or (job is not None and job.attached):
-                    terminate_owned()
                 try:
-                    process.wait(timeout=5.0)
-                except subprocess.TimeoutExpired as exc:
-                    raise ProcessSupervisionError(
-                        f"PROCESS_SUPERVISION_PARENT_REMAINS: pid={process.pid}"
-                    ) from exc
+                    if process.returncode is None or (job is not None and job.attached):
+                        terminate_owned()
+                finally:
+                    try:
+                        process.wait(timeout=5.0)
+                    except subprocess.TimeoutExpired as exc:
+                        raise ProcessSupervisionError(
+                            f"PROCESS_SUPERVISION_PARENT_REMAINS: pid={process.pid}"
+                        ) from exc
                 if os.name != "nt" or (job is not None and job.attached):
                     _quiesce_owned_tree(
                         process, job=job, pgid=pgid, linux_token=linux_token,
