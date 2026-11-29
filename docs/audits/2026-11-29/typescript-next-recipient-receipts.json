@@ -1,0 +1,366 @@
+{
+  "rows": [
+    "R11",
+    "R14"
+  ],
+  "repository": "levencode-labs/deploom-npm",
+  "scope": "Frozen receiving fixtures. No general upstream project verification.",
+  "nativeReceipts": [
+    {
+      "profile": "next-win",
+      "pr": 166,
+      "run": 46298183774,
+      "head": "30a12ed5d8a6294632bdbed003493a8918da3158",
+      "artifactId": 15325370510,
+      "zipSha256": "8ff730f68e6e22cf110a74c1048d173557a3f78be84638fdcad15cf53fcdc7a9",
+      "receipts": {
+        "archives.json": {
+          "before": {
+            "next": {
+              "version": "14.2.18",
+              "url": "https://registry.npmjs.org/next/-/next-14.2.18.tgz",
+              "bytes": 20697446,
+              "sha256": "a6dd12eb66e05d280fba2982ddf9d7c9cc381531084e95fe4bcc4422ead841fc",
+              "integrity": "sha512-H9qbjDuGivUDEnK6wa+p2XKO+iMzgVgyr9Zp/4Iv29lKa+DYaxJGjOeEA+5VOvJh/M7HLiskehInSa0cWxVXUw=="
+            },
+            "react": {
+              "version": "18.3.1",
+              "url": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+              "bytes": 81751,
+              "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+              "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="
+            },
+            "react-dom": {
+              "version": "18.3.1",
+              "url": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+              "bytes": 1089001,
+              "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+              "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+            }
+          },
+          "after": {
+            "next": {
+              "version": "16.4.2",
+              "url": "https://registry.npmjs.org/next/-/next-16.4.2.tgz",
+              "bytes": 43679232,
+              "sha256": "44ad2c420d30f7d1a8e4c511759c57eb40ccbbc36213a1bf32b1698bcebd3a1d",
+              "integrity": "sha512-r+oBJojfefUjOiWkBhXgLS+igxX/7BWyK59uHnyOyplMSLtBZ+QLP3okrdYTbrfrbrmNTVWLBPaHDX9KRaIt3w=="
+            },
+            "react": {
+              "version": "19.3.1",
+              "url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+              "bytes": 26394,
+              "sha256": "56936913918dcf1f7a6fe58784e79df54b18200a88655ce809cf5e9c4ef871aa",
+              "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="
+            },
+            "react-dom": {
+              "version": "19.3.1",
+              "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+              "bytes": 1410652,
+              "sha256": "8b49975821eec6311e00d2b3f4b8337923253c876517388a33f9839c61ab262e",
+              "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="
+            }
+          }
+        },
+        "baseline.json": {
+          "mode": "baseline",
+          "chromium": "143.0.7499.4",
+          "observations": [
+            {
+              "route": "/contacts/42?edit=1",
+              "status": 200,
+              "serverLabel": "42 / edit",
+              "clickVerified": true
+            },
+            {
+              "route": "/contacts/42",
+              "status": 200,
+              "serverLabel": "42 / view",
+              "clickVerified": true
+            },
+            {
+              "route": "/contacts/missing?edit=1",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            }
+          ]
+        },
+        "held.json": {
+          "mode": "held",
+          "chromium": "143.0.7499.4",
+          "observations": [
+            {
+              "route": "/contacts/42?edit=1",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            },
+            {
+              "route": "/contacts/42",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            },
+            {
+              "route": "/contacts/missing?edit=1",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            }
+          ]
+        },
+        "repair.json": {
+          "mode": "repair",
+          "chromium": "143.0.7499.4",
+          "observations": [
+            {
+              "route": "/contacts/42?edit=1",
+              "status": 200,
+              "serverLabel": "42 / edit",
+              "clickVerified": true
+            },
+            {
+              "route": "/contacts/42",
+              "status": 200,
+              "serverLabel": "42 / view",
+              "clickVerified": true
+            },
+            {
+              "route": "/contacts/missing?edit=1",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "profile": "next-linux",
+      "pr": 166,
+      "run": 46298183774,
+      "head": "30a12ed5d8a6294632bdbed003493a8918da3158",
+      "artifactId": 15324991450,
+      "zipSha256": "907582f3bc4b64cc1dcf818808c91fbaaa222f7ffc02ee32b275aa4ec2b508e1",
+      "receipts": {
+        "archives.json": {
+          "before": {
+            "next": {
+              "version": "14.2.18",
+              "url": "https://registry.npmjs.org/next/-/next-14.2.18.tgz",
+              "bytes": 20697446,
+              "sha256": "a6dd12eb66e05d280fba2982ddf9d7c9cc381531084e95fe4bcc4422ead841fc",
+              "integrity": "sha512-H9qbjDuGivUDEnK6wa+p2XKO+iMzgVgyr9Zp/4Iv29lKa+DYaxJGjOeEA+5VOvJh/M7HLiskehInSa0cWxVXUw=="
+            },
+            "react": {
+              "version": "18.3.1",
+              "url": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+              "bytes": 81751,
+              "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+              "integrity": "sha512-wS+hAgJShR0KhEvPJArfuPVN1+Hz1t0Y6n5jLrGQbkb4urgPE/0Rve+1kMB1v/oWgHgm4WIcV+i7F2pTVj+2iQ=="
+            },
+            "react-dom": {
+              "version": "18.3.1",
+              "url": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+              "bytes": 1089001,
+              "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+              "integrity": "sha512-5m4nQKp+rZRb09LNH59GM4BxTh9251/ylbKIbpe7TpGxfJ+9kv6BLkLBXIjjspbgbnIBNqlI23tRnTWT0snUIw=="
+            }
+          },
+          "after": {
+            "next": {
+              "version": "16.4.2",
+              "url": "https://registry.npmjs.org/next/-/next-16.4.2.tgz",
+              "bytes": 43679232,
+              "sha256": "44ad2c420d30f7d1a8e4c511759c57eb40ccbbc36213a1bf32b1698bcebd3a1d",
+              "integrity": "sha512-r+oBJojfefUjOiWkBhXgLS+igxX/7BWyK59uHnyOyplMSLtBZ+QLP3okrdYTbrfrbrmNTVWLBPaHDX9KRaIt3w=="
+            },
+            "react": {
+              "version": "19.3.1",
+              "url": "https://registry.npmjs.org/react/-/react-19.3.1.tgz",
+              "bytes": 26394,
+              "sha256": "56936913918dcf1f7a6fe58784e79df54b18200a88655ce809cf5e9c4ef871aa",
+              "integrity": "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="
+            },
+            "react-dom": {
+              "version": "19.3.1",
+              "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.1.tgz",
+              "bytes": 1410652,
+              "sha256": "8b49975821eec6311e00d2b3f4b8337923253c876517388a33f9839c61ab262e",
+              "integrity": "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="
+            }
+          }
+        },
+        "baseline.json": {
+          "mode": "baseline",
+          "chromium": "143.0.7499.4",
+          "observations": [
+            {
+              "route": "/contacts/42?edit=1",
+              "status": 200,
+              "serverLabel": "42 / edit",
+              "clickVerified": true
+            },
+            {
+              "route": "/contacts/42",
+              "status": 200,
+              "serverLabel": "42 / view",
+              "clickVerified": true
+            },
+            {
+              "route": "/contacts/missing?edit=1",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            }
+          ]
+        },
+        "held.json": {
+          "mode": "held",
+          "chromium": "143.0.7499.4",
+          "observations": [
+            {
+              "route": "/contacts/42?edit=1",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            },
+            {
+              "route": "/contacts/42",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            },
+            {
+              "route": "/contacts/missing?edit=1",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            }
+          ]
+        },
+        "repair.json": {
+          "mode": "repair",
+          "chromium": "143.0.7499.4",
+          "observations": [
+            {
+              "route": "/contacts/42?edit=1",
+              "status": 200,
+              "serverLabel": "42 / edit",
+              "clickVerified": true
+            },
+            {
+              "route": "/contacts/42",
+              "status": 200,
+              "serverLabel": "42 / view",
+              "clickVerified": true
+            },
+            {
+              "route": "/contacts/missing?edit=1",
+              "status": 404,
+              "serverLabel": null,
+              "clickVerified": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "profile": "ts-linux",
+      "pr": 167,
+      "run": 46298646784,
+      "head": "6dc94e9061a88f3c4c245d13ab874bdc499137a7",
+      "artifactId": 15325615384,
+      "zipSha256": "2090f136bc8186aeab24cd0d26de2b0f0581ddf7d7ae00645ae2fa1430d125d3",
+      "receipts": {
+        "held.json": {
+          "compiler": "6.0.3",
+          "node": "v22.17.1",
+          "pnpm": "10.12.1",
+          "install": 0,
+          "compilerExit": 1,
+          "diagnostics": [
+            "TS5101",
+            "TS5107"
+          ],
+          "lockSha256": "654d483753343107c2673944441ebcaa87d8d4fe97708356eb1505c76f9c9298"
+        },
+        "baseline.json": {
+          "compiler": "5.9.2",
+          "node": "v22.17.1",
+          "pnpm": "10.12.1",
+          "install": 0,
+          "compilerExit": 0,
+          "diagnostics": [],
+          "lockSha256": "0cb7da3d53b693c86c2c09aada53b8412669583f6eecf797a08d4a28f84fc495",
+          "declarations": {
+            "lib/dist/api.d.ts": "d5296cd214f5fe82245649fa0fc9e5c613647fd6175df0b6233882cf105aa069",
+            "consumer/dist/use.d.ts": "8ca04b63e51175e92393d5dc1896ff7bdd6aef82cdb86e84dd5a67086fdd5f25"
+          }
+        },
+        "repair.json": {
+          "compiler": "6.0.3",
+          "node": "v22.17.1",
+          "pnpm": "10.12.1",
+          "install": 0,
+          "compilerExit": 0,
+          "diagnostics": [],
+          "lockSha256": "6782f8f95a0e737b80e4f8843a2a7bd04d0473727a4c1bb6f76f49a7015912c4",
+          "declarations": {
+            "lib/dist/api.d.ts": "d5296cd214f5fe82245649fa0fc9e5c613647fd6175df0b6233882cf105aa069",
+            "consumer/dist/use.d.ts": "8ca04b63e51175e92393d5dc1896ff7bdd6aef82cdb86e84dd5a67086fdd5f25"
+          }
+        }
+      }
+    },
+    {
+      "profile": "ts-win",
+      "pr": 167,
+      "run": 46298646784,
+      "head": "6dc94e9061a88f3c4c245d13ab874bdc499137a7",
+      "artifactId": 15324792852,
+      "zipSha256": "521ea2e304c6349cac78c61a02af4e239079229c8ed76272146b34e984238bca",
+      "receipts": {
+        "baseline.json": {
+          "compiler": "5.9.2",
+          "node": "v22.17.1",
+          "pnpm": "10.12.1",
+          "install": 0,
+          "compilerExit": 0,
+          "diagnostics": [],
+          "lockSha256": "ecd28d33e9b4c161942bddf4c6014b4e383ddd401b90d91c2e3514110da4175e",
+          "declarations": {
+            "lib/dist/api.d.ts": "d5296cd214f5fe82245649fa0fc9e5c613647fd6175df0b6233882cf105aa069",
+            "consumer/dist/use.d.ts": "8ca04b63e51175e92393d5dc1896ff7bdd6aef82cdb86e84dd5a67086fdd5f25"
+          }
+        },
+        "held.json": {
+          "compiler": "6.0.3",
+          "node": "v22.17.1",
+          "pnpm": "10.12.1",
+          "install": 0,
+          "compilerExit": 1,
+          "diagnostics": [
+            "TS5101",
+            "TS5107"
+          ],
+          "lockSha256": "195858c7c0b1be4bdf4ebad90901144dc0ffccbba3b1f00b79ce7f08f5d828ee"
+        },
+        "repair.json": {
+          "compiler": "6.0.3",
+          "node": "v22.17.1",
+          "pnpm": "10.12.1",
+          "install": 0,
+          "compilerExit": 0,
+          "diagnostics": [],
+          "lockSha256": "9b21778d32376e0e4554e3dbf61da9634cae0e18e43a1060636df72fde754dc8",
+          "declarations": {
+            "lib/dist/api.d.ts": "d5296cd214f5fe82245649fa0fc9e5c613647fd6175df0b6233882cf105aa069",
+            "consumer/dist/use.d.ts": "8ca04b63e51175e92393d5dc1896ff7bdd6aef82cdb86e84dd5a67086fdd5f25"
+          }
+        }
+      }
+    }
+  ]
+}
