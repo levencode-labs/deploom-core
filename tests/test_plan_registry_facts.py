@@ -210,18 +210,35 @@ class PlanRegistryFactsTests(unittest.TestCase):
         with self._scope(client):
             self.assertIsNone(core._planning_registry_metadata(client, row))
 
-    def test_adopted_cookie_and_redirect_fail_closed(self):
+    def test_unknown_or_authenticated_cookie_context_and_redirect_fail_closed(self):
         project = self._project()
-        for changed in ("cookie", "redirect"):
-            with self.subTest(changed=changed):
-                client = self._client()
+        for profile in ("authorization", "ambient-header", "path-cookie", "proxy-auth", "unknown", "non-public", "redirect"):
+            with self.subTest(profile=profile):
+                registry = "https://fixture.invalid/npm" if profile == "non-public" else REGISTRY
+                client = self._client(registry)
+                if profile == "authorization":
+                    client.session.headers["Authorization"] = "fixture-a"
+                elif profile == "ambient-header":
+                    client.session.headers["X-Synthetic-Token"] = "fixture-a"
+                elif profile == "path-cookie":
+                    client.session.cookies.set("fixture", "pre-existing", domain="registry.npmjs.org", path="/unrelated")
+                elif profile == "proxy-auth":
+                    client.session.proxies["https"] = "http://fixture:fixture@proxy.invalid:8080"
+                elif profile == "unknown":
+                    client.session.hooks["response"].append(lambda response, **_: response)
+                used_active_session = []
 
                 def send(session, request, **_kwargs):
-                    result = _response(request, _packument(), {"Cache-Control": "no-store"})
-                    if changed == "cookie":
-                        session.cookies.set("synthetic", "accepted", domain="registry.npmjs.org", path="/")
-                    else:
+                    used_active_session.append(session is client.session)
+                    if profile == "authorization":
+                        self.assertEqual("fixture-a", request.headers.get("Authorization"))
+                    if profile == "ambient-header":
+                        self.assertEqual("fixture-a", request.headers.get("X-Synthetic-Token"))
+                    result = _response(request, _packument(registry=registry), {"Cache-Control": "no-store"})
+                    if profile == "redirect":
                         result.history.append(_response(request, {}, status=302))
+                    else:
+                        session.cookies.set("synthetic", "accepted", path="/")
                     return result
 
                 with self._scope(client), patch.object(requests.Session, "send", send), patch.object(
@@ -232,6 +249,7 @@ class PlanRegistryFactsTests(unittest.TestCase):
                     self.assertEqual("UNKNOWN", row.current_security_evidence["status"])
                     assess.assert_not_called()
                     self.assertNotIn(PACKAGE, client.npm_cache)
+                self.assertEqual([profile != "redirect"], used_active_session)
 
     def test_revalidated_restricted_response_has_only_in_plan_proof(self):
         client = self._client()

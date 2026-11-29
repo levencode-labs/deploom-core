@@ -3149,6 +3149,36 @@ class LiveDataClient:
         policy = self._planning_privacy_policy()
         return hashlib.sha256(json.dumps([context, policy]).encode()).hexdigest(), credentials
 
+    def _anonymous_public_planning_get(self, url, conditional, binding):
+        session = self.session
+        if (not binding[0] or binding[1] != ANONYMOUS_REQUEST_CREDENTIALS
+                or self.registry != PUBLIC_NPM_REGISTRY
+                or type(session) is not requests.Session or set(vars(session)) != set(session.__attrs__)
+                or session.auth is not None or session.params or session.cookies
+                or type(session.cookies) is not requests.cookies.RequestsCookieJar
+                or type(session.cookies.get_policy()) is not DefaultCookiePolicy):
+            return None
+
+        prepared = session.prepare_request(requests.Request("GET", url, headers=conditional))
+        standard_headers = {name.lower() for name in requests.utils.default_headers()}
+        allowed_headers = standard_headers.union(name.lower() for name in conditional)
+        if (request_credentials(prepared, "GET") != ANONYMOUS_REQUEST_CREDENTIALS
+                or any(name.lower() not in allowed_headers for name in prepared.headers)):
+            return None
+        settings = session.merge_environment_settings(url, {}, True, None, None)
+        proxy = requests.utils.select_proxy(url, settings["proxies"])
+        if proxy and (urlparse(proxy).username is not None or urlparse(proxy).password is not None):
+            return None
+
+        # Borrow the same adapters and transport settings. Only the cookie jar
+        # and its policy are request-owned, so a response cannot mutate the
+        # active session or carry its cookie into a different package lookup.
+        isolated = shallow_copy(session)
+        isolated.cookies = session.cookies.copy()
+        isolated.cookies.set_policy(shallow_copy(session.cookies.get_policy()))
+        return isolated.send(prepared, timeout=self._budgeted_timeout(),
+                             allow_redirects=self.allow_registry_metadata_redirects, **settings)
+
     def _record_planning_packument(self, key, pkg, data, *, request_binding=None):
         facts = self._planning_packuments
         if facts is None:
@@ -3325,6 +3355,10 @@ class LiveDataClient:
                         if self._private_metadata_blocked(pkg):
                             raise RegistryInfrastructureError("PRIVATE_METADATA_REGISTRY_UNAPPROVED")
                         binding = self._planning_packument_binding(pkg) if plan_key is not None else None
+                        if binding is not None and not isolated:
+                            response = self._anonymous_public_planning_get(url, conditional, binding)
+                            if response is not None:
+                                return response, binding
                         response = session.get(url, timeout=self._budgeted_timeout(), stream=True,
                                                **({"headers": conditional} if conditional else {}),
                                                **({"allow_redirects": False} if isolated or not self.allow_registry_metadata_redirects else {}))
