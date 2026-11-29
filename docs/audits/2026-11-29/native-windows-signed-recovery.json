@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "scope": "NONPUBLISHING_NATIVE_WINDOWS_SIGNED_RECOVERY",
+  "phase": "rolled-back-mirror-only",
+  "proxyObservedRequests": [],
+  "observations": {
+    "old-cache-only": {
+      "status": "disabled-by-policy",
+      "snapshotSource": "none",
+      "snapshotSchema": null,
+      "snapshotRevision": null,
+      "snapshotSha256": null,
+      "resultBytes": 13240,
+      "results": 32,
+      "statuses": [
+        "disabled-by-policy"
+      ],
+      "matchingQueries": 0,
+      "recommendations": 0,
+      "displayedQueries": 0
+    },
+    "old-mirror-only": {
+      "status": "ready",
+      "snapshotSource": "verified-pages",
+      "snapshotSchema": 3,
+      "snapshotRevision": 67,
+      "snapshotSha256": null,
+      "resultBytes": 136092,
+      "results": 32,
+      "statuses": [
+        "found"
+      ],
+      "matchingQueries": 32,
+      "recommendations": 52,
+      "displayedQueries": 20,
+      "runtimeBinding": [
+        "0.2.34",
+        "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+      ],
+      "legacyDetailApi": "NO_BATCH_EVIDENCE_REQUEST"
+    },
+    "registered-launch-recovery": {
+      "status": "ready",
+      "snapshotSource": "verified-pages",
+      "snapshotSchema": 3,
+      "snapshotRevision": 67,
+      "snapshotSha256": null,
+      "resultBytes": 136092,
+      "results": 32,
+      "statuses": [
+        "found"
+      ],
+      "matchingQueries": 32,
+      "recommendations": 52,
+      "displayedQueries": 20,
+      "runtimeBinding": [
+        "0.2.34",
+        "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+      ],
+      "legacyDetailApi": "NO_BATCH_EVIDENCE_REQUEST"
+    },
+    "updated-cache-only": {
+      "status": "ready",
+      "snapshotSource": "verified-pages",
+      "snapshotSchema": 3,
+      "snapshotRevision": 67,
+      "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+      "resultBytes": 131960,
+      "results": 32,
+      "statuses": [
+        "found"
+      ],
+      "matchingQueries": 32,
+      "recommendations": 55,
+      "displayedQueries": 5,
+      "reopenedDetail": {
+        "status": "found",
+        "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+        "sameRecord": true,
+        "sameSourceCommit": true
+      },
+      "runtime": {
+        "status": "READY",
+        "mcpVersion": "0.2.35",
+        "coreRevision": "ce9c95886b936c48373ae3e9dfb6f262accde947",
+        "installedWheel": true
+      },
+      "diagnosticCoverage": {
+        "status": "UNKNOWN",
+        "osv": "UNKNOWN",
+        "fullKnowledgeEdition": "UNKNOWN"
+      },
+      "knowledgePolicy": {
+        "cachedKnowledgeEnabled": true,
+        "mirrorOnly": false
+      }
+    },
+    "rolled-back-mirror-only": {
+      "status": "ready",
+      "snapshotSource": "verified-pages",
+      "snapshotSchema": 3,
+      "snapshotRevision": 67,
+      "snapshotSha256": null,
+      "resultBytes": 136092,
+      "results": 32,
+      "statuses": [
+        "found"
+      ],
+      "matchingQueries": 32,
+      "recommendations": 52,
+      "displayedQueries": 20,
+      "runtimeBinding": [
+        "0.2.34",
+        "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+      ],
+      "legacyDetailApi": "NO_BATCH_EVIDENCE_REQUEST"
+    }
+  },
+  "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+  "requestedBuckets": 30,
+  "requestedShards": 30,
+  "sqliteSha256": "1f7bb22edf61c47ed4e1795078c9c71103d43e56e853312b9bd0449bfcdc0e47"
+}
