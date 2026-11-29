@@ -1,5 +1,5 @@
 {
-  "checkpoint": "2026-11-29 19:15:28 UTC",
+  "checkpoint": "2026-11-29 19:27:31 UTC",
   "sources": {
     "DepLoom_Audit_2026-11-29.docx": "9524f35239197f8eb923f842d215bae9225aa00b6375b29d59394004a0fb0e38",
     "DepLoom_Reaudit_2026-11-29.xlsx": "6f2cf3ca4b7fdb018785fc704db2dd0976ae88169baa24b78259e7368654d1f2",
@@ -122,15 +122,22 @@
         "playground/receipts/d05-launcher.json",
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/bin/launch.cjs"
       ],
-      "implementation": null,
-      "verification": "First run failed the Linux zero-attempt assertion. Native package installation invoked npm update notification when the namespace wrapper lost CI=true. Both Linux profiles subsequently passed without a CONNECT. Actions 46295990128 tested four platforms and existing released 0.2.31. Positive signed rev67 launcher acceptance remains separately tracked in npm #165.",
+      "implementation": "Existing npm main launcher correction preserved. Qualification in #164 and #165.",
+      "verification": "Exact four installed archives from npm #164 passed all six signed profiles in #165 (46299251820). Positive cache-only/mirror-only queried 30 signed shards, rev67, 32 matching transitions, 55 recommendations, 5 displayed with old candidate MCP. Reopened signed record and source commit matched. Bit-flipped signature, missing shard and both explicit disables refused. Zero proxy attempts. Linux/macOS OS-loopback isolation. Windows Server Core separately qualified network-none cold install. Native Windows retained signed-cache upgrade, interruption recovery and rollback receipt.",
       "merge": null,
       "publication": null,
-      "installed": null,
-      "profiles": [],
+      "installed": "STAGED CLI 0.2.32 archive; public CLI 0.2.31 fails the exact cache-only contract. Windows populated-database recovery passed Node 24.18.0/npm 11.16.0. Final published bytes pending.",
+      "profiles": [
+        "win32-x64",
+        "linux-arm64",
+        "linux-x64",
+        "darwin-arm64"
+      ],
       "changeEvidence": [
         "https://github.com/levencode-labs/deploom-npm/pull/164",
-        "https://github.com/levencode-labs/deploom-npm/pull/165"
+        "https://github.com/levencode-labs/deploom-npm/pull/165",
+        "https://github.com/levencode-labs/deploom-npm/actions/runs/46299251820",
+        "https://github.com/levencode-labs/deploom-core/blob/b563caba4f3e17e580ac080807d04bcd7b46a6a5/docs/audits/2026-11-29/native-windows-signed-recovery.json"
       ]
     },
     {
@@ -628,11 +635,14 @@
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/iterative_resume.py"
       ],
       "implementation": "Draft MCP #70 adds owner-scoped npm campaign state and begin, prepare, advance, pause, resume and status.",
-      "verification": "31 focused tests passed on native Windows. Installed two-cohort React checks in progress on Windows and Linux, run 46299597338.",
+      "verification": "Native Windows 32 focused tests. Installed Windows and Linux accepted baseline → tools → react-pair, with fresh frozen install and 4/4 app commands per stage. Real failing intermediate repair retained prior tools checkpoint. Wrong order and foreign checkpoint refused. Artifact receipts in Actions 46300358258. Independent correctness review pending.",
       "merge": null,
       "publication": null,
-      "installed": null,
-      "profiles": [],
+      "installed": "Staged MCP wheel, TARGETED_UPGRADE only; public release pending.",
+      "profiles": [
+        "Windows x64, npm",
+        "Linux x64, npm"
+      ],
       "changeEvidence": [
         "https://github.com/levencode-labs/deploom-mcp/pull/70"
       ]
@@ -965,8 +975,8 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
       ],
       "implementation": "Independent two-project composite build and incremental rebuild with bundler module resolution using the pinned tsup donor; verifies emitted library declarations byte-for-byte.",
-      "verification": "Windows and Linux, Node 22.17.1 / pnpm 10.12.1 / TypeScript 5.9.2 → 6.0.3. Both frozen baseline and repaired checks passed. Held config failed TS5101/TS5107. Run 46298646784. Exact rerun after main integration in #167.",
-      "merge": null,
+      "verification": "Windows and Linux, Node 22.17.1 / pnpm 10.12.1 / TypeScript 5.9.2 → 6.0.3. Both frozen baseline and repaired checks passed. Held config failed TS5101/TS5107. Run 46298646784. Exact rerun after main integration in #167. Integrated candidate run 46299753206 passed.",
+      "merge": "f1cbdf3490d317b2a6b9da2a4bd8d8fbdda3c4d0",
       "publication": null,
       "installed": null,
       "profiles": [
@@ -992,13 +1002,15 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
       ],
-      "implementation": null,
-      "verification": null,
+      "implementation": "Pinned Tailwind/Vite upstream source-order fixture and Zod root/v3 HTTP recipient in #169.",
+      "verification": "Run 46300770653 passed. Linux full original Tailwind check showed nested selector missing on 4.3.2 and restored after source declaration reorder. Native Windows/Linux Zod 3.25.76 → 4.6.7 pinned Express 5 profile produced 422 → 500 → 422; compatibility entrypoint remained 422, other routes retained expected status.",
       "merge": null,
       "publication": null,
       "installed": null,
       "profiles": [],
-      "changeEvidence": []
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-npm/pull/169"
+      ]
     },
     {
       "id": "R13",
@@ -1081,13 +1093,15 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
       ],
-      "implementation": null,
-      "verification": null,
+      "implementation": "Mounted Express request/error dispatch; executed generated Prisma enum consumer and deployed actual reversible fixture changes into isolated SQLite with readback.",
+      "verification": "Express & Prisma Windows and Linux run 46300325232; generated enum Windows and Linux run 46300325211. Integrated head rerunning. Correct baseline and repaired phase preserved data; held migration refused prior to writes, idempotent re-deploy. CI artifacts 15325713232 and 15325283097.",
       "merge": null,
       "publication": null,
       "installed": null,
       "profiles": [],
-      "changeEvidence": []
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-npm/pull/168"
+      ]
     },
     {
       "id": "R17",
@@ -1100,13 +1114,19 @@
         "playground/receipts/section6-families.json",
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json"
       ],
-      "implementation": null,
-      "verification": null,
+      "implementation": "Screened all three named packages against fixture tree and v2 records at npm a31db53634ab15803811414124d1f5f33dfa64dc (git grep no matches). Reviewed real upstream use cases. Tailwind/Vite source ordering progressed to an executable pinned Linux fixture in #169. TanStack Router issue #4526 identifies 1.120.13 → 1.121.34 and fix 09e152a897a558e10e81fe86505a8c56778677a6. Nest #14773 documents intra-module async dependency lifecycles, with integration sample pinned at 2d4b2c8a4c1e296733707cda0d85b2d5be60d871; it is a feature request without an independently verified version pair.",
+      "verification": "Only the Tailwind experiment currently has a DepLoom run (46300770653). TanStack and Nest have primary upstream evidence and remain unqualified for a new card. No production knowledge published.",
       "merge": null,
       "publication": null,
       "installed": null,
       "profiles": [],
-      "changeEvidence": []
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-npm/pull/169",
+        "https://github.com/tailwindlabs/tailwindcss/issues/20333",
+        "https://github.com/TanStack/router/issues/4526",
+        "https://github.com/TanStack/router/pull/4573",
+        "https://github.com/nestjs/nest/issues/14773"
+      ]
     },
     {
       "id": "N01",
@@ -1902,11 +1922,6 @@
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299251820",
-          "name": "Installed signed knowledge qualification",
-          "status": "in_progress"
-        },
-        {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299251965",
           "name": "Scan release sources",
           "status": "success"
@@ -1914,6 +1929,11 @@
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299251915",
           "name": "Public data checks",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299251820",
+          "name": "Installed signed knowledge qualification",
           "status": "success"
         },
         {
@@ -1967,27 +1987,12 @@
       "num": 167,
       "pr": "https://github.com/levencode-labs/deploom-npm/pull/167",
       "head": "882fd7908906872ebcb3bb1564042a1b407ba110",
-      "merged": null,
+      "merged": "f1cbdf3490d317b2a6b9da2a4bd8d8fbdda3c4d0",
       "ci": [
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299753294",
           "name": "Scan release sources",
-          "status": "queued"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299753153",
-          "name": "Migration fixtures",
-          "status": "queued"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299753206",
-          "name": "TypeScript project reference and declaration qualification",
-          "status": "queued"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299753189",
-          "name": "Stage A installed release qualification",
-          "status": "skipped"
+          "status": "success"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299753161",
@@ -1995,9 +2000,24 @@
           "status": "success"
         },
         {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299753206",
+          "name": "TypeScript project reference and declaration qualification",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299753189",
+          "name": "Stage A installed release qualification",
+          "status": "skipped"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299753153",
+          "name": "Migration fixtures",
+          "status": "success"
+        },
+        {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46299748431",
           "name": "Public data checks",
-          "status": "queued"
+          "status": "success"
         }
       ]
     },
@@ -2005,23 +2025,106 @@
       "repo": "mcp",
       "num": 70,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/70",
-      "head": "bb9ca46858360b2f098befa6d338b3d0f0dcec73",
+      "head": "cf06c858f7be2377e94e54aa9228da7447b82717",
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46299597321",
-          "name": "audit-native",
-          "status": "in_progress"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46299597320",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46300358349",
           "name": "proxy-osv-live",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46299597338",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46300358258",
           "name": "ci",
           "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46300358350",
+          "name": "audit-native",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "npm",
+      "num": 168,
+      "pr": "https://github.com/levencode-labs/deploom-npm/pull/168",
+      "head": "3fabefcd61a3e64defe90c76445a0e627e717757",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817079",
+          "name": "Stage A installed release qualification",
+          "status": "skipped"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817088",
+          "name": "Prisma mapped enum fixture",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817072",
+          "name": "Scan release sources",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817089",
+          "name": "Migration fixtures",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817106",
+          "name": "Express and Prisma recipient qualification",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300817074",
+          "name": "Public data checks",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300811628",
+          "name": "Public data checks",
+          "status": "success"
+        }
+      ]
+    },
+    {
+      "repo": "npm",
+      "num": 169,
+      "pr": "https://github.com/levencode-labs/deploom-npm/pull/169",
+      "head": "c1c73f29eee3ee32da12b1964624636cd58b7fed",
+      "merged": null,
+      "ci": [
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770622",
+          "name": "Stage A installed release qualification",
+          "status": "skipped"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770603",
+          "name": "Public data checks",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770595",
+          "name": "Scan release sources",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770588",
+          "name": "Migration fixtures",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300770653",
+          "name": "Tailwind and Zod framework recipients",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46300743487",
+          "name": "Public data checks",
+          "status": "success"
         }
       ]
     }
@@ -2252,7 +2355,24 @@
           "archiveSha256": "ddb05e299e9ed616f37947fddc76511abc9f4f76ebcb5bfbaedc8ae641b7a572"
         }
       ],
-      "installed": "4/4 native archives passed normal installation, old 0.2.31, staged update, interrupted recovery and rollback. Linux x64 / Linux arm64 and Darwin arm64 loopback-only OS isolation; native Windows proxy observed plus Server Core network-none clean installation. Separate signed-cache launcher qualification in npm #165. Candidate has no registry publication."
+      "installed": "4/4 native archives passed normal installation, old 0.2.31, staged update, interrupted recovery and rollback. Linux x64 / Linux arm64 and Darwin arm64 loopback-only OS isolation; native Windows proxy observed plus Server Core network-none clean installation. Separate signed-cache launcher qualification in npm #165. Candidate has no registry publication.",
+      "signedKnowledge": {
+        "commit": "ab7b2ce9f0b831687e006e5917c45f935d6f133b",
+        "run": 46299251820,
+        "platforms": {
+          "win32-x64": 15325806303,
+          "linux-arm64": 15325891416,
+          "linux-x64": 15325726412,
+          "darwin-arm64": 15326010535
+        },
+        "requestedShards": 30,
+        "positiveMatches": 32,
+        "recommendations": 55,
+        "displayedQueries": 5,
+        "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+        "nativeRecoveryReceipt": "native-windows-signed-recovery.json",
+        "nativeRecoverySha256": "1f17b9e4b6f13e129ebb3c7b68e0f0b4d3b6304dcc920485d18854421f925dc3"
+      }
     },
     "knowledge": {
       "liveRevision": 67,
