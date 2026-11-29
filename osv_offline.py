@@ -1,10 +1,11 @@
 """Read a pinned npm OSV snapshot without sending dependency names to a service."""
+import hashlib
 import json
 import os
 import re
 import sqlite3
 import time
-from contextlib import closing
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -19,25 +20,65 @@ def _run_manifest(base, run_id):
     return json.loads((base / "active.json").read_bytes())
 
 
-def snapshot(directory):
+@dataclass
+class Edition:
+    connection: sqlite3.Connection | None = None
+    digest: str = ""
+    published: int = 0
+    error: str = ""
+
+    def info(self):
+        if self.error:
+            return {"status": "unavailable", "reason": self.error}
+        age = time.time() - self.published
+        return {"status": "ready" if -300 <= age < 7 * 86400 else "stale",
+                "sha256": self.digest,
+                "publishedAt": datetime.fromtimestamp(self.published, timezone.utc).isoformat()}
+
+
+@contextmanager
+def open_edition(directory, *, run_id=None):
+    """Assess only a private, read-only SQLite image made from the bytes we hashed."""
     base = Path(directory).resolve()
+    conn = None
     try:
-        run_id = os.environ.get("DEPLOOM_RUN_ID")
-        manifest = _run_manifest(base, run_id) if run_id else json.loads((base / "active.json").read_bytes())
-        digest = manifest["sha256"]
-        if (type(manifest["schema"]) is not int or manifest["schema"] != 1 or manifest["ecosystem"] != "npm"
-                or not re.fullmatch("[0-9a-f]{64}", digest)):
-            raise ValueError("invalid manifest")
-        db = base / (digest + ".sqlite")
-        published = manifest["published"]
-        if type(published) is not int or db.stat().st_size != manifest["unpacked"]:
-            raise ValueError("invalid snapshot")
-        age = time.time() - published
-        status = "ready" if -300 <= age < 7 * 86400 else "stale"
-        return db, {"status": status, "sha256": digest,
-                    "publishedAt": datetime.fromtimestamp(published, timezone.utc).isoformat()}
-    except (OSError, ValueError, TypeError, KeyError, OverflowError):
-        return None, {"status": "unavailable"}
+        try:
+            manifest = _run_manifest(base, run_id) if run_id else json.loads((base / "active.json").read_bytes())
+        except FileNotFoundError:
+            edition = Edition(error="SNAPSHOT_UNAVAILABLE")
+        else:
+            digest, size, published = manifest["sha256"], manifest["unpacked"], manifest["published"]
+            if (type(manifest["schema"]) is not int or manifest["schema"] != 1 or manifest["ecosystem"] != "npm"
+                    or not re.fullmatch("[0-9a-f]{64}", digest) or type(size) is not int
+                    or not 0 < size <= 256_000_000 or type(published) is not int):
+                raise ValueError("invalid edition")
+            datetime.fromtimestamp(published, timezone.utc)
+            with (base / (digest + ".sqlite")).open("rb") as stream:
+                image = stream.read(size + 1)
+            if len(image) != size or hashlib.sha256(image).hexdigest() != manifest.get("databaseSha256", digest):
+                raise ValueError("snapshot digest mismatch")
+            conn = sqlite3.connect(":memory:", check_same_thread=False)
+            conn.deserialize(image)
+            del image
+            conn.execute("PRAGMA trusted_schema=OFF")
+            conn.execute("PRAGMA query_only=ON")
+            if conn.execute("SELECT type FROM sqlite_schema WHERE name='advisory'").fetchone() != ("table",):
+                raise ValueError("invalid advisory table")
+            conn.execute("SELECT name,id,severity,versions,ranges FROM advisory LIMIT 0")
+            edition = Edition(conn, digest, published)
+    except (OSError, ValueError, TypeError, KeyError, OverflowError, sqlite3.Error, MemoryError):
+        edition = Edition(error="SNAPSHOT_INTEGRITY_UNCONFIRMED")
+    try:
+        yield edition
+    finally:
+        if conn is not None:
+            conn.close()
+
+
+def snapshot(directory):
+    with open_edition(directory, run_id=os.environ.get("DEPLOOM_RUN_ID")) as edition:
+        path = Path(directory).resolve() / (edition.digest + ".sqlite") if edition.digest else None
+        return path, edition.info()
 
 
 def parse(value):
@@ -108,28 +149,35 @@ def private_package(package, private_scopes):
     return package.partition("/")[0].casefold() in {scope.casefold() for scope in _names(private_scopes)}
 
 
-def assess(directory, package, versions, private_scopes="", public_names=""):
+def assess(directory, package, versions, private_scopes="", public_names="", *, edition=None):
     """Return separate evidence and the first blocking reason for each exact pair."""
-    db, info = snapshot(directory)
-    if info["status"] != "ready":
-        code = "SNAPSHOT_STALE" if info["status"] == "stale" else "SNAPSHOT_UNAVAILABLE"
-        return {raw: PairAssessment(reason=code) for raw in versions}
-    return assess_database(db, package, versions, private_scopes, public_names)
+    if edition is None:
+        with open_edition(directory, run_id=os.environ.get("DEPLOOM_RUN_ID")) as opened:
+            return assess(directory, package, versions, private_scopes, public_names, edition=opened)
+    reason = edition.error or ("SNAPSHOT_STALE" if edition.info()["status"] == "stale" else "")
+    if reason:
+        return {raw: PairAssessment(reason=reason) for raw in versions}
+    return _assess_connection(edition.connection, package, versions, private_scopes, public_names)
 
 
 def assess_database(db, package, versions, private_scopes="", public_names=""):
-    """Evaluate a supplied database; the caller is responsible for provenance and freshness."""
+    """Replay the specified local edition; freshness is the historical caller's decision."""
+    with open_edition(db.parent) as edition:
+        if edition.error or db.name != edition.digest + ".sqlite":
+            return {raw: PairAssessment(reason=edition.error or "SNAPSHOT_INTEGRITY_UNCONFIRMED") for raw in versions}
+        return _assess_connection(edition.connection, package, versions, private_scopes, public_names)
+
+
+def _assess_connection(conn, package, versions, private_scopes, public_names):
     def unknown(code):
         return {raw: PairAssessment(reason=code) for raw in versions}
 
     if private_package(package, private_scopes):
         return unknown("PRIVATE_SCOPE_EXCLUDED")
     try:
-        with closing(sqlite3.connect(db.as_uri() + "?mode=ro&immutable=1", uri=True)) as conn:
-            conn.execute("PRAGMA trusted_schema=OFF")
-            records = [(identifier, severity, json.loads(exact), json.loads(ranges))
-                       for identifier, severity, exact, ranges in conn.execute(
-                           "SELECT id,severity,versions,ranges FROM advisory WHERE name=?", (package,))]
+        records = [(identifier, severity, json.loads(exact), json.loads(ranges))
+                   for identifier, severity, exact, ranges in conn.execute(
+                       "SELECT id,severity,versions,ranges FROM advisory WHERE name=?", (package,))]
         if any(not isinstance(identifier, str) or not identifier or not isinstance(exact, list)
                or not all(isinstance(version, str) for version in exact)
                or not isinstance(ranges, list) for identifier, _, exact, ranges in records):
