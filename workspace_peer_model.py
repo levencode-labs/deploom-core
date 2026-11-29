@@ -358,19 +358,19 @@ def workspace_domains_from_inputs(
         for choice in choices:
             try:
                 item = metadata.get(choice)
-                if not isinstance(item, dict) or item.get("version") != choice:
+                if not isinstance(item, Mapping) or item.get("version") != choice:
                     raise WorkspaceModelUnknown(f"CANDIDATE_METADATA_MISSING: {key}@{choice}")
                 if not entry.get("link") and item.get("name") != name:
                     raise WorkspaceModelUnknown(f"CANDIDATE_METADATA_IDENTITY_MISMATCH: {key}@{choice}")
                 peers = item.get("peerDependencies", {})
                 peer_meta = item.get("peerDependenciesMeta", {})
                 engines = item.get("engines", {})
-                if (not all(isinstance(value, dict) for value in (peers, peer_meta, engines))
+                if (not all(isinstance(value, Mapping) for value in (peers, peer_meta, engines))
                         or any(not isinstance(value, str) for value in (*peers.values(), *engines.values()))
-                        or any(not isinstance(value, dict) for value in peer_meta.values())):
+                        or any(not isinstance(value, Mapping) for value in peer_meta.values())):
                     raise WorkspaceModelUnknown(f"CANDIDATE_METADATA_INVALID: {key}@{choice}")
                 optional = frozenset(peer for peer, flags in peer_meta.items() if flags.get("optional") is True)
-                candidates.append(WorkspaceCandidate(choice, peers, optional, engines))
+                candidates.append(WorkspaceCandidate(choice, dict(peers), optional, dict(engines)))
             except WorkspaceModelUnknown as exc:
                 if not allow_partial:
                     raise
@@ -773,12 +773,13 @@ def plan_workspace_from_registry(
     for key, (path, current_version) in slots.items():
         name = key[2]
         if name not in packuments:
+            from dependency_live_roadmap_generator import _planning_packument
             try:
-                packument = client.fetch_npm_metadata(name)
+                packument = _planning_packument(client, name)
             except (RegistryInfrastructureError, DraftBudgetExceeded):
                 return {**unknown, "reason": f"REGISTRY_METADATA_UNAVAILABLE: {name}"}
             packuments[name] = packument
-        if not isinstance(packuments[name], dict) or not isinstance(packuments[name].get("versions"), dict):
+        if not isinstance(packuments[name], Mapping) or not isinstance(packuments[name].get("versions"), Mapping):
             return {**unknown, "reason": f"REGISTRY_METADATA_UNAVAILABLE: {name}"}
         if key not in approved_lines:
             continue
@@ -798,7 +799,7 @@ def plan_workspace_from_registry(
                 continue
             if version.prerelease or version < current_semver or version.major not in approved_lines[key]:
                 continue
-            if not isinstance(packument["versions"].get(value), dict):
+            if not isinstance(packument["versions"].get(value), Mapping):
                 if candidate_versions is not None or key in exact_targets:
                     candidates.append(version)
                     candidate_evidence_errors[key, value] = "CANDIDATE_METADATA_MISSING"

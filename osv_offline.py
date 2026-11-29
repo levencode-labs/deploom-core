@@ -5,11 +5,13 @@ import os
 import re
 import sqlite3
 import time
+from collections import OrderedDict
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 
 from semantic_version import Version
 
@@ -30,13 +32,42 @@ class Edition:
     digest: str = ""
     published: int = 0
     error: str = ""
+    _records: OrderedDict = field(default_factory=OrderedDict, init=False, repr=False, compare=False)
+    _records_lock: Lock = field(default_factory=Lock, init=False, repr=False, compare=False)
+
+    def _read_records(self, package):
+        with self._records_lock:
+            connection = self.connection
+            # SQLite also checks that the handle is open on a cached read.
+            _ = connection.in_transaction
+            key = connection, package
+            if key in self._records:
+                self._records.move_to_end(key)
+                return self._records[key]
+            rows = connection.execute(
+                "SELECT id,severity,versions,ranges FROM advisory WHERE name=?", (package,))
+            records = []
+            weight = 0
+            for identifier, severity, exact, ranges in rows:
+                records.append((identifier, severity, json.loads(exact), json.loads(ranges)))
+                weight += len(str(identifier)) + len(str(severity)) + len(exact) + len(ranges)
+            if any(not isinstance(identifier, str) or not identifier or not isinstance(exact, list)
+                   or not all(isinstance(version, str) for version in exact)
+                   or not isinstance(ranges, list) for identifier, _, exact, ranges in records):
+                raise ValueError("invalid advisory row")
+            # Large packages remain readable without retaining their decoded data.
+            if weight <= 64 * 1024:
+                self._records[key] = records
+                if len(self._records) > 32:
+                    self._records.popitem(last=False)
+            return records
 
     def assess_recorded(self, package, versions, private_scopes="", public_names=""):
         """Read exact pairs from this verified image, including for historical replay."""
         if self.error or self.connection is None:
             return {raw: PairAssessment(reason=self.error or "SNAPSHOT_INTEGRITY_UNCONFIRMED")
                     for raw in versions}
-        return _assess_connection(self.connection, package, versions, private_scopes, public_names)
+        return _assess_connection(self._read_records, package, versions, private_scopes, public_names)
 
     def info(self):
         if self.error:
@@ -85,7 +116,9 @@ def open_edition(directory, *, run_id=None):
         yield edition
     finally:
         if conn is not None:
-            conn.close()
+            with edition._records_lock:
+                edition._records.clear()
+                conn.close()
 
 
 def snapshot(directory):
@@ -200,20 +233,14 @@ def assess_database(db, package, versions, private_scopes="", public_names=""):
         return edition.assess_recorded(package, versions, private_scopes, public_names)
 
 
-def _assess_connection(conn, package, versions, private_scopes, public_names):
+def _assess_connection(read_records, package, versions, private_scopes, public_names):
     def unknown(code):
         return {raw: PairAssessment(reason=code) for raw in versions}
 
     if private_package(package, private_scopes):
         return unknown("PRIVATE_SCOPE_EXCLUDED")
     try:
-        records = [(identifier, severity, json.loads(exact), json.loads(ranges))
-                   for identifier, severity, exact, ranges in conn.execute(
-                       "SELECT id,severity,versions,ranges FROM advisory WHERE name=?", (package,))]
-        if any(not isinstance(identifier, str) or not identifier or not isinstance(exact, list)
-               or not all(isinstance(version, str) for version in exact)
-               or not isinstance(ranges, list) for identifier, _, exact, ranges in records):
-            raise ValueError("invalid advisory row")
+        records = read_records(package)
     except (OSError, sqlite3.Error, TypeError, ValueError):
         return unknown("SNAPSHOT_READ_ERROR")
 

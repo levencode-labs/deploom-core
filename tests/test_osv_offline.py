@@ -41,6 +41,8 @@ class OfflineEvidenceTests(unittest.TestCase):
         db = self.root / (self.digest + ".sqlite")
         with patch.object(sqlite3, "connect", wraps=sqlite3.connect) as connect:
             with osv_offline.open_edition(self.root) as pinned:
+                self.assertEqual(pinned.assess_recorded("example", ["1.0.0"])["1.0.0"].findings,
+                                 {"TEST-1": "high"})
                 replacement = self.root / "replacement"
                 replacement.write_bytes(b"!" * db.stat().st_size)
                 replacement.replace(db)
@@ -56,6 +58,33 @@ class OfflineEvidenceTests(unittest.TestCase):
             connect.assert_called_once()
         with self.assertRaises(sqlite3.ProgrammingError):
             pinned.connection.execute("SELECT 1")
+
+    def test_plan_memo_reuses_only_validated_rows_and_recomputes_each_assessment(self):
+        with osv_offline.open_edition(self.root) as edition:
+            with patch.object(osv_offline.json, "loads", wraps=json.loads) as parse:
+                vulnerable = edition.assess_recorded("example", ["1.0.0"])["1.0.0"]
+                vulnerable.findings.clear()
+                self.assertEqual(edition.assess_recorded("example", ["1.0.0"])["1.0.0"].findings,
+                                 {"TEST-1": "high"})
+                self.assertEqual(edition.assess_recorded("example", ["2.0.0"])["2.0.0"].findings, {})
+                self.assertEqual(edition.assess_recorded(
+                    "example", ["1.0.0"], private_scopes="example")["1.0.0"].reason, "PRIVATE_SCOPE_EXCLUDED")
+                self.assertEqual(parse.call_count, 2)
+        self.assertEqual(edition.assess_recorded("example", ["1.0.0"])["1.0.0"].reason,
+                         "SNAPSHOT_READ_ERROR")
+
+    def test_large_advisory_payload_is_read_but_not_retained(self):
+        db = self.root / (self.digest + ".sqlite")
+        with closing(sqlite3.connect(db)) as conn:
+            conn.execute("UPDATE advisory SET versions=?", (json.dumps(["x" * 65536]),))
+            conn.commit()
+        self._publish_fixture_digest()
+        with osv_offline.open_edition(self.root) as edition:
+            with patch.object(osv_offline.json, "loads", wraps=json.loads) as parse:
+                for _ in range(2):
+                    self.assertEqual(edition.assess_recorded("example", ["1.0.0"])["1.0.0"].findings,
+                                     {"TEST-1": "high"})
+                self.assertEqual(parse.call_count, 4)
 
     def test_historical_assessment_preserves_findings_for_an_expired_pinned_image(self):
         with osv_offline.open_edition(self.root) as edition, patch.object(

@@ -183,7 +183,7 @@ def summarize_structural_candidates(
               "upgradeCandidates": 0, "acceptedUpgradeCandidates": 0,
               "rejectedUpgradeCandidates": 0}
     published = metadata.get("versions") or {}
-    if not isinstance(published, dict):
+    if not isinstance(published, Mapping):
         published = {}
     for raw_version in versions:
         version = str(raw_version)
@@ -191,8 +191,8 @@ def summarize_structural_candidates(
         if version != str(current):
             totals["upgradeCandidates"] += 1
         details = published.get(version)
-        dist = details.get("dist") if isinstance(details, dict) else None
-        tarball = str(dist.get("tarball") or "").strip() if isinstance(dist, dict) else ""
+        dist = details.get("dist") if isinstance(details, Mapping) else None
+        tarball = str(dist.get("tarball") or "").strip() if isinstance(dist, Mapping) else ""
         if tarball and is_allowed(tarball):
             totals["accepted"] += 1
             if version != str(current):

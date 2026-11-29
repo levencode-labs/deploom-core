@@ -165,6 +165,7 @@ from public_npm_identity import PUBLIC_NPM_REGISTRY, AdvisoryOnlyPackument, matc
 from registry_metadata_cache import (
     DEFAULT_METADATA_CACHE_TTL_SECONDS,
     DirectRegistryPackument,
+    ValidatedRegistryPackument,
     load_packument,
     load_revalidation_entry,
     store_packument,
@@ -618,10 +619,10 @@ def _baseline_cohort_navigation_context(
         if row.compatibility_cohort:
             transition_groups[str(row.compatibility_cohort)].add(name)
         meta = getattr(client, "npm_cache", {}).get(name)
-        if not isinstance(meta, dict):
+        if not isinstance(meta, Mapping):
             continue
         metadata_versions = meta.get("versions")
-        if not isinstance(metadata_versions, dict):
+        if not isinstance(metadata_versions, Mapping):
             continue
         versions = {str(row.current_version or "")}
         target = str(assignment.get(name) or "")
@@ -629,11 +630,11 @@ def _baseline_cohort_navigation_context(
             versions.add(target)
         for version in sorted(value for value in versions if value):
             record = metadata_versions.get(version)
-            if not isinstance(record, dict):
+            if not isinstance(record, Mapping):
                 continue
             for section in ("dependencies", "peerDependencies", "optionalDependencies"):
                 declarations = record.get(section)
-                if not isinstance(declarations, dict):
+                if not isinstance(declarations, Mapping):
                     continue
                 for raw_dependency in declarations:
                     dependency_name = str(raw_dependency)
@@ -2767,10 +2768,10 @@ class LiveDataClient:
 
     def registry_tarball_url(self, meta: Dict[str, Any], version: str) -> str:
         version_meta = (meta.get("versions") or {}).get(version)
-        if not isinstance(version_meta, dict):
+        if not isinstance(version_meta, Mapping):
             return ""
         dist = version_meta.get("dist") or {}
-        if not isinstance(dist, dict):
+        if not isinstance(dist, Mapping):
             return ""
         return str(dist.get("tarball") or "").strip()
 
@@ -3078,7 +3079,26 @@ class LiveDataClient:
                          and corporate_registry_matches(self.registry, os.environ.get("DEPLOOM_DRAFT_PRIVATE_METADATA_REGISTRY", ""))))
 
     def fetch_npm_metadata(self, pkg: str):
-        return self._fetch_npm_metadata_result(pkg)[0]
+        data, _ = self._fetch_npm_metadata_result(pkg)
+        if type(data) is ValidatedRegistryPackument:
+            return data.mutable_copy()
+        return copy.deepcopy(data)
+
+    def _packument_reusable(self, pkg, data, context):
+        if type(data) is ValidatedRegistryPackument:
+            return data.identity == (self.registry, context, pkg)
+        return valid_registry_packument_shape(data, expected_name=pkg)
+
+    def _admit_owned_packument(self, pkg, data, context):
+        if context is not None:
+            try:
+                return ValidatedRegistryPackument(self.registry, context, pkg, data)
+            except ValueError as exc:
+                raise RegistryMetadataError(str(exc)) from None
+        issue = registry_packument_error(data, expected_name=pkg)
+        if issue:
+            raise RegistryMetadataError(issue)
+        return data
 
     def _fetch_npm_metadata_result(self, pkg: str):
         """Return the packument and whether it is reusable by an independent client."""
@@ -3106,7 +3126,7 @@ class LiveDataClient:
             self.npm_cache.clear()
             self._metadata_request_context = context
         if pkg in self.npm_cache:
-            if self.npm_cache[pkg] is None or valid_registry_packument_shape(self.npm_cache[pkg], expected_name=pkg):
+            if self.npm_cache[pkg] is None or self._packument_reusable(pkg, self.npm_cache[pkg], context):
                 return self.npm_cache[pkg], durable
             self.npm_cache.pop(pkg, None)
         if durable and self.metadata_cache_dir is not None and self.metadata_cache_ttl > 0:
@@ -3116,10 +3136,15 @@ class LiveDataClient:
             cached = load_packument(
                 self.metadata_cache_dir, self.registry, pkg, self.metadata_cache_ttl, context=context or ""
             )
-            if cached is not None and valid_registry_packument_shape(cached, expected_name=pkg):
-                self.npm_cache[pkg] = cached
-                self._metadata_cache_disk_hits += 1
-                return cached, True
+            if cached is not None:
+                try:
+                    metadata = self._admit_owned_packument(pkg, cached, context)
+                except RegistryMetadataError:
+                    pass
+                else:
+                    self.npm_cache[pkg] = metadata
+                    self._metadata_cache_disk_hits += 1
+                    return metadata, True
             self._metadata_cache_disk_misses += 1
         self.progress(operation="registry metadata", package=pkg, step="scan")
         encoded = pkg.replace("/", "%2F")
@@ -3151,7 +3176,8 @@ class LiveDataClient:
                                            **({"allow_redirects": False} if isolated or not self.allow_registry_metadata_redirects else {}))
                 response = self._supervised(get_metadata)
                 hops = (*getattr(response, "history", ()), response)
-                anonymous = durable and self.metadata_request_context() == (context, True)
+                active_context = self.metadata_request_context()
+                anonymous = durable and active_context == (context, True)
                 headers = [(k.lower(), v) for hop in hops for k, v in getattr(hop, "headers", {}).items()]
                 cookie_offered = any(key == "set-cookie" for key, _ in headers)
                 shareable = not any(
@@ -3175,19 +3201,17 @@ class LiveDataClient:
                 if status == 304 and stale is not None:
                     response.close()
                     data = stale["data"]
-                    issue = registry_packument_error(data, expected_name=pkg)
-                    if issue:
-                        raise RegistryMetadataError(issue)
+                    # A 304 cannot establish the provenance of previously unmarked bytes.
+                    if reusable and direct_public and stale.get("directAnonymousOrigin") is True:
+                        data = DirectRegistryPackument(data)
+                    metadata = self._admit_owned_packument(pkg, data, context if reusable else None)
                     if reusable:
-                        # A 304 cannot establish the provenance of previously unmarked bytes.
-                        if direct_public and stale.get("directAnonymousOrigin") is True:
-                            data = DirectRegistryPackument(data)
                         store_packument(self.metadata_cache_dir, self.registry, pkg, data,
                                         self.metadata_cache_tool_version, context=context or "", validators=stale["validators"])
-                        self.npm_cache[pkg] = data
+                        self.npm_cache[pkg] = metadata
                     from verification_observability import emit_observability_event
                     emit_observability_event("planning.metadata.revalidated", status=304)
-                    return data, reusable
+                    return metadata, reusable
                 if status == 304:
                     response.close()
                     if stale_issue:
@@ -3205,13 +3229,13 @@ class LiveDataClient:
                     return None, reusable
                 response.raise_for_status()
                 data = self._bounded_json(response)
-                issue = registry_packument_error(data, expected_name=pkg)
-                if issue:
-                    raise RegistryMetadataError(issue)
-                if direct_public and status == 200 and data.get("name") == pkg:
+                if direct_public and status == 200 and isinstance(data, dict) and data.get("name") == pkg:
                     data = AdvisoryOnlyPackument(data) if ephemeral else DirectRegistryPackument(data)
-                if not durable or reusable:
-                    self.npm_cache[pkg] = data
+                cacheable = not durable or reusable
+                metadata = self._admit_owned_packument(
+                    pkg, data, context if cacheable and active_context == (context, durable) else None)
+                if cacheable:
+                    self.npm_cache[pkg] = metadata
                 if reusable and self.metadata_cache_dir is not None and self.metadata_cache_ttl > 0:
                     # Best-effort; a cache write failure never aborts the run.
                     store_packument(
@@ -3220,7 +3244,7 @@ class LiveDataClient:
                         validators={key: response.headers[key] for key in ("ETag", "Last-Modified") if key in getattr(response, "headers", {})},
                     )
                 self._bounded_sleep(self.sleep_sec)
-                return data, reusable
+                return metadata, reusable
             except (DraftBudgetExceeded, RegistryMetadataError):
                 raise
             except requests.HTTPError as exc:
@@ -3329,7 +3353,10 @@ class LiveDataClient:
         meta = advisory_metadata if isinstance(advisory_metadata, AdvisoryOnlyPackument) else self.npm_cache.get(pkg)
         public_versions = set()
         public_gaps = []
-        if (isinstance(meta, (DirectRegistryPackument, AdvisoryOnlyPackument)) and self.registry == PUBLIC_NPM_REGISTRY
+        direct = _has_direct_packument_proof(meta)
+        if type(meta) is ValidatedRegistryPackument:
+            direct = direct and meta.identity == (self.registry, self._metadata_request_context, pkg)
+        if ((direct or isinstance(meta, AdvisoryOnlyPackument)) and self.registry == PUBLIC_NPM_REGISTRY
                 and self.metadata_request_context() == (self._metadata_request_context, True)):
             for version, assessment in assessments.items():
                 if (assessment.reason in osv_offline.NO_REGISTRY_FALLBACK or _private_package(pkg)
@@ -3338,7 +3365,7 @@ class LiveDataClient:
                     continue
                 if version == excluded_public_version:
                     assessment.reason = "LOCKED_PUBLIC_ARTIFACT_UNCONFIRMED"
-                elif assessment.reason == "PUBLIC_PACKAGE_UNCONFIRMED" and isinstance(meta, DirectRegistryPackument):
+                elif assessment.reason == "PUBLIC_PACKAGE_UNCONFIRMED" and direct:
                     assessments[version] = osv_offline.PairAssessment()
                     public_versions.add(version)
                 elif public_fallback and os.environ.get("DEPLOOM_DRAFT_PUBLIC_ADVISORY_FALLBACK") == "1":
@@ -3679,11 +3706,11 @@ def repository_url_from_metadata(meta: Dict[str, Any], target: str = "") -> str:
     candidates: List[Any] = []
     if target:
         version_meta = (meta.get("versions") or {}).get(target)
-        if isinstance(version_meta, dict):
+        if isinstance(version_meta, Mapping):
             candidates.extend([version_meta.get("repository"), version_meta.get("homepage")])
     candidates.extend([meta.get("repository"), meta.get("homepage"), meta.get("bugs")])
     for raw in candidates:
-        if isinstance(raw, dict):
+        if isinstance(raw, Mapping):
             raw = raw.get("url")
         if not raw:
             continue
@@ -4100,7 +4127,7 @@ def build_release_intelligence(client: LiveDataClient, package: str, meta: Dict[
     fallback_sources = 0
 
     target_meta = (meta.get("versions") or {}).get(target)
-    if isinstance(target_meta, dict) and target_meta.get("deprecated"):
+    if isinstance(target_meta, Mapping) and target_meta.get("deprecated"):
         texts.append(f"Deprecated target package metadata: {target_meta.get('deprecated')}")
         sources.append({"kind": "npm-metadata", "url": f"{client.registry}/{package.replace('/', '%2F')}", "title": f"npm metadata {target}"})
 
@@ -4151,9 +4178,9 @@ def build_release_intelligence(client: LiveDataClient, package: str, meta: Dict[
 
     target_version_meta = (meta.get("versions") or {}).get(target)
     tarball_url = ""
-    if isinstance(target_version_meta, dict):
+    if isinstance(target_version_meta, Mapping):
         dist = target_version_meta.get("dist") or {}
-        if isinstance(dist, dict):
+        if isinstance(dist, Mapping):
             tarball_url = str(dist.get("tarball") or "")
     if tarball_url:
         if not client.registry_artifact_url_allowed(tarball_url):
@@ -4239,7 +4266,7 @@ def enrich_release_intelligence(rows_by_project: Dict[str, List[DependencyRow]],
                 row.release_summary = f"Не проверено: достигнут лимит releaseIntelMaxPackages={max_packages}"
                 eprint(f"[info] {release_label}: skipped by limit")
                 continue
-            meta = client.fetch_npm_metadata(row.name)
+            meta = _planning_packument(client, row.name)
             if not meta:
                 row.release_status = "unavailable"
                 row.release_summary = "Registry metadata недоступны; changelog не проверен"
@@ -4940,6 +4967,18 @@ def normalized_lag_months(value: Any, default: int = 12) -> int:
 REGISTRY_PREFETCH_PARALLELISM = 8
 
 
+def _planning_packument(client, package):
+    fetch = client.fetch_npm_metadata
+    if getattr(fetch, "__func__", None) is LiveDataClient.fetch_npm_metadata:
+        return client._fetch_npm_metadata_result(package)[0]
+    return fetch(package)
+
+
+def _has_direct_packument_proof(data):
+    return isinstance(data, DirectRegistryPackument) or (
+        type(data) is ValidatedRegistryPackument and data.direct)
+
+
 def _registry_prefetch_client(client: LiveDataClient) -> LiveDataClient:
     worker = LiveDataClient(
         client.registry, timeout=client.timeout,
@@ -5014,10 +5053,12 @@ def _prefetch_draft_registry_window(
         raise DraftBudgetExceeded("network") from None
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
-    if response_sets_cookie:
-        # Let the original session establish cookie-dependent metadata in order.
+    if response_sets_cookie or client.metadata_request_context() != (context, independently_fetchable):
+        # Let the original session establish its own ordered request context.
         return {}
-    client.npm_cache.update(results)
+    for name, metadata in results.items():
+        if type(metadata) is not ValidatedRegistryPackument or client._packument_reusable(name, metadata, context):
+            client.npm_cache[name] = metadata
     return errors
 
 
@@ -5046,8 +5087,11 @@ def _prefetch_registry_metadata(
             client._metadata_request_context = context
     for name in registry_names:
         cached = client.npm_cache.get(name)
-        if cached is not None and not valid_registry_packument_shape(cached, expected_name=name):
-            client.npm_cache.pop(name, None)
+        if cached is not None:
+            valid = (client._packument_reusable(name, cached, context) if isinstance(client, LiveDataClient)
+                     else valid_registry_packument_shape(cached, expected_name=name))
+            if not valid:
+                client.npm_cache.pop(name, None)
     names = sorted(name for name in registry_names if name not in client.npm_cache)
     if not names:
         return {}
@@ -5059,10 +5103,13 @@ def _prefetch_registry_metadata(
         missing: List[str] = []
         for name in names:
             cached = load_packument(cache_dir, client.registry, name, cache_ttl, context=context or "")
-            if cached is not None and valid_registry_packument_shape(cached, expected_name=name):
-                client.npm_cache[name] = cached
-            else:
-                missing.append(name)
+            try:
+                if cached is not None:
+                    client.npm_cache[name] = client._admit_owned_packument(name, cached, context)
+                    continue
+            except RegistryMetadataError:
+                pass
+            missing.append(name)
         names = missing
         if not names:
             eprint(
@@ -5078,7 +5125,7 @@ def _prefetch_registry_metadata(
         errors = {}
         for name in names:
             try:
-                client.npm_cache[name] = client.fetch_npm_metadata(name)
+                client.npm_cache[name] = _planning_packument(client, name)
             except RegistryInfrastructureError as exc:
                 if not tolerate:
                     raise
@@ -5098,7 +5145,7 @@ def _prefetch_registry_metadata(
         if worker is None:
             worker = _registry_prefetch_client(client)
             local.client = worker
-        return worker.fetch_npm_metadata(name)
+        return _planning_packument(worker, name)
 
     results: Dict[str, Any] = {}
     errors: Dict[str, BaseException] = {}
@@ -5111,6 +5158,8 @@ def _prefetch_registry_metadata(
             except BaseException as exc:
                 errors[name] = exc
 
+    if isinstance(client, LiveDataClient) and client.metadata_request_context()[0] != context:
+        return {}
     if errors:
         if tolerate:
             failures = {}
@@ -5134,7 +5183,9 @@ def _prefetch_registry_metadata(
         ) from first_error
 
     for name in names:
-        client.npm_cache[name] = results[name]
+        metadata = results[name]
+        if type(metadata) is not ValidatedRegistryPackument or client._packument_reusable(name, metadata, context):
+            client.npm_cache[name] = metadata
 
     eprint(
         f"[info] {progress_label}: registry metadata prefetch completed; "
@@ -5170,7 +5221,7 @@ def _prefetch_osv_evidence(
         if is_non_registry_spec(spec):
             continue
         meta = client.npm_cache.get(name)
-        if not isinstance(meta, dict):
+        if not isinstance(meta, Mapping):
             continue
         try:
             current, _source = resolved_current_version(
@@ -5453,7 +5504,7 @@ def analyze_project(
         try:
             if name in metadata_errors:
                 raise metadata_errors[name]
-            meta = client.fetch_npm_metadata(name)
+            meta = _planning_packument(client, name)
         except RegistryInfrastructureError as exc:
             if not tolerate_registry_failure:
                 raise
@@ -5614,7 +5665,7 @@ def analyze_project(
         diagnostics = {}
         offline_query = isinstance(client, LiveDataClient) and os.environ.get("DEPLOOM_DRAFT_OSV_DIR")
         excluded_public_version = None
-        if offline_query and lock and isinstance(meta, (DirectRegistryPackument, AdvisoryOnlyPackument)):
+        if offline_query and lock and (_has_direct_packument_proof(meta) or isinstance(meta, AdvisoryOnlyPackument)):
             if public_lock_records is None:
                 public_lock_records = direct_public_lock_records(project.path, lock, dependencies)
             if not matches_lock(meta, name, current, public_lock_records.get((name, spec)),
@@ -7216,9 +7267,9 @@ def apply_decision_contract_targets(rows_by_project: Dict[str, List[DependencyRo
                     reason = "EXACT_TARGET_NOT_AN_UPGRADE: requested version must exceed installed baseline"
                 else:
                     meta = client.npm_cache.get(row.name)
-                    versions = (meta.get("versions") or {}) if isinstance(meta, dict) else {}
+                    versions = (meta.get("versions") or {}) if isinstance(meta, Mapping) else {}
                     refresh_status = ""
-                    if not isinstance(versions.get(target), dict):
+                    if not isinstance(versions.get(target), Mapping):
                         # A prefetch/cache snapshot is not proof that the exact
                         # published version does not exist. The second read is
                         # version-specific, uses this registry only, validates
@@ -7227,13 +7278,15 @@ def apply_decision_contract_targets(rows_by_project: Dict[str, List[DependencyRo
                             row.name, target
                         )
                         if record is not None:
-                            enriched = dict(meta) if isinstance(meta, dict) else {}
+                            if type(meta) is ValidatedRegistryPackument:
+                                meta = meta.mutable_copy()
+                            enriched = dict(meta) if isinstance(meta, Mapping) else {}
                             indexed = dict(enriched.get("versions") or {})
                             indexed[target] = record
                             enriched["versions"] = indexed
                             client.npm_cache[row.name] = enriched
                             meta = enriched
-                    if not isinstance(meta, dict) or target not in (meta.get("versions") or {}):
+                    if not isinstance(meta, Mapping) or target not in (meta.get("versions") or {}):
                         reason = (
                             "EXACT_TARGET_UNAVAILABLE: target absent from registry metadata; "
                             + (refresh_status or "EXACT_VERSION_METADATA_UNVERIFIED")
@@ -7271,7 +7324,7 @@ def apply_decision_contract_targets(rows_by_project: Dict[str, List[DependencyRo
                 continue
             meta = client.npm_cache.get(row.name)
             current = safe_version(row.current_version)
-            if not isinstance(meta, dict) or current is None:
+            if not isinstance(meta, Mapping) or current is None:
                 row.objective_note = "LATEST_CANDIDATE_UNKNOWN: registry metadata or current version unavailable"
                 continue
             versions = published_versions(meta, include_prerelease=False)
@@ -7332,7 +7385,7 @@ def _storybook_common_installable_version(
     version_sets: List[Set[str]] = []
     for row in rows:
         meta = client.npm_cache.get(row.name)
-        if not isinstance(meta, dict):
+        if not isinstance(meta, Mapping):
             return ""
         versions = published_versions(meta, include_prerelease=False)
         structural, _ = client.registry_structural_candidates(meta, versions)
@@ -7368,7 +7421,7 @@ def _storybook_plugin_target(
     preferred: str,
 ) -> str:
     meta = client.npm_cache.get(row.name)
-    if not isinstance(meta, dict):
+    if not isinstance(meta, Mapping):
         return ""
     versions = published_versions(meta, include_prerelease=False)
     structural, _ = client.registry_structural_candidates(meta, versions)
@@ -7601,11 +7654,11 @@ def types_runtime_package_name(types_package: str) -> str:
 
 
 def metadata_marks_types_stub(meta: Optional[Dict[str, Any]], version: str) -> bool:
-    if not isinstance(meta, dict) or not version:
+    if not isinstance(meta, Mapping) or not version:
         return False
     version_meta = (meta.get("versions") or {}).get(version)
     texts: List[str] = []
-    if isinstance(version_meta, dict) and version_meta.get("deprecated"):
+    if isinstance(version_meta, Mapping) and version_meta.get("deprecated"):
         texts.append(str(version_meta.get("deprecated")))
     # Some private registries flatten deprecation text at package level.  Only
     # use it when the selected version is the latest dist-tag, avoiding a stale
@@ -7642,7 +7695,7 @@ def _types_stub_removals_for_assignment(
         runtime_name = types_runtime_package_name(name)
         runtime_row = rows_by_name.get(runtime_name)
         runtime_meta = client.npm_cache.get(runtime_name)
-        if runtime_row is None or not isinstance(runtime_meta, dict):
+        if runtime_row is None or not isinstance(runtime_meta, Mapping):
             continue
         runtime_version = _row_resolved_version(runtime_row, mode, assignment)
         if client.registry_version_provides_own_types(runtime_name, runtime_meta, runtime_version):
@@ -7727,7 +7780,7 @@ def plan_executable_actions(
                     runtime_version = _row_resolved_version(runtime_row, mode) if runtime_row else ""
                     proved = bool(
                         runtime_row is not None
-                        and isinstance(runtime_meta, dict)
+                        and isinstance(runtime_meta, Mapping)
                         and client.registry_version_provides_own_types(runtime_name, runtime_meta, runtime_version)
                     )
                     if proved:
@@ -7896,9 +7949,9 @@ def _package_version_metadata(
     client: LiveDataClient,
 ) -> Optional[Dict[str, Any]]:
     meta = client.npm_cache.get(row.name)
-    if isinstance(meta, dict):
+    if isinstance(meta, Mapping):
         target_meta = (meta.get("versions") or {}).get(version)
-        if isinstance(target_meta, dict):
+        if isinstance(target_meta, Mapping):
             return target_meta
     if version != row.current_version:
         return None
@@ -7914,10 +7967,10 @@ def _package_version_metadata(
 
 def _peer_entries(row: DependencyRow, version: str, client: LiveDataClient) -> List[Tuple[str, str, bool]]:
     metadata = _package_version_metadata(row, version, client)
-    if not isinstance(metadata, dict):
+    if not isinstance(metadata, Mapping):
         return []
     peers = metadata.get("peerDependencies")
-    if not isinstance(peers, dict):
+    if not isinstance(peers, Mapping):
         return []
     peers_meta = metadata.get("peerDependenciesMeta")
     result: List[Tuple[str, str, bool]] = []
@@ -7927,8 +7980,8 @@ def _peer_entries(row: DependencyRow, version: str, client: LiveDataClient) -> L
         if not spec:
             continue
         optional = bool(
-            isinstance(peers_meta, dict)
-            and isinstance(peers_meta.get(name), dict)
+            isinstance(peers_meta, Mapping)
+            and isinstance(peers_meta.get(name), Mapping)
             and peers_meta[name].get("optional") is True
         )
         result.append((name, spec, optional))
@@ -7945,12 +7998,12 @@ def _ordinary_dependency_entries(row: DependencyRow, version: str, client: LiveD
     neighborhood.
     """
     metadata = _package_version_metadata(row, version, client)
-    if not isinstance(metadata, dict):
+    if not isinstance(metadata, Mapping):
         return []
     result: List[Tuple[str, str, str]] = []
     for section in ("dependencies", "optionalDependencies"):
         values = metadata.get(section)
-        if not isinstance(values, dict):
+        if not isinstance(values, Mapping):
             continue
         for raw_name, raw_spec in values.items():
             name = str(raw_name).strip()
@@ -8057,10 +8110,10 @@ def _project_environment_constraint_issue(
     if version == row.current_version and not check_current:
         return ""
     metadata = _package_version_metadata(row, version, client)
-    if not isinstance(metadata, dict):
+    if not isinstance(metadata, Mapping):
         return ""
     engines = metadata.get("engines")
-    if not isinstance(engines, dict):
+    if not isinstance(engines, Mapping):
         return ""
     node_spec = str(engines.get("node") or "").strip()
     if not node_spec:
@@ -8117,7 +8170,7 @@ def _candidate_registry_installable(
         if status:
             return False
     meta = client.npm_cache.get(row.name)
-    if not isinstance(meta, dict) or not isinstance((meta.get("versions") or {}).get(version), dict):
+    if not isinstance(meta, Mapping) or not isinstance((meta.get("versions") or {}).get(version), Mapping):
         return False
     tarball = client.registry_tarball_url(meta, version)
     if not tarball or not client.registry_artifact_url_allowed(tarball):
@@ -8241,7 +8294,7 @@ def _candidate_domain(row: DependencyRow, mode: str, client: LiveDataClient) -> 
         meta = client.npm_cache.get(row.name)
         # An unavailable / rejected target is not conjured into a model.
         # Keep current as a blocked fallback for honest plan publication.
-        if desired != requested or not isinstance(meta, dict):
+        if desired != requested or not isinstance(meta, Mapping):
             return [row.current_version]
         structural, _ = client.registry_structural_candidates(meta, [requested])
         if requested not in structural:
@@ -8251,7 +8304,7 @@ def _candidate_domain(row: DependencyRow, mode: str, client: LiveDataClient) -> 
         return [requested, row.current_version]
     desired = _desired_target_for_mode(row, mode)
     meta = client.npm_cache.get(row.name)
-    if not isinstance(meta, dict):
+    if not isinstance(meta, Mapping):
         return [row.current_version]
     versions = published_versions(meta, include_prerelease=False)
     structural, _ = client.registry_structural_candidates(meta, versions)
@@ -9852,7 +9905,7 @@ def _resolution_change_reason(
             base = f"desired {desired} is unavailable in configured registry"
         else:
             desired_meta = _package_version_metadata(row, desired, client)
-            peers = _peer_entries(row, desired, client) if isinstance(desired_meta, dict) else []
+            peers = _peer_entries(row, desired, client) if isinstance(desired_meta, Mapping) else []
             base = _project_environment_constraint_issue(row, desired, client)
             for peer_name, spec, optional in peers:
                 if base:
@@ -15241,17 +15294,17 @@ def resolve_peer_compatibility_with_verification(
                             manager=override_manager,
                         )
                         if transitive_policy.enabled and transitive_subject:
-                            transitive_meta = client.fetch_npm_metadata(
+                            transitive_meta = _planning_packument(client,
                                 transitive_subject
                             )
                             transitive_versions_payload = (
                                 transitive_meta.get("versions")
-                                if isinstance(transitive_meta, dict)
+                                if isinstance(transitive_meta, Mapping)
                                 else None
                             )
                             transitive_published_versions = (
                                 tuple(transitive_versions_payload)
-                                if isinstance(transitive_versions_payload, dict)
+                                if isinstance(transitive_versions_payload, Mapping)
                                 else ()
                             )
                             transitive_candidates = (
@@ -16130,7 +16183,7 @@ def resolve_peer_compatibility_with_verification(
                                         causal_candidate
                                     )
                                     if (
-                                        not isinstance(candidate_meta, dict)
+                                        not isinstance(candidate_meta, Mapping)
                                         or candidate_row is None
                                     ):
                                         continue
@@ -16501,7 +16554,7 @@ def resolve_peer_compatibility_with_verification(
                                 )
                             meta = client.npm_cache.get(predicate_pkg)
                             row = rows_by_name.get(predicate_pkg)
-                            if not isinstance(meta, dict) or row is None:
+                            if not isinstance(meta, Mapping) or row is None:
                                 continue
 
                             observation_key = (
@@ -19980,7 +20033,7 @@ def enrich_registry_target_evidence(
                 target = getattr(row, _target_attr(mode))
                 if not target_is_action(target):
                     continue
-                if not isinstance(meta, dict):
+                if not isinstance(meta, Mapping):
                     evidence = {
                         "package": row.name,
                         "version": target,
