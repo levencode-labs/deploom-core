@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import dataclasses
 import itertools
 import unittest
 
-from peer_solver_model import PackageVariable, PeerOptimizationModel, RequiresAny, forbidden
+from peer_solver_model import GroupedCardinality, PackageVariable, PeerOptimizationModel, RequiresAny, forbidden
 from peer_solver_transition import refine_transition_safe_groups, transition_assignment_for_groups
 
 
@@ -22,6 +23,34 @@ class PeerSolverTransitionTests(unittest.TestCase):
             applied = [index for index in range(len(groups)) if mask & (1 << index)]
             assignment = transition_assignment_for_groups(current, target, groups, applied)
             self.assertEqual("", model.assignment_issue(assignment), (groups, applied, assignment))
+
+    def test_cardinality_rejects_transition_with_valid_endpoints_and_invalid_intermediate_states(self):
+        current = {"a": "1", "b": "2"}
+        target = {"a": "2", "b": "1"}
+        model = PeerOptimizationModel(
+            packages=(package("a"), dataclasses.replace(package("b"), current_version="2")),
+            objective_width=1,
+            cardinalities=(
+                GroupedCardinality(
+                    groups=((("a", "2"),), (("b", "2"),)),
+                    reason="EXACTLY_ONE_V2",
+                    minimum=1,
+                    maximum=1,
+                ),
+            ),
+        )
+        self.assertEqual("", model.validation_issue())
+        independent_groups = (("a",), ("b",))
+        for mask in itertools.product((False, True), repeat=2):
+            applied = [index for index, selected in enumerate(mask) if selected]
+            assignment = transition_assignment_for_groups(current, target, independent_groups, applied)
+            expected = "EXACTLY_ONE_V2" if sum(mask) == 1 else ""
+            self.assertEqual(expected, model.assignment_issue(assignment), mask)
+
+        transition = refine_transition_safe_groups(model, current, target)
+        self.assertFalse(transition.safe)
+        self.assertEqual(("UNSUPPORTED_TRANSITION_CARDINALITY",), transition.unresolved)
+        self.assertEqual((), transition.groups)
 
     def test_current_source_constraint_couples_target_companion(self):
         model = PeerOptimizationModel(

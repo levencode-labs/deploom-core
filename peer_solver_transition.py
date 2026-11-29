@@ -4,10 +4,10 @@
 A final dependency assignment can be valid while an intermediate branch state is
 invalid.  This module treats each tentative cohort as one Boolean toggle:
 ``False`` keeps every member at the current version, ``True`` applies every
-member's target version.  It then proves that every hard IR constraint is safe
-for arbitrary combinations of those toggles.
+member's target version.  It proves transition safety for models with
+forbidden combinations and provider requirements.
 
-For the IR used by DepLoom, a violation is a conjunction of exact toggle
+For these constraints, a violation is a conjunction of exact toggle
 requirements.  If a violation requires one tentative cohort to be applied and
 another to remain current, those cohorts cannot be independent; merging one
 opposite-valued pair makes that violation unreachable.  Repeating to a fixed
@@ -198,6 +198,7 @@ def refine_transition_safe_groups(
     atomic.  Every model package not present there starts as a singleton.
     Merging only ever makes execution more conservative; it never changes the
     final version assignment.
+    Models with grouped cardinalities return an unresolved result.
     """
     names = [package.name for package in model.packages]
     expected = set(names)
@@ -207,6 +208,13 @@ def refine_transition_safe_groups(
     if set(target_assignment) & expected != expected:
         missing = sorted(expected - set(target_assignment))
         raise ValueError(f"transition target assignment is missing: {', '.join(missing)}")
+
+    # shortcut: grouped cardinalities need a dedicated transition proof before support.
+    if model.cardinalities:
+        return TransitionSafetyResult(
+            groups=(),
+            unresolved=("UNSUPPORTED_TRANSITION_CARDINALITY",),
+        )
 
     union_find = _UnionFind(names)
     for group in initial_groups or ():
