@@ -1578,11 +1578,12 @@ def _retain_live_source_watcher(snapshot, candidate, live_root, live_project):
     # Delivery and both identities must still match before publishing a watcher.
     watcher, root_identity, project_identity = candidate
     drained = not watcher.errors and _drain_watcher(watcher, live_root)
+    thread_alive = drained and watcher._thread and watcher._thread.is_alive()
     if watcher.errors:
         reason = "OVERFLOW" if any("overflow" in error.lower() for error in watcher.errors) else "DELIVERY"
     elif not drained:
         reason = "DRAIN"
-    elif not watcher._thread or not watcher._thread.is_alive():
+    elif not thread_alive:
         reason = "THREAD"
     elif _content_relevant_events(list(watcher.events)):
         reason = "RELEVANT_EVENT"

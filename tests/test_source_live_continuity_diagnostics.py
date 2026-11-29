@@ -60,6 +60,23 @@ class LiveContinuityDiagnosticTests(unittest.TestCase):
                 self.assertNotIn(private_name, repr(facts))
                 self.assertNotIn(str(self.project), repr(facts))
 
+    def test_error_during_thread_probe_refuses_retention(self):
+        snapshot = SimpleNamespace(original_project_path=self.project)
+        identity = core._tree_object_identity(self.project)
+        errors = []
+
+        def alive():
+            errors.append("async watcher overflow")
+            return True
+
+        watcher = SimpleNamespace(errors=errors, events=[], _thread=SimpleNamespace(is_alive=alive))
+        key = core._active_key(self.project)
+        self.addCleanup(core._LIVE_SOURCE_WATCHERS.pop, key, None)
+        with patch.object(core, "_drain_watcher", return_value=True), patch.object(core, "emit_observability_event") as emit:
+            self.assertFalse(core._retain_live_source_watcher(snapshot, (watcher, identity, identity), self.project, self.project))
+        self.assertNotIn(key, core._LIVE_SOURCE_WATCHERS)
+        self.assertEqual(emit.call_args.kwargs["failureReason"], "OVERFLOW")
+
     def test_overflow_rejects_equal_endpoint_bytes(self):
         self.check_failure(errors=['ReadDirectoryChangesW buffer overflow for private-path'],expected='OVERFLOW')
     def test_drain_failure_rejects_equal_endpoint_bytes(self):
