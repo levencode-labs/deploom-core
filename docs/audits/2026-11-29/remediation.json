@@ -1,5 +1,5 @@
 {
-  "checkpoint": "2026-11-29 23:43:57 UTC",
+  "checkpoint": "2026-11-29 23:48:27 UTC",
   "sources": {
     "DepLoom_Audit_2026-11-29.docx": "9524f35239197f8eb923f842d215bae9225aa00b6375b29d59394004a0fb0e38",
     "DepLoom_Reaudit_2026-11-29.xlsx": "6f2cf3ca4b7fdb018785fc704db2dd0976ae88169baa24b78259e7368654d1f2",
@@ -636,10 +636,10 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/.github/workflows/publish-npm.yml"
       ],
       "implementation": "Draft npm #170 builds a thin selector and four native companion packages from fixed, independently qualified offline archives. The standalone packages remain intact. Cold cache-only POSIX bootstrap refuses if no prepared runtime exists. Platform identity and installed launcher/readback validated.",
-      "verification": "Earlier offline source exact 46307446005 and conventional npm exec exact 46311344414 green for all four native OS/arch profiles. Loopback npm registry shows selector plus only the selected companion TGZ, two registry tarballs, SRI and installed MCP/Core binding; no monitored traffic beyond isolated registry. Recomputed all artifact ZIP hashes. Three paired cold/warm samples per host. Main refresh 1def6244 native run 46314457299 in progress. Public registry selector publishing still pending. Independent review accepted four intended staged profiles. Separate Windows archive test 46314457338 failed the compound warm invariant (tag or request URL/order/ETag/zero bytes); that evidence does not establish content actually changed. No check excluded; exact updated native full 2063292 queued/running. Exact candidate 2063292 passed all four selector lanes CI 46317633926 and broad Windows archive CI 46317633813. Earlier same warm data assertion failures remain unresolved and automatic review blocked the requested merge; no bypass or enforcement change. The exact diagnostic-integrated Windows archive run 46322072376 failed because the legacy v1 signed-index response served identical 765 bytes with a different ETag, causing an extra identical 64-byte signature fetch. The OSV pointer itself got HTTP 304 and the edition remained unchanged. This is direct evidence of validator divergence for this job. Earlier bare failure logs remain individually unclassified. The refreshed exact 30d6ea4 selector qualification is separate and retains the same gate.",
-      "merge": null,
+      "verification": "Earlier offline source exact 46307446005 and conventional npm exec exact 46311344414 green for all four native OS/arch profiles. Loopback npm registry shows selector plus only the selected companion TGZ, two registry tarballs, SRI and installed MCP/Core binding; no monitored traffic beyond isolated registry. Recomputed all artifact ZIP hashes. Three paired cold/warm samples per host. Main refresh 1def6244 native run 46314457299 in progress. Public registry selector publishing still pending. Independent review accepted four intended staged profiles. Separate Windows archive test 46314457338 failed the compound warm invariant (tag or request URL/order/ETag/zero bytes); that evidence does not establish content actually changed. No check excluded; exact updated native full 2063292 queued/running. Exact candidate 2063292 passed all four selector lanes CI 46317633926 and broad Windows archive CI 46317633813. Earlier same warm data assertion failures remain unresolved and automatic review blocked the requested merge; no bypass or enforcement change. The exact diagnostic-integrated Windows archive run 46322072376 failed because the legacy v1 signed-index response served identical 765 bytes with a different ETag, causing an extra identical 64-byte signature fetch. The OSV pointer itself got HTTP 304 and the edition remained unchanged. This is direct evidence of validator divergence for this job. Earlier bare failure logs remain individually unclassified. The refreshed exact 30d6ea4 selector qualification is separate and retains the same gate. Exact final source 30d6ea4 passed native selector derivation and 4/4 OS/arch lanes (46323439059), Windows archive 46323439199 and POSIX archive 46323439018. Candidate and merge trees both 9e110dc501be263ea16d21c42f3c8fdb25d36581. The original public warm assertion remains unchanged and the two raw failed transport receipts remain available.",
+      "merge": "npm f42a1d31bc2f700fef2b12dff7e7156c1c6d78bf",
       "publication": null,
-      "installed": "Staged 0.2.32 selector/companion and equivalent standalone archives across all four OS/arch pairs.",
+      "installed": "Staged four exact native selector installs and conventional npm exec on a loopback registry. Public companion publication and ordinary registry install remain pending.",
       "profiles": [
         "win32-x64",
         "linux-arm64",
@@ -2561,17 +2561,12 @@
       "num": 170,
       "pr": "https://github.com/levencode-labs/deploom-npm/pull/170",
       "head": "30d6ea4e16505623346face2bb33903f2ba786b2",
-      "merged": null,
+      "merged": "f42a1d31bc2f700fef2b12dff7e7156c1c6d78bf",
       "ci": [
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323439026",
           "name": "Stage A installed release qualification",
           "status": "skipped"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323439059",
-          "name": "Thin offline platform selector",
-          "status": "in_progress"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323439230",
@@ -2591,6 +2586,11 @@
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323439199",
           "name": "Test the Windows npm archive",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323439059",
+          "name": "Thin offline platform selector",
           "status": "success"
         },
         {
@@ -2872,41 +2872,41 @@
       "repo": "npm",
       "num": 176,
       "pr": "https://github.com/levencode-labs/deploom-npm/pull/176",
-      "head": "13278bd4bc859470808867642c727aa71e795be0",
+      "head": "1d1445e76c473060e962ad6ee30db2c9cdf1bbb5",
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323241811",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46325166714",
           "name": "Stage A installed release qualification",
           "status": "skipped"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323241829",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46325166666",
           "name": "Verify immutable Stage A release readback",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323241795",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46325166746",
+          "name": "Test the Windows npm archive",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46325166699",
           "name": "Installed signed knowledge freshness candidate",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323241794",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46325166683",
           "name": "Scan release sources",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323241870",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46325166669",
           "name": "Public data checks",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323241799",
-          "name": "Test the Windows npm archive",
-          "status": "failure"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323236650",
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46325161263",
           "name": "Public data checks",
           "status": "success"
         }
@@ -2920,11 +2920,6 @@
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46324647019",
-          "name": "d1-pilot-no-agent-preflight",
-          "status": "in_progress"
-        },
-        {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46324647053",
           "name": "proxy-osv-live",
           "status": "failure"
@@ -2935,9 +2930,14 @@
           "status": "in_progress"
         },
         {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46324647019",
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "failure"
+        },
+        {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46324647026",
           "name": "audit-native",
-          "status": "in_progress"
+          "status": "success"
         }
       ]
     },
@@ -3098,6 +3098,139 @@
           "git ls-remote <repo> <control-ref>"
         ]
       }
+    },
+    "latestReadback": [
+      {
+        "repo": "core",
+        "id": 28332559,
+        "active": "active",
+        "bypass": 0,
+        "target": "branch",
+        "strict": true,
+        "required": [
+          [
+            "Linux owned process tree",
+            15368
+          ],
+          [
+            "core (ubuntu-latest, py3.12)",
+            15368
+          ],
+          [
+            "core (ubuntu-latest, py3.13)",
+            15368
+          ],
+          [
+            "core (windows-latest, py3.12)",
+            15368
+          ]
+        ],
+        "securityRules": [
+          "deletion",
+          "non_fast_forward",
+          "pull_request",
+          "required_status_checks"
+        ]
+      },
+      {
+        "repo": "mcp",
+        "id": 28341197,
+        "active": "active",
+        "bypass": 0,
+        "target": "branch",
+        "strict": true,
+        "required": [
+          [
+            "Linux amd64 container smoke",
+            15368
+          ],
+          [
+            "Pinned public migration evidence and offline replay",
+            15368
+          ],
+          [
+            "React workspace wheel smoke (ubuntu-22.04)",
+            15368
+          ],
+          [
+            "React workspace wheel smoke (windows-latest)",
+            15368
+          ],
+          [
+            "test (ubuntu-latest, 3.12)",
+            15368
+          ],
+          [
+            "test (ubuntu-latest, 3.13)",
+            15368
+          ],
+          [
+            "test (windows-latest, 3.12)",
+            15368
+          ],
+          [
+            "test (windows-latest, 3.13)",
+            15368
+          ],
+          [
+            "Native audit gate",
+            15368
+          ]
+        ],
+        "securityRules": [
+          "deletion",
+          "non_fast_forward",
+          "pull_request",
+          "required_status_checks"
+        ]
+      },
+      {
+        "repo": "playground",
+        "id": 28342255,
+        "active": "active",
+        "bypass": 0,
+        "target": "branch",
+        "strict": true,
+        "required": [
+          [
+            "Playground regression gate",
+            15368
+          ]
+        ],
+        "securityRules": [
+          "deletion",
+          "non_fast_forward",
+          "pull_request",
+          "required_status_checks"
+        ]
+      },
+      {
+        "repo": "core",
+        "id": 28341887,
+        "active": "active",
+        "bypass": 0,
+        "target": "tag",
+        "securityRules": [
+          "update",
+          "deletion"
+        ]
+      },
+      {
+        "repo": "mcp",
+        "id": 28341902,
+        "active": "active",
+        "bypass": 0,
+        "target": "tag",
+        "securityRules": [
+          "update",
+          "deletion"
+        ]
+      }
+    ],
+    "immutableReleaseReadback": {
+      "core": true,
+      "mcp": true,
+      "source": "GitHub repository immutable-releases API"
     }
   },
   "hostedReadback": {
@@ -3282,7 +3415,7 @@
         "K02"
       ],
       "status": "IDENTIFIED_IN_EXACT_RUN",
-      "evidence": "The exact same installed Windows warm-cache line failed three runs: #170 46312864806 and 46314457338, #176 46318207597. #170 46316328781 and exact 2063292 run 46317633813 passed. Historical Actions logs only printed the generic condition and stored no failed tuple. Direct public conditional GET at 22:43 UTC returned HTTP 304/no body with the same OSV tag observed in the last passing Windows run. No intervening npm Pages publish shown. Automatic review rejected merging #170 before reconciling these observations. Diagnostic-only bounded receipt is being added without changing the gate. Diagnostic-only npm #177 03c5b0594d138d578ede9c77f91418fa795a46c8 adds safe per-route digest and outcome records without modifying assertions. Synthetic positive, duplicate body, swallowed 503, edition advance and caps recorded. Exact hosted run 46320002435 remains under observation. Diagnostic PR #177 merged c0f57c3a43692f7fb477853c7b30aedbf19499e7 after exact Windows CI 46320002435; the run passed so generated no failure tuple. Retesting the unmodified gates on diagnostics-integrated selector and signed knowledge branches. Exact signed #176 1621261 with diagnostics passed Windows 46321566109 and signed staging 46321566088 without triggering a failure tuple. Selector exact 0a1d2f0 under requalification. Captured 46322072376 job 141532677445 matches cold/warm body SHA-256 and shows a changed knowledge-index ETag. No assertion changed. Cause of upstream validator divergence remains unresolved. Exact current candidate 30d6ea4 on new npm main qualifies independently. Exact draft #176 13278bd run 46323241799 job 141536304265 independently captured identical OSV pointer bytes with a changed validator, additional identical manifest read and 304 on the knowledge index. Monitor retained both route receipts and the original comparison gate."
+      "evidence": "The exact same installed Windows warm-cache line failed three runs: #170 46312864806 and 46314457338, #176 46318207597. #170 46316328781 and exact 2063292 run 46317633813 passed. Historical Actions logs only printed the generic condition and stored no failed tuple. Direct public conditional GET at 22:43 UTC returned HTTP 304/no body with the same OSV tag observed in the last passing Windows run. No intervening npm Pages publish shown. Automatic review rejected merging #170 before reconciling these observations. Diagnostic-only bounded receipt is being added without changing the gate. Diagnostic-only npm #177 03c5b0594d138d578ede9c77f91418fa795a46c8 adds safe per-route digest and outcome records without modifying assertions. Synthetic positive, duplicate body, swallowed 503, edition advance and caps recorded. Exact hosted run 46320002435 remains under observation. Diagnostic PR #177 merged c0f57c3a43692f7fb477853c7b30aedbf19499e7 after exact Windows CI 46320002435; the run passed so generated no failure tuple. Retesting the unmodified gates on diagnostics-integrated selector and signed knowledge branches. Exact signed #176 1621261 with diagnostics passed Windows 46321566109 and signed staging 46321566088 without triggering a failure tuple. Selector exact 0a1d2f0 under requalification. Captured 46322072376 job 141532677445 matches cold/warm body SHA-256 and shows a changed knowledge-index ETag. No assertion changed. Cause of upstream validator divergence remains unresolved. Exact current candidate 30d6ea4 on new npm main qualifies independently. Exact draft #176 13278bd run 46323241799 job 141536304265 independently captured identical OSV pointer bytes with a changed validator, additional identical manifest read and 304 on the knowledge index. Monitor retained both route receipts and the original comparison gate. Exact selector native gate passed after requalification on current main and source merged f42a1d3. The failed receipts remain authoritative observations of the public validator variability."
     },
     {
       "id": "FOLLOWUP-MCP-CORE-EXACT-LIVE-PROXY-GATE",
@@ -3291,7 +3424,7 @@
         "A01"
       ],
       "status": "OPEN",
-      "evidence": "Exact pin draft MCP #78 95ba8c5b22928635c82e1d1ba4a2bd0105a97d47 matches accepted Core ecdc60ae and bundle content digest. 46320011984 verified actual bundle identity and OSV via proxy (five OSV and one registry CONNECT, known data), but failed full/compact candidate projection because the capped planner kept UNKNOWN with CANDIDATE_SEARCH_TRUNCATED. Evidence of source or fixture behavior regression is under independent review. Exact Core source A/B over identical synthetic package bytes and two immutable date layouts reproduced equal candidate sets in both revisions: cap 3 can cover 4/5 or 5/5 depending on date minima; cap 8 covers 5/5. #78 b2098f0 adds an explicit complete-search profile with the same positive assertions and explicit completeness. Product defaults unchanged. Native 3 targeted Core tests passed; exact new hosted qualification awaits. Cap 8 run 46321211970 proved complete search, proxy routes, OSV and bundle. It failed on real blocked/null target. Native Windows 3.14.3 exact Core old/new whole-planner A/B with identical synthetic packument and OSV found old 012ebb5 stays proposed while ecdc60a withdraws valid targets when a response cannot be retained (no-store, no-cache or Set-Cookie); cacheable control passes both. Production source for the exact live header remains UNKNOWN because prior hosted checks did not capture headers. Scope-bound planner facts fix in progress; storage and authority restrictions remain mandatory. Core #45 f979431 / 629b729 uses an owned per-plan metadata scope without reusing non-retainable entries. Exact archive ecdc60a failed prior synthetic CLI, then 79daa558 code tree passed CLI DRAFT_READY / PLANNING_ONLY / NOT_VERIFIED on the same frozen local input and passed 129 adjacent Windows Python 3.14.3 tests. Independent review confirmed four corrections and requested negative exact-response identity proof. Independent source reviewer accepted exact cd297b6 tree after all five follow-ups. Normal Core CI 46324350942 passed. Staged MCP 3cd004b includes exact Core pin and manifest, and its next real proxy failure 46324647053 changed to UNKNOWN_METADATA/registry-failed before OSV assessment. Bundle integrity and OSV preflight passed. Root of that later failure remains under investigation."
+      "evidence": "Exact pin draft MCP #78 95ba8c5b22928635c82e1d1ba4a2bd0105a97d47 matches accepted Core ecdc60ae and bundle content digest. 46320011984 verified actual bundle identity and OSV via proxy (five OSV and one registry CONNECT, known data), but failed full/compact candidate projection because the capped planner kept UNKNOWN with CANDIDATE_SEARCH_TRUNCATED. Evidence of source or fixture behavior regression is under independent review. Exact Core source A/B over identical synthetic package bytes and two immutable date layouts reproduced equal candidate sets in both revisions: cap 3 can cover 4/5 or 5/5 depending on date minima; cap 8 covers 5/5. #78 b2098f0 adds an explicit complete-search profile with the same positive assertions and explicit completeness. Product defaults unchanged. Native 3 targeted Core tests passed; exact new hosted qualification awaits. Cap 8 run 46321211970 proved complete search, proxy routes, OSV and bundle. It failed on real blocked/null target. Native Windows 3.14.3 exact Core old/new whole-planner A/B with identical synthetic packument and OSV found old 012ebb5 stays proposed while ecdc60a withdraws valid targets when a response cannot be retained (no-store, no-cache or Set-Cookie); cacheable control passes both. Production source for the exact live header remains UNKNOWN because prior hosted checks did not capture headers. Scope-bound planner facts fix in progress; storage and authority restrictions remain mandatory. Core #45 f979431 / 629b729 uses an owned per-plan metadata scope without reusing non-retainable entries. Exact archive ecdc60a failed prior synthetic CLI, then 79daa558 code tree passed CLI DRAFT_READY / PLANNING_ONLY / NOT_VERIFIED on the same frozen local input and passed 129 adjacent Windows Python 3.14.3 tests. Independent review confirmed four corrections and requested negative exact-response identity proof. Independent source reviewer accepted exact cd297b6 tree after all five follow-ups. Normal Core CI 46324350942 passed. Staged MCP 3cd004b includes exact Core pin and manifest, and its next real proxy failure 46324647053 changed to UNKNOWN_METADATA/registry-failed before OSV assessment. Bundle integrity and OSV preflight passed. Root of that later failure remains under investigation. Fresh exact hosted D1 installed Chalk failed on both Windows PS5.1 and Ubuntu with UNKNOWN_METADATA/TARGET_VERSION_METADATA_ABSENT (46324647019). The transport metadata issue was also reproduced on native Windows with real local TLS/CONNECT and actual Requests cookie adoption versus same-byte no-cookie controls. No fault attributed to unobserved hosted headers. A narrowly isolated anonymous planning request fix is in progress and required gates remain active."
     },
     {
       "id": "FOLLOWUP-O02-EXACT-VERSION-CACHE-ISOLATION",
