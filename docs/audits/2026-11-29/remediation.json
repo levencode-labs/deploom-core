@@ -1,5 +1,5 @@
 {
-  "checkpoint": "2026-11-29 22:32:36 UTC",
+  "checkpoint": "2026-11-29 22:48:39 UTC",
   "sources": {
     "DepLoom_Audit_2026-11-29.docx": "9524f35239197f8eb923f842d215bae9225aa00b6375b29d59394004a0fb0e38",
     "DepLoom_Reaudit_2026-11-29.xlsx": "6f2cf3ca4b7fdb018785fc704db2dd0976ae88169baa24b78259e7368654d1f2",
@@ -415,7 +415,7 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
       ],
       "implementation": "Draft npm #161: 20 fixed existing card IDs across React DOM, React Dropzone, Vitest coverage and Stylelint. 18 common application profiles; baseline, held-owner peer refusal and repair. No promotion until pinned lock replay, source receipts and signed edition. Six more scoped recipients on npm #162 at 375d7e25d24534f02be828e0a7bdc7075031c4ab (26 existing cards total). Qualifiers cover TypeScript/Next/Zod/Express/Prisma generated output and SQLite migration.",
-      "verification": "20 preselected peer transitions, 18 locked app profiles passed. All 20 held peer transitions failed with matching ERESOLVE. React Dropzone repair aligns React and React DOM; Vitest 4 needs explicit Vite 6.4.6 control vs Vite 7.3.8 separately failing. Independent review matched canonical records/inputs/manifest/locks, ZIP SHA256 098bd032dfa38b4d35aeaa383265882a1e9e3d30b437b161b5d2eaa8ac074c1e and execution JSON SHA256 f4f0deda263544b6280f8a4e24f95fa5de51b8bf78496e506e3ace49c2adbe25. Exact CI 46288738021; main 46289184461. Corpus PR #162 final head a30bcf5d05bb434df8c3c5caad89cdabd441b005 passed data and compatibility workflows 46290600319 and 46290600320. Exactly 20 annotations prepared. Live v2/v3 signatures still revision 67. Signed release with expiry and installed confirmation pending. Independent #162 review confirmed twenty corpus transitions and all 53 referenced fixture blobs. Automatic cache-pages signer follows merge. Kept in draft for coordinated freshness/installed qualification. Full generator --check on 1,530 source records and 14 native Windows coverage tests passed; signed-cache test fixture corrected its Windows-only separator mismatch. Raw v2 prepared SHA256 f03e011e9d6ba4bd2c0bc67edd4bb4e18a630892c9cc314a0e9a77f64ccf525a; v3 64e8f4a76a95e9335f291b98a78abe6bb38244c6614556fecb395dd45769f202. Draft only. Combined #176 includes the 26 refreshed existing records plus 2 independently verified candidate cards. Local Windows coverage generator and all 14 corpus tests passed with 1532 records, 697 packages and 1521 exact transitions. Exact installed signature staging pending.",
+      "verification": "20 preselected peer transitions, 18 locked app profiles passed. All 20 held peer transitions failed with matching ERESOLVE. React Dropzone repair aligns React and React DOM; Vitest 4 needs explicit Vite 6.4.6 control vs Vite 7.3.8 separately failing. Independent review matched canonical records/inputs/manifest/locks, ZIP SHA256 098bd032dfa38b4d35aeaa383265882a1e9e3d30b437b161b5d2eaa8ac074c1e and execution JSON SHA256 f4f0deda263544b6280f8a4e24f95fa5de51b8bf78496e506e3ace49c2adbe25. Exact CI 46288738021; main 46289184461. Corpus PR #162 final head a30bcf5d05bb434df8c3c5caad89cdabd441b005 passed data and compatibility workflows 46290600319 and 46290600320. Exactly 20 annotations prepared. Live v2/v3 signatures still revision 67. Signed release with expiry and installed confirmation pending. Independent #162 review confirmed twenty corpus transitions and all 53 referenced fixture blobs. Automatic cache-pages signer follows merge. Kept in draft for coordinated freshness/installed qualification. Full generator --check on 1,530 source records and 14 native Windows coverage tests passed; signed-cache test fixture corrected its Windows-only separator mismatch. Raw v2 prepared SHA256 f03e011e9d6ba4bd2c0bc67edd4bb4e18a630892c9cc314a0e9a77f64ccf525a; v3 64e8f4a76a95e9335f291b98a78abe6bb38244c6614556fecb395dd45769f202. Draft only. Combined #176 includes the 26 refreshed existing records plus 2 independently verified candidate cards. Local Windows coverage generator and all 14 corpus tests passed with 1532 records, 697 packages and 1521 exact transitions. Exact installed signature staging pending. Combined exact draft #176 606039b signed installation test 46318207789 passed. Separate Windows public warm check 46318207597 failed at ci/probe_public_cache.py:31 and remains under diagnosis.",
       "merge": "Fixture evidence merged npm 720b0cd1d811b86fc57bb5ce30062844f02b8558; corpus PR #162 pending",
       "publication": null,
       "installed": null,
@@ -441,7 +441,7 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/.github/workflows/stage-b-practical.yml"
       ],
       "implementation": "Signed freshness producer npm #163 and MCP reader #67 under qualification.",
-      "verification": "Reader #67 at 2a86f543 fixed expiry outranking missing shards and retained digest continuity. Independent review exposed fresh signed v3 missing shard falling back to timeless v2 and emitting an unopenable pin; repair in progress. Producer #163 at 4f6c404e verifies the candidate statement/signature, dates and indexes after upload. No production signing. Reproduced fresh bounded damage on 2a86f543, confirmed fixed on 39644f39 in single, batch, and pinned details with missing bytes, corruption and missing table. Exact expiry takes precedence; repair restores prior valid pin. All 94 focused native tests passed. Exact PR CI 46295312302 and 46295312211 passed; publisher and production readback outstanding. Isolated draft qualification (new MCP source 5a75b4c/Core 012ebb5 built and hash-installed separately from published strict 0.2.33) uses only ephemeral fixture key and file mirror. Initial 46314641574 failed because old v2 test mirror treated the signed-sidecar absence as an unexpected path instead of explicit not found. Corrected test; latest 4c9fe06 candidate qualification pending. Protected production deployment remains pending. CI 46315278303 on staged, hash-installed 0.2.35/Core012ebb5 and published old wheel 0.2.33 verified complete v2/v3 records, both lifetime boundary checks, rejected altered and missing signature, read old and new v2 successfully. Exact security recheck 46315993451 passed after retaining the existing file+rule+sha process exception. Live original v2/v3 Pages remain revision 67/1530 and actual installed preview refreshed both in a dedicated fixture.",
+      "verification": "Reader #67 at 2a86f543 fixed expiry outranking missing shards and retained digest continuity. Independent review exposed fresh signed v3 missing shard falling back to timeless v2 and emitting an unopenable pin; repair in progress. Producer #163 at 4f6c404e verifies the candidate statement/signature, dates and indexes after upload. No production signing. Reproduced fresh bounded damage on 2a86f543, confirmed fixed on 39644f39 in single, batch, and pinned details with missing bytes, corruption and missing table. Exact expiry takes precedence; repair restores prior valid pin. All 94 focused native tests passed. Exact PR CI 46295312302 and 46295312211 passed; publisher and production readback outstanding. Isolated draft qualification (new MCP source 5a75b4c/Core 012ebb5 built and hash-installed separately from published strict 0.2.33) uses only ephemeral fixture key and file mirror. Initial 46314641574 failed because old v2 test mirror treated the signed-sidecar absence as an unexpected path instead of explicit not found. Corrected test; latest 4c9fe06 candidate qualification pending. Protected production deployment remains pending. CI 46315278303 on staged, hash-installed 0.2.35/Core012ebb5 and published old wheel 0.2.33 verified complete v2/v3 records, both lifetime boundary checks, rejected altered and missing signature, read old and new v2 successfully. Exact security recheck 46315993451 passed after retaining the existing file+rule+sha process exception. Live original v2/v3 Pages remain revision 67/1530 and actual installed preview refreshed both in a dedicated fixture. Combined exact draft #176 606039b signed installation test 46318207789 passed. Official protected production publish remains pending.",
       "merge": "MCP reader merged at 8768147ae763e142e6b3105d6f1d39ebbb7f49aa. Producer #163 remains draft.",
       "publication": null,
       "installed": null,
@@ -513,12 +513,16 @@
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/installed_diagnostics.py",
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/docs/GOAL_EXECUTION_SUPPORT.md"
       ],
-      "implementation": null,
-      "verification": "Native Windows OpenCode 2.2.5 connected to the installed MCP and discovered deploom-upgrade. CLI installer emitted legacy config; draft #68 adds current v2 config and explicit legacy option, 19 targeted tests with 1 platform skip. End-to-end agent recommendation and project validation remain outstanding. Codex CLI 0.165.0 present. Claude native component unavailable on this host.",
+      "implementation": "Preserved Stage C installed configuration and compact phase/retry/missing-evidence diagnostic entry points. Merged MCP #68 OpenCode v2 configuration and explicit legacy mode; verified isolated native discovery through real Codex and OpenCode CLI versions.",
+      "verification": "Native Windows OpenCode 2.2.5 connected to the installed MCP and discovered deploom-upgrade. CLI installer emitted legacy config; draft #68 adds current v2 config and explicit legacy option, 19 targeted tests with 1 platform skip. End-to-end agent recommendation and project validation remain outstanding. Codex CLI 0.165.0 present. Claude native component unavailable on this host. Native Codex mcp list found the staged installed stdio and two scoped diagnostic/knowledge tools. Official OpenCode v2 CLI mcp add in a disposable profile followed by CLI readback reported deploom connected. Both native clients verified the 14 project Skill files. Real model-assisted post-tool app checks remain pending; Claude Code 2.1.241 npm shim has no usable native executable in this environment.",
       "merge": "OpenCode v2 configuration merged at a08182394b76d0b30f4adb2ff5a1b54a892210a9. Full live user-path qualification still outstanding.",
       "publication": null,
-      "installed": null,
-      "profiles": [],
+      "installed": "Staged MCP 0.2.35 on Windows Python 3.14.3; official signed live knowledge v2/v3 revision 67, 1530 records each, installed in an isolated cache-only profile.",
+      "profiles": [
+        "Native Windows x64 Codex 0.165.0",
+        "Native Windows x64 OpenCode 2.2.5",
+        "Native Windows x64 Claude Code 2.1.241 launcher unavailable"
+      ],
       "changeEvidence": [
         "https://github.com/levencode-labs/deploom-mcp/pull/68"
       ]
@@ -619,7 +623,7 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/.github/workflows/publish-npm.yml"
       ],
       "implementation": "Draft npm #170 builds a thin selector and four native companion packages from fixed, independently qualified offline archives. The standalone packages remain intact. Cold cache-only POSIX bootstrap refuses if no prepared runtime exists. Platform identity and installed launcher/readback validated.",
-      "verification": "Earlier offline source exact 46307446005 and conventional npm exec exact 46311344414 green for all four native OS/arch profiles. Loopback npm registry shows selector plus only the selected companion TGZ, two registry tarballs, SRI and installed MCP/Core binding; no monitored traffic beyond isolated registry. Recomputed all artifact ZIP hashes. Three paired cold/warm samples per host. Main refresh 1def6244 native run 46314457299 in progress. Public registry selector publishing still pending. Independent review accepted four intended staged profiles. Separate Windows archive test 46314457338 failed because the warm client received changed public data; reason for bytes changing not established. No check excluded; exact updated native full 2063292 queued/running.",
+      "verification": "Earlier offline source exact 46307446005 and conventional npm exec exact 46311344414 green for all four native OS/arch profiles. Loopback npm registry shows selector plus only the selected companion TGZ, two registry tarballs, SRI and installed MCP/Core binding; no monitored traffic beyond isolated registry. Recomputed all artifact ZIP hashes. Three paired cold/warm samples per host. Main refresh 1def6244 native run 46314457299 in progress. Public registry selector publishing still pending. Independent review accepted four intended staged profiles. Separate Windows archive test 46314457338 failed because the warm client received changed public data; reason for bytes changing not established. No check excluded; exact updated native full 2063292 queued/running. Exact candidate 2063292 passed all four selector lanes CI 46317633926 and broad Windows archive CI 46317633813. Earlier same warm data assertion failures remain unresolved and automatic review blocked the requested merge; no bypass or enforcement change.",
       "merge": null,
       "publication": null,
       "installed": "Staged 0.2.32 selector/companion and equivalent standalone archives across all four OS/arch pairs.",
@@ -754,9 +758,9 @@
       ],
       "implementation": "Host-only installed native-manager profile for pnpm 10.24.0 isolated virtual store and Yarn 4.12.0 CommonJS PnP, exact manager/caches/node/source, frozen install, runtime checks, receipt-governed copy and exact preimage recovery.",
       "verification": "Prior four native attempts passed, then review found missing guarded markers in descendants of actual pnpm. e6b3b4f records trusted manager child calls even if their output is suppressed; approved app checks still have no write or child-process permission. Local 5/5 native tests cover atomic no-replace, special package export/peer, held SRI, case-folded config, and silent descendant denial. Exact native matrix is running. System-level network isolation remains distinct. Independent review of final pinned manager status channel confirms suppressed stdout child is counted, app cannot write observations. Native profiles 46317172372 four of four on exact aabf86b; generic required gates pending.",
-      "merge": null,
+      "merge": "13df1e7d88cda784f61e2cf78cf2d1cb91212392",
       "publication": null,
-      "installed": null,
+      "installed": "Exact aabf86b staged native profiles CI 46317172372 (14 supervised operations, all success). Public bundle delivery remains pending.",
       "profiles": [
         "Native Windows x64",
         "Ubuntu 22.04 x64",
@@ -835,13 +839,23 @@
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/docs/STAGE_C_INSTALLED_STATE.md",
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/docs/INSTALLED_STATE.md"
       ],
-      "implementation": null,
-      "verification": null,
-      "merge": null,
+      "implementation": "Retained Stage C, get_installed_state, CLI diagnose and the Skill installer on the candidate source. D05 qualifies the existing launcher. MCP #68 updates OpenCode configuration for native v2 with an explicit legacy option.",
+      "verification": "Windows Python 3.14.3 staged MCP 0.2.35 and Core ce9c958 installed from retained candidate bytes. The get_installed_state tool reported runtime and bundle diagnostics. Scoped project installers verified 14 identical Skill files for Codex and OpenCode. Both live CLI processes registered the exact staged stdio server. Source qualification and staged package diagnostics apply to these candidates only.",
+      "merge": "OpenCode v2 configuration merged at a08182394b76d0b30f4adb2ff5a1b54a892210a9. Full live user-path qualification still outstanding.",
       "publication": null,
-      "installed": null,
-      "profiles": [],
-      "changeEvidence": []
+      "installed": "Staged native Windows Python 3.14.3; ordinary new public installation remains pending.",
+      "profiles": [
+        "Windows x64 Python 3.14.3",
+        "Codex CLI 0.165.0",
+        "OpenCode 2.2.5"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/pull/68",
+        "https://github.com/levencode-labs/deploom-npm/pull/164",
+        "https://github.com/levencode-labs/deploom-npm/pull/165",
+        "https://github.com/levencode-labs/deploom-npm/actions/runs/46299251820",
+        "https://github.com/levencode-labs/deploom-core/blob/b563caba4f3e17e580ac080807d04bcd7b46a6a5/docs/audits/2026-11-29/native-windows-signed-recovery.json"
+      ]
     },
     {
       "id": "R02",
@@ -878,13 +892,35 @@
         "mcp/native-audit-privacy-published.json",
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/host_evidence_policy.py"
       ],
-      "implementation": null,
-      "verification": null,
-      "merge": null,
+      "implementation": "Bilingual operation and verification tables integrated in Core #33, MCP #61 and npm #160. Native audit routing, signed cached launcher and matching scope contracts exercised through D01/N01, D05 and A01.",
+      "verification": "Installed controlled cache-only and disabled paths recorded zero proxy attempts. Native Windows offline install also qualified using a network-none container. Mirror-only uses configured permitted addresses. Public routes refused synthetic restricted names. Table distinguishes cache/mirror request policy from Node API enforcement and OS network isolation.",
+      "merge": "Core 2c5008934d8f3910c2a5119fbaa346b2a138feb3; MCP de54632efde2d568160f50f0d94078883d387a8d; npm f347055ce49c8a1adf591880655f3e7aba3a37f2",
       "publication": null,
-      "installed": null,
-      "profiles": [],
-      "changeEvidence": []
+      "installed": "STAGED CLI 0.2.32 archive; public CLI 0.2.31 fails the exact cache-only contract. Windows populated-database recovery passed Node 24.18.0/npm 11.16.0. Final published bytes pending.",
+      "profiles": [
+        "Windows Python 3.13.17, Node 24.18.0, npm 11.16.0",
+        "win32-x64",
+        "linux-arm64",
+        "linux-x64",
+        "darwin-arm64"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-npm/pull/160",
+        "https://github.com/levencode-labs/deploom-core/pull/33",
+        "https://github.com/levencode-labs/deploom-mcp/pull/61",
+        "https://github.com/levencode-labs/deploom-core/pull/29",
+        "https://github.com/levencode-labs/deploom-mcp/pull/56",
+        "https://github.com/levencode-labs/deploom-npm/pull/164",
+        "https://github.com/levencode-labs/deploom-npm/pull/165",
+        "https://github.com/levencode-labs/deploom-npm/actions/runs/46299251820",
+        "https://github.com/levencode-labs/deploom-core/blob/b563caba4f3e17e580ac080807d04bcd7b46a6a5/docs/audits/2026-11-29/native-windows-signed-recovery.json",
+        "https://github.com/levencode-labs/deploom-core/pull/41",
+        "https://github.com/levencode-labs/deploom-core/pull/31",
+        "https://github.com/levencode-labs/deploom-core/pull/38",
+        "https://github.com/levencode-labs/deploom-mcp/pull/76",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46310576304",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46315168525"
+      ]
     },
     {
       "id": "R04",
@@ -898,15 +934,18 @@
         "mcp/main-inspection.json",
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/shared_records_v2.py"
       ],
-      "implementation": null,
-      "verification": "Reader #67 at 2a86f543 fixed expiry outranking missing shards and retained digest continuity. Independent review exposed fresh signed v3 missing shard falling back to timeless v2 and emitting an unopenable pin; repair in progress. Producer #163 at 4f6c404e verifies the candidate statement/signature, dates and indexes after upload. No production signing. Reproduced fresh bounded damage on 2a86f543, confirmed fixed on 39644f39 in single, batch, and pinned details with missing bytes, corruption and missing table. Exact expiry takes precedence; repair restores prior valid pin. All 94 focused native tests passed. Exact PR CI 46295312302 and 46295312211 passed; publisher and production readback outstanding.",
-      "merge": null,
+      "implementation": "MCP reader #67 and staged producer npm #163/#176 verify canonical signed issuedAt/expiresAt, exact signed index identity and validity for both editions. Old valid signed caches report NOT_TIME_BOUNDED. Expired known records stay stale with explicit status; corruption/absence fails closed without silently downgrading a fresh pinned edition.",
+      "verification": "Reader #67 at 2a86f543 fixed expiry outranking missing shards and retained digest continuity. Independent review exposed fresh signed v3 missing shard falling back to timeless v2 and emitting an unopenable pin; repair in progress. Producer #163 at 4f6c404e verifies the candidate statement/signature, dates and indexes after upload. No production signing. Reproduced fresh bounded damage on 2a86f543, confirmed fixed on 39644f39 in single, batch, and pinned details with missing bytes, corruption and missing table. Exact expiry takes precedence; repair restores prior valid pin. All 94 focused native tests passed. Exact PR CI 46295312302 and 46295312211 passed; publisher and production readback outstanding. Isolated draft qualification (new MCP source 5a75b4c/Core 012ebb5 built and hash-installed separately from published strict 0.2.33) uses only ephemeral fixture key and file mirror. Initial 46314641574 failed because old v2 test mirror treated the signed-sidecar absence as an unexpected path instead of explicit not found. Corrected test; latest 4c9fe06 candidate qualification pending. Protected production deployment remains pending. CI 46315278303 on staged, hash-installed 0.2.35/Core012ebb5 and published old wheel 0.2.33 verified complete v2/v3 records, both lifetime boundary checks, rejected altered and missing signature, read old and new v2 successfully. Exact security recheck 46315993451 passed after retaining the existing file+rule+sha process exception. Live original v2/v3 Pages remain revision 67/1530 and actual installed preview refreshed both in a dedicated fixture.",
+      "merge": "MCP reader merged at 8768147ae763e142e6b3105d6f1d39ebbb7f49aa. Producer #163 remains draft.",
       "publication": null,
       "installed": null,
       "profiles": [],
       "changeEvidence": [
         "https://github.com/levencode-labs/deploom-mcp/pull/67",
-        "https://github.com/levencode-labs/deploom-npm/pull/163"
+        "https://github.com/levencode-labs/deploom-npm/pull/163",
+        "https://github.com/levencode-labs/deploom-npm/actions/runs/46315278303",
+        "https://github.com/levencode-labs/deploom-npm/actions/runs/46315993451",
+        "https://github.com/levencode-labs/deploom-npm/pull/176"
       ]
     },
     {
@@ -921,13 +960,26 @@
         "core/P01-P06-published-parity.json",
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/docs/GOAL_EXECUTION_SUPPORT.md"
       ],
-      "implementation": null,
-      "verification": null,
-      "merge": null,
+      "implementation": "Core/MCP/npm user guides retain distinct plan, candidate, runtime, historical and client reports. Campaign, intermediate path and advisory strategy workflows use checkpoint input identities and strict per-stage acceptance before recording current evidence.",
+      "verification": "Native frozen npm scenario ran full declared app checks for two accepted stages; held-owner and invalid intermediate states refused. Recovery restored only verified owned preimages and retained operator edits; deliberate app exit 17 stayed failed. A signed donor or historical record cannot establish current local verification, and recovery makes no promise for arbitrary package-script side effects.",
+      "merge": "Core 2c5008934d8f3910c2a5119fbaa346b2a138feb3; MCP de54632efde2d568160f50f0d94078883d387a8d; npm f347055ce49c8a1adf591880655f3e7aba3a37f2; campaign 87a749851f15ec6975e4ba3431de02b6c0f1f331; path MCP 0d935f502314f93ea44ef0869a389d717531f8e5; Core 012ebb579eeaa7d40de340f8ec3d99f4310b0a21; advisory MCP 4c06068262beb5235920b445155c0d1bd68d21eb",
       "publication": null,
-      "installed": null,
-      "profiles": [],
-      "changeEvidence": []
+      "installed": "Exact staged MCP wheels for the native P01–P03 npm fixtures; ordinary public release pending.",
+      "profiles": [
+        "Windows x64 Node 24.18.0 npm 11.16.0",
+        "Ubuntu 22.04 x64 Node 24.18.0 npm 11.16.0"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-npm/pull/160",
+        "https://github.com/levencode-labs/deploom-core/pull/33",
+        "https://github.com/levencode-labs/deploom-mcp/pull/61",
+        "https://github.com/levencode-labs/deploom-mcp/pull/70",
+        "https://github.com/levencode-labs/deploom-mcp/pull/72",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46309274252",
+        "https://github.com/levencode-labs/deploom-mcp/pull/75",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46312102596",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46313196766"
+      ]
     },
     {
       "id": "R06",
@@ -942,16 +994,23 @@
         "original/mcp-audit/"
       ],
       "implementation": "Digest-only out-of-project identity diagnosis in Core #30/MCP #58. Original failed receipt remains missing.",
-      "verification": null,
+      "verification": "New native recurrence on exact historical runner image windows-2025-vs2026 / 20261123.321.1 in job 141442711368. Installed runtime finished strict-frozen-install (exit 0, descendantsRemaining 0). Subsequent source continuity guard refused, with watcher-hit, watcher-event-strong-revalidation and watcher armed recorded. No data establishing overflow. Original job 141286776774 has no retained failed receipt; historical causality remains UNKNOWN. Replays on the corrected diagnostic head passed eight separate native Windows installs in run 46296839031; these are additional observations, not proof of the historical subcause. Dedicated Core retention reasons merged at 1a31e5b32cf6ca4cf7fd90a0e781557e8cadaedc. Later receipts kept distinct from the original. Local comparison invalid preflight outcomes are separately retained from the registered series.",
       "merge": "Diagnostic supplements only: Core 4be444b200174127c8d67dd1bcdd3452eda134dd; MCP 44a2eb64fca7df6337ac9928691d6e23a21beefc",
       "publication": null,
       "installed": null,
-      "profiles": [],
+      "profiles": [
+        "Original Windows Server 2025, windows-2025-vs2026 20261123.321.1, Node 24.18.0/npm 11.16.0; native Windows source tests"
+      ],
       "changeEvidence": [
         "https://github.com/levencode-labs/deploom-core/pull/30",
         "https://github.com/levencode-labs/deploom-mcp/pull/58",
         "https://github.com/levencode-labs/deploom-mcp/issues/53",
-        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46243956429/job/141286776774"
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46243956429/job/141286776774",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46293672720/job/141442711368",
+        "https://github.com/levencode-labs/deploom-core/commit/477c82d06270b8fb1c85a0f871c4d85e8b64379a",
+        "https://github.com/levencode-labs/deploom-core/pull/36",
+        "https://github.com/levencode-labs/deploom-mcp/pull/68",
+        "https://github.com/levencode-labs/deploom-mcp/pull/66"
       ]
     },
     {
@@ -1012,13 +1071,21 @@
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/workspace_migration_card.py",
         "playground/receipts/section6-families.json"
       ],
-      "implementation": null,
-      "verification": null,
-      "merge": null,
+      "implementation": "MCP #63/#65 use typed import, member, config, module and peer selectors with exact preimage hashes, overlap refusal and explicit stale/invalid contexts. Related packages use Core #42/MCP #72 pinned multi-step receipts where intermediate app checks justify the next step.",
+      "verification": "10 typed recipes have frozen baseline, exact failure, repair and unchanged complete app checks. CJS alias/mutation/shadow negative controls plus stale and conflicting edits refuse application. The existing ESLint recipe retains DONOR_ONLY/RECIPIENT_PROBE_REQUIRED. Native npm path exercised two accepted transitions and refused the invalid intermediate plan.",
+      "merge": "CJS 861471b13191982cb50d778e04a01cda4dbda287; recipes a72f5c0d98e7f46e6ec49686c2e80d27a04606f2; MCP 0d935f502314f93ea44ef0869a389d717531f8e5; Core 012ebb579eeaa7d40de340f8ec3d99f4310b0a21",
       "publication": null,
       "installed": null,
-      "profiles": [],
-      "changeEvidence": []
+      "profiles": [
+        "npm Windows x64",
+        "npm Linux x64"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/pull/63",
+        "https://github.com/levencode-labs/deploom-mcp/pull/65",
+        "https://github.com/levencode-labs/deploom-mcp/pull/72",
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46309274252"
+      ]
     },
     {
       "id": "R10",
@@ -1032,13 +1099,26 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v2/records.json",
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/knowledge/v3/evidence-scopes.json"
       ],
-      "implementation": null,
-      "verification": null,
-      "merge": null,
+      "implementation": "MCP #63 adds CJS binding/reassignment controls. npm #161 qualifies coupled React/React DOM and held Dropzone peers; #166 verifies SSR and hydration using actual Chromium. Candidate corpus #176 carries scoped React evidence; independent fixtures retain their original checks.",
+      "verification": "Frozen React peer controls preserved held ERESOLVE and repaired React plus React DOM in the declared versions. CJS namespace aliases, shadowing and mutation invalidate unproven matches. Actual Next SSR/hydration native Windows and Linux used Chromium 143.0.7499.4 with same before/after application checks. Scoped claims apply to fixture recipients.",
+      "merge": "CJS 861471b13191982cb50d778e04a01cda4dbda287; recipes a72f5c0d98e7f46e6ec49686c2e80d27a04606f2; browser fixture a31db53634ab15803811414124d1f5f33dfa64dc",
       "publication": null,
       "installed": null,
-      "profiles": [],
-      "changeEvidence": []
+      "profiles": [
+        "Windows x64",
+        "Ubuntu x64",
+        "Chromium 143.0.7499.4",
+        "npm 11.16.0"
+      ],
+      "changeEvidence": [
+        "https://github.com/levencode-labs/deploom-mcp/pull/63",
+        "https://github.com/levencode-labs/deploom-mcp/pull/65",
+        "https://github.com/levencode-labs/deploom-npm/pull/161",
+        "https://github.com/levencode-labs/deploom-npm/pull/162",
+        "https://github.com/levencode-labs/deploom-npm/pull/176",
+        "https://github.com/levencode-labs/deploom-npm/pull/166",
+        "https://github.com/levencode-labs/deploom-core/blob/d9fa49c4024de2eacaeb56ea04a5c92786f57e91/docs/audits/2026-11-29/typescript-next-recipient-receipts.json"
+      ]
     },
     {
       "id": "R11",
@@ -2344,28 +2424,28 @@
       "repo": "mcp",
       "num": 73,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/73",
-      "head": "1004b7ef421f88cd86a89281fa338b7c8e6067f8",
+      "head": "a0193fb176f8a157704f56909891521056e618a9",
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317188208",
-          "name": "Typed recipe recipient fixtures",
-          "status": "queued"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317188199",
-          "name": "ci",
-          "status": "queued"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317188195",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46319326293",
           "name": "proxy-osv-live",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317188384",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46319326360",
+          "name": "ci",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46319326276",
+          "name": "Typed recipe recipient fixtures",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46319326272",
           "name": "audit-native",
-          "status": "queued"
+          "status": "success"
         }
       ]
     },
@@ -2373,23 +2453,28 @@
       "repo": "mcp",
       "num": 74,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/74",
-      "head": "d6e9f5bf06902a8e4d73a56684109b573069ffb8",
+      "head": "cc768fe8c0b4a2c6a179e9f3bb00313c73db8b5b",
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317154340",
-          "name": "ci",
-          "status": "queued"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317154265",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46319639892",
           "name": "proxy-osv-live",
           "status": "success"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317154219",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46319639961",
+          "name": "Native manager workspace profiles",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46319639908",
+          "name": "ci",
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46319639899",
           "name": "audit-native",
-          "status": "success"
+          "status": "in_progress"
         }
       ]
     },
@@ -2435,21 +2520,6 @@
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46317633886",
-          "name": "Stage A installed release qualification",
-          "status": "skipped"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46317633813",
-          "name": "Test the Windows npm archive",
-          "status": "in_progress"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46317633844",
-          "name": "Test native Linux and macOS npm archives",
-          "status": "success"
-        },
-        {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46317633862",
           "name": "Scan release sources",
           "status": "success"
@@ -2462,7 +2532,22 @@
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46317633926",
           "name": "Thin offline platform selector",
-          "status": "in_progress"
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46317633813",
+          "name": "Test the Windows npm archive",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46317633886",
+          "name": "Stage A installed release qualification",
+          "status": "skipped"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46317633844",
+          "name": "Test native Linux and macOS npm archives",
+          "status": "success"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46317628711",
@@ -2539,7 +2624,7 @@
       "num": 77,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/77",
       "head": "aabf86bfd4d87871faae1a19c41f68fec6b000ef",
-      "merged": null,
+      "merged": "13df1e7d88cda784f61e2cf78cf2d1cb91212392",
       "ci": [
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317172371",
@@ -2554,12 +2639,12 @@
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317172400",
           "name": "audit-native",
-          "status": "queued"
+          "status": "success"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46317172482",
           "name": "ci",
-          "status": "in_progress"
+          "status": "success"
         }
       ]
     },
@@ -2752,42 +2837,42 @@
           "status": "skipped"
         },
         {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46318207727",
+          "name": "Public data checks",
+          "status": "success"
+        },
+        {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46318207789",
           "name": "Installed signed knowledge freshness candidate",
-          "status": "queued"
+          "status": "success"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46318207663",
           "name": "Scan release sources",
-          "status": "queued"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46318207727",
-          "name": "Public data checks",
-          "status": "queued"
+          "status": "success"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46318207594",
           "name": "Verify immutable Stage A release readback",
-          "status": "queued"
+          "status": "success"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46318207597",
           "name": "Test the Windows npm archive",
-          "status": "queued"
+          "status": "failure"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46318201848",
           "name": "Public data checks",
-          "status": "queued"
+          "status": "success"
         }
       ]
     }
   ],
   "nextActions": [
-    "Retain historical #53 UNKNOWN. Complete exact staged signed launcher and installed client qualification; coordinate source, tag and published registry chain only after GO.",
-    "Complete approved staged knowledge reader/writer, recipient and family qualifications, and authenticated published readback.",
-    "Finish native and independent review for the remaining products, R17 family qualification and all preregistered local model attempts. Qualify and deliver the exact public release, then transfer the accepted pins to the corporate GitLab npm and knowledge edition."
+    "Recover the original #53 failed native receipt or leave the historical cause unclassified and keep corrective release NO_GO. Retain later native recurrence and replays independently.",
+    "Reconcile intermittent Windows warm read with a diagnostic-only receipt and qualify the exact once-merged candidate without relaxing the gate. Finish hosted exact MCP feature and Core-pin checks.",
+    "Finish the fixed 24-attempt model A/B and isolated real-client checks. Live signed knowledge publication follows a compatible accepted public reader, then ordinary install and later corporate transfer."
   ],
   "enforcementControls": {
     "core": {
@@ -2985,8 +3070,8 @@
       "rows": [
         "P04"
       ],
-      "status": "OPEN",
-      "evidence": "Original source publication, SRI, optional peer and case findings fixed; child observation marker issue fixed locally in e6b3b4f, latest native exact CI pending."
+      "status": "MERGED",
+      "evidence": "Source acceptance on exact aabf86b passed all four native Windows/Linux manager+OS lanes (46317172372), adjacent material CI and proxy. Integrated MCP 13df1e7d88cda784f61e2cf78cf2d1cb91212392. Ordinary public installer delivery remains pending."
     },
     {
       "id": "FOLLOWUP-O02-REGISTRY-PREFETCH-CONTEXT",
@@ -2999,7 +3084,7 @@
     {
       "id": "FOLLOWUP-P06-CATALOG-BOUNDARIES",
       "status": "OPEN",
-      "evidence": "Sealed checkpoint input, exclusive cap and full cohort fixed in a12abe5. Added report ranking expiry recheck; exact 4e826e0 CI pending."
+      "evidence": "Sealed checkpoint, exclusive cap, exact full cohort and expiry recheck fixed. Integrated with P04 in draft #74 cc768fe; all 32 combined registry-independent native Windows tests passed. The junction negative control required native runner because the desktop sandbox denied junction setup."
     },
     {
       "id": "FOLLOWUP-A01-STRICT-PRIVATE-ADMISSION",
@@ -3010,6 +3095,15 @@
       "id": "FOLLOWUP-O03-PARTIAL-OUTPUT-CAP",
       "status": "OPEN",
       "evidence": "Partial syntax-parse reply can exceed stdout cap even when the complete ordered scan fits. Corrected with bounded complete fallback; 25 native tests and independent controls passed, exact integrated CI pending."
+    },
+    {
+      "id": "FOLLOWUP-NPM-WINDOWS-PUBLIC-WARM-INTERMITTENT",
+      "rows": [
+        "O04",
+        "K02"
+      ],
+      "status": "OPEN",
+      "evidence": "The exact same installed Windows warm-cache line failed three runs: #170 46312864806 and 46314457338, #176 46318207597. #170 46316328781 and exact 2063292 run 46317633813 passed. Historical Actions logs only printed the generic condition and stored no failed tuple. Direct public conditional GET at 22:43 UTC returned HTTP 304/no body with the same OSV tag observed in the last passing Windows run. No intervening npm Pages publish shown. Automatic review rejected merging #170 before reconciling these observations. Diagnostic-only bounded receipt is being added without changing the gate."
     }
   ],
   "candidates": {
@@ -3102,6 +3196,15 @@
       "liveRevision": 67,
       "count": 1530,
       "v3IndexSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972"
+    },
+    "exactCoreMcpIntegration": {
+      "core": "ecdc60ae3bea362ef8c13b3d71eb90ca77e58883",
+      "version": "0.1.23",
+      "coreContentSha256": "c9c8ae639ccdfa1c921f12c81ba57469ae988332d953da1611261470e8a6f802",
+      "mcpVersion": "0.2.35",
+      "base": "13df1e7d88cda784f61e2cf78cf2d1cb91212392",
+      "status": "LOCAL_PIN_MANIFEST_MATCHED",
+      "tag": null
     }
   },
   "corporateHandoff": {
