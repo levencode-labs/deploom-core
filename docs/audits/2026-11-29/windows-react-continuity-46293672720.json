@@ -1,0 +1,65 @@
+{
+  "repository": "levencode-labs/deploom-mcp",
+  "source": "eb577f3e39cb1a20e6f7b86c219de925cd3e1b4f",
+  "job": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46293672720/job/141442711368",
+  "runnerImage": "windows-2025-vs2026 / 20261123.321.1",
+  "artifactId": 15323202257,
+  "artifactSha256": "2441f2f7fc074ff5437092e559bef0697f5788f1f8ec210a49c6dd481f7af3b7",
+  "sourceReceipt": {
+    "status": "WORKSPACE_VERIFICATION_UNPROVEN",
+    "error": "CURRENT_WORKSPACE_INPUT_CHANGED",
+    "operations": [
+      {
+        "operation": "strict-frozen-install",
+        "commandIndex": null,
+        "argvDigest": "5fc578a8c553b2a0738a311eb35ee3c5acef9d471d16c0c72c453eb3a0016667",
+        "elapsedStartMs": 531,
+        "durationMs": 766,
+        "returnCode": 0,
+        "supervision": "guaranteed-tree",
+        "descendantsRemaining": 0,
+        "timedOut": false,
+        "cancelled": false
+      }
+    ],
+    "verificationAttemptId": "a427fe0b0d1e48fb95d2b7256aeb0a62",
+    "verificationAdmissionSha256": "1364a4e2662cbd2fad9d8f23b4cb1ef8d6261ce0e31bc369eed932a81ac61777"
+  },
+  "diagnosticReceipt": {
+    "schemaVersion": 1,
+    "authority": "DIAGNOSTIC_ONLY",
+    "events": [
+      {
+        "event": "filesystem.watcher.armed",
+        "backend": "ReadDirectoryChangesW-overlapped",
+        "outcome": "passed",
+        "bufferBytes": 65536
+      },
+      {
+        "event": "filesystem.watcher.armed",
+        "backend": "ReadDirectoryChangesW-overlapped",
+        "outcome": "passed",
+        "bufferBytes": 65536
+      },
+      {
+        "event": "source.snapshot.live-continuity",
+        "outcome": "watcher-hit"
+      },
+      {
+        "event": "source.snapshot.live-continuity",
+        "outcome": "watcher-event-strong-revalidation"
+      },
+      {
+        "event": "filesystem.watcher.armed",
+        "backend": "ReadDirectoryChangesW-overlapped",
+        "outcome": "passed",
+        "bufferBytes": 65536
+      },
+      {
+        "event": "workspace.input-rejected",
+        "failureReason": "SOURCE_CONTINUITY"
+      }
+    ]
+  },
+  "relationshipToHistoricalIssue": "Same installed workspace scenario and Windows image. Retention subcause, original failure cause and release GO remain open."
+}
