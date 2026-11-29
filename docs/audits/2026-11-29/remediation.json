@@ -1,5 +1,5 @@
 {
-  "checkpoint": "2026-11-29 23:36:15 UTC",
+  "checkpoint": "2026-11-29 23:43:57 UTC",
   "sources": {
     "DepLoom_Audit_2026-11-29.docx": "9524f35239197f8eb923f842d215bae9225aa00b6375b29d59394004a0fb0e38",
     "DepLoom_Reaudit_2026-11-29.xlsx": "6f2cf3ca4b7fdb018785fc704db2dd0976ae88169baa24b78259e7368654d1f2",
@@ -441,7 +441,7 @@
         "https://github.com/levencode-labs/deploom-npm/blob/c54e025418e44c9f8f858628cd6fc1b170e6fb5e/.github/workflows/stage-b-practical.yml"
       ],
       "implementation": "Signed freshness producer npm #163 and MCP reader #67 under qualification.",
-      "verification": "Reader #67 at 2a86f543 fixed expiry outranking missing shards and retained digest continuity. Independent review exposed fresh signed v3 missing shard falling back to timeless v2 and emitting an unopenable pin; repair in progress. Producer #163 at 4f6c404e verifies the candidate statement/signature, dates and indexes after upload. No production signing. Reproduced fresh bounded damage on 2a86f543, confirmed fixed on 39644f39 in single, batch, and pinned details with missing bytes, corruption and missing table. Exact expiry takes precedence; repair restores prior valid pin. All 94 focused native tests passed. Exact PR CI 46295312302 and 46295312211 passed; publisher and production readback outstanding. Isolated draft qualification (new MCP source 5a75b4c/Core 012ebb5 built and hash-installed separately from published strict 0.2.33) uses only ephemeral fixture key and file mirror. Initial 46314641574 failed because old v2 test mirror treated the signed-sidecar absence as an unexpected path instead of explicit not found. Corrected test; latest 4c9fe06 candidate qualification pending. Protected production deployment remains pending. CI 46315278303 on staged, hash-installed 0.2.35/Core012ebb5 and published old wheel 0.2.33 verified complete v2/v3 records, both lifetime boundary checks, rejected altered and missing signature, read old and new v2 successfully. Exact security recheck 46315993451 passed after retaining the existing file+rule+sha process exception. Live original v2/v3 Pages remain revision 67/1530 and actual installed preview refreshed both in a dedicated fixture. Combined exact draft #176 606039b signed installation test 46318207789 passed. Official protected production publish remains pending.",
+      "verification": "Reader #67 at 2a86f543 fixed expiry outranking missing shards and retained digest continuity. Independent review exposed fresh signed v3 missing shard falling back to timeless v2 and emitting an unopenable pin; repair in progress. Producer #163 at 4f6c404e verifies the candidate statement/signature, dates and indexes after upload. No production signing. Reproduced fresh bounded damage on 2a86f543, confirmed fixed on 39644f39 in single, batch, and pinned details with missing bytes, corruption and missing table. Exact expiry takes precedence; repair restores prior valid pin. All 94 focused native tests passed. Exact PR CI 46295312302 and 46295312211 passed; publisher and production readback outstanding. Isolated draft qualification (new MCP source 5a75b4c/Core 012ebb5 built and hash-installed separately from published strict 0.2.33) uses only ephemeral fixture key and file mirror. Initial 46314641574 failed because old v2 test mirror treated the signed-sidecar absence as an unexpected path instead of explicit not found. Corrected test; latest 4c9fe06 candidate qualification pending. Protected production deployment remains pending. CI 46315278303 on staged, hash-installed 0.2.35/Core012ebb5 and published old wheel 0.2.33 verified complete v2/v3 records, both lifetime boundary checks, rejected altered and missing signature, read old and new v2 successfully. Exact security recheck 46315993451 passed after retaining the existing file+rule+sha process exception. Live original v2/v3 Pages remain revision 67/1530 and actual installed preview refreshed both in a dedicated fixture. Combined exact draft #176 606039b signed installation test 46318207789 passed. Official protected production publish remains pending. Draft latest 13278bd passed installed signed staging 46323241795. Separate legacy Windows archive gate 46323241799 observed OSV-pointer ETag divergence with identical bytes, and remains failed at that head.",
       "merge": "MCP reader merged at 8768147ae763e142e6b3105d6f1d39ebbb7f49aa. Producer #163 remains draft.",
       "publication": null,
       "installed": null,
@@ -576,7 +576,7 @@
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/registry_candidate_diagnostics.py"
       ],
       "implementation": "OSV connection reused across package queries on one plan. Core #38 prepares immutable metadata views, mutable public copies, and bounded verified-edition OSV row reuse. Benchmark under review.",
-      "verification": "17/18 targeted offline OSV checks, 76 registry and 30 peer solver Windows checks. Fixed no-store cross-session, Mapping follow-up and actual GET/POST auth, including route-dependent and expired cookie negatives. Review then identified authority escalation after durable redirect reload and revalidation, now under corrective work. Exact paired 9572196 against a787066 retained: private warm 55.72→8.93ms, prefetch 49.12→8.91, public defensive copy 59.4→196.1, checked OSV plan 42.38→23.68 with 1 open and 2048→64 row parses. Benchmark authority scoped to measured commit. Final bd960821 preserves proof only for an actually admitted direct anonymous GET, bounded same-context cache refresh, and verified 304 lineage. Against prior three persistence controls, redirect, legacy durable payload and redirected 304 stay UNKNOWN after reread. Verified Windows registry 76/OSV 19/public provenance 5 and exact Core 46315656164 full native; independent review READY. Merged ecdc60ae. Raw paired measurements remain for the measured 95721965 candidate.",
+      "verification": "17/18 targeted offline OSV checks, 76 registry and 30 peer solver Windows checks. Fixed no-store cross-session, Mapping follow-up and actual GET/POST auth, including route-dependent and expired cookie negatives. Review then identified authority escalation after durable redirect reload and revalidation, now under corrective work. Exact paired 9572196 against a787066 retained: private warm 55.72→8.93ms, prefetch 49.12→8.91, public defensive copy 59.4→196.1, checked OSV plan 42.38→23.68 with 1 open and 2048→64 row parses. Benchmark authority scoped to measured commit. Final bd960821 preserves proof only for an actually admitted direct anonymous GET, bounded same-context cache refresh, and verified 304 lineage. Against prior three persistence controls, redirect, legacy durable payload and redirected 304 stay UNKNOWN after reread. Verified Windows registry 76/OSV 19/public provenance 5 and exact Core 46315656164 full native; independent review READY. Merged ecdc60ae. Raw paired measurements remain for the measured 95721965 candidate. Final exact local controlled performance 012ebb5→cd297b6, 32 operations per sample, 5 paired rounds AB/BA on native Windows Python 3.14.3 without network. Cold registry 76.15→74.83 ms, metadata warm 14.08→5.46, prefetch warm 11.91→3.25, public defensive copy 13.72→63.50, OSV same plan 16.86→14.14 and separate replay 38.63→38.45. Plan stays one verified SQLite open and parses 2048→64 advisory rows. Scope and RSS/work counters recorded per case.",
       "merge": "Core ecdc60ae3bea362ef8c13b3d71eb90ca77e58883",
       "publication": null,
       "installed": null,
@@ -588,7 +588,12 @@
         "https://github.com/levencode-labs/deploom-core/pull/38",
         "https://github.com/levencode-labs/deploom-core/actions/runs/46311344724",
         "https://github.com/levencode-labs/deploom-core/actions/runs/46313292084",
-        "https://github.com/levencode-labs/deploom-core/actions/runs/46315656164"
+        "https://github.com/levencode-labs/deploom-core/actions/runs/46315656164",
+        {
+          "artifact": "https://github.com/levencode-labs/deploom-core/blob/audit/nov30-qualification-part3/docs/audits/2026-11-29/metadata-cache-final-pairs.json",
+          "sourceCandidate": "cd297b6272bca22e1aa021be6534a0fbe4613e71",
+          "baseline": "012ebb579eeaa7d40de340f8ec3d99f4310b0a21"
+        }
       ]
     },
     {
@@ -958,8 +963,8 @@
         "https://github.com/levencode-labs/deploom-mcp/blob/6c95423a8e967106793140ba84cc29f4ad670d91/src/deploom_mcp/shared_records_v2.py"
       ],
       "implementation": "MCP reader #67 and staged producer npm #163/#176 verify canonical signed issuedAt/expiresAt, exact signed index identity and validity for both editions. Old valid signed caches report NOT_TIME_BOUNDED. Expired known records stay stale with explicit status; corruption/absence fails closed without silently downgrading a fresh pinned edition.",
-      "verification": "Reader #67 at 2a86f543 fixed expiry outranking missing shards and retained digest continuity. Independent review exposed fresh signed v3 missing shard falling back to timeless v2 and emitting an unopenable pin; repair in progress. Producer #163 at 4f6c404e verifies the candidate statement/signature, dates and indexes after upload. No production signing. Reproduced fresh bounded damage on 2a86f543, confirmed fixed on 39644f39 in single, batch, and pinned details with missing bytes, corruption and missing table. Exact expiry takes precedence; repair restores prior valid pin. All 94 focused native tests passed. Exact PR CI 46295312302 and 46295312211 passed; publisher and production readback outstanding. Isolated draft qualification (new MCP source 5a75b4c/Core 012ebb5 built and hash-installed separately from published strict 0.2.33) uses only ephemeral fixture key and file mirror. Initial 46314641574 failed because old v2 test mirror treated the signed-sidecar absence as an unexpected path instead of explicit not found. Corrected test; latest 4c9fe06 candidate qualification pending. Protected production deployment remains pending. CI 46315278303 on staged, hash-installed 0.2.35/Core012ebb5 and published old wheel 0.2.33 verified complete v2/v3 records, both lifetime boundary checks, rejected altered and missing signature, read old and new v2 successfully. Exact security recheck 46315993451 passed after retaining the existing file+rule+sha process exception. Live original v2/v3 Pages remain revision 67/1530 and actual installed preview refreshed both in a dedicated fixture. Actual production signer rotation is unqualified and excluded from authorized changes. Separate authorized synthetic test verifies refusal of a correctly signed statement from an untrusted replacement key. MCP #79 exact local fixtures 17/17 passed. Both editions reject the syntactically valid canonical statement from the untrusted new fixture key, retain revision 71, and accept identical bytes of revision 72 when signed with the original trusted fixture key.",
-      "merge": "MCP reader merged at 8768147ae763e142e6b3105d6f1d39ebbb7f49aa. Producer #163 remains draft.",
+      "verification": "Reader #67 at 2a86f543 fixed expiry outranking missing shards and retained digest continuity. Independent review exposed fresh signed v3 missing shard falling back to timeless v2 and emitting an unopenable pin; repair in progress. Producer #163 at 4f6c404e verifies the candidate statement/signature, dates and indexes after upload. No production signing. Reproduced fresh bounded damage on 2a86f543, confirmed fixed on 39644f39 in single, batch, and pinned details with missing bytes, corruption and missing table. Exact expiry takes precedence; repair restores prior valid pin. All 94 focused native tests passed. Exact PR CI 46295312302 and 46295312211 passed; publisher and production readback outstanding. Isolated draft qualification (new MCP source 5a75b4c/Core 012ebb5 built and hash-installed separately from published strict 0.2.33) uses only ephemeral fixture key and file mirror. Initial 46314641574 failed because old v2 test mirror treated the signed-sidecar absence as an unexpected path instead of explicit not found. Corrected test; latest 4c9fe06 candidate qualification pending. Protected production deployment remains pending. CI 46315278303 on staged, hash-installed 0.2.35/Core012ebb5 and published old wheel 0.2.33 verified complete v2/v3 records, both lifetime boundary checks, rejected altered and missing signature, read old and new v2 successfully. Exact security recheck 46315993451 passed after retaining the existing file+rule+sha process exception. Live original v2/v3 Pages remain revision 67/1530 and actual installed preview refreshed both in a dedicated fixture. Actual production signer rotation is unqualified and excluded from authorized changes. Separate authorized synthetic test verifies refusal of a correctly signed statement from an untrusted replacement key. MCP #79 exact local fixtures 17/17 passed. Both editions reject the syntactically valid canonical statement from the untrusted new fixture key, retain revision 71, and accept identical bytes of revision 72 when signed with the original trusted fixture key. Exact source CI 46323378616 and 46323378610 passed before merging the untrusted-signer v2/v3 regression.",
+      "merge": "MCP reader merged at 8768147ae763e142e6b3105d6f1d39ebbb7f49aa. Producer #163 remains draft.; synthetic untrusted signer test MCP 5bae11555ff272f577527431b97c360b28550a9e",
       "publication": null,
       "installed": null,
       "profiles": [],
@@ -2569,11 +2574,6 @@
           "status": "in_progress"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323439199",
-          "name": "Test the Windows npm archive",
-          "status": "in_progress"
-        },
-        {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323439230",
           "name": "Public data checks",
           "status": "success"
@@ -2586,6 +2586,11 @@
         {
           "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323439018",
           "name": "Test native Linux and macOS npm archives",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-npm/actions/runs/46323439199",
+          "name": "Test the Windows npm archive",
           "status": "success"
         },
         {
@@ -2911,28 +2916,28 @@
       "repo": "mcp",
       "num": 78,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/78",
-      "head": "b2098f0b6dde8ccbb00176db443256d712d9eca1",
+      "head": "3cd004bfb21b6ec0a6f39d99d96792333d86402d",
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46321211975",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46324647019",
           "name": "d1-pilot-no-agent-preflight",
-          "status": "success"
+          "status": "in_progress"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46321212029",
-          "name": "audit-native",
-          "status": "success"
-        },
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46321211970",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46324647053",
           "name": "proxy-osv-live",
           "status": "failure"
         },
         {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46321211966",
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46324647040",
           "name": "ci",
-          "status": "success"
+          "status": "in_progress"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46324647026",
+          "name": "audit-native",
+          "status": "in_progress"
         }
       ]
     },
@@ -2941,16 +2946,16 @@
       "num": 79,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/79",
       "head": "77ec4f2efea44336c1c0cd53c59312bf02840906",
-      "merged": null,
+      "merged": "5bae11555ff272f577527431b97c360b28550a9e",
       "ci": [
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46323378616",
-          "name": "ci",
-          "status": "in_progress"
-        },
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46323378610",
           "name": "audit-native",
+          "status": "success"
+        },
+        {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46323378616",
+          "name": "ci",
           "status": "success"
         }
       ]
@@ -3032,13 +3037,13 @@
       "repo": "core",
       "num": 45,
       "pr": "https://github.com/levencode-labs/deploom-core/pull/45",
-      "head": "629b729c51a6391e4d7cd8c3418007cc596f2a7d",
+      "head": "cd297b6272bca22e1aa021be6534a0fbe4613e71",
       "merged": null,
       "ci": [
         {
-          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46324021315",
+          "url": "https://github.com/levencode-labs/deploom-core/actions/runs/46324350942",
           "name": "headless-core-ci",
-          "status": "in_progress"
+          "status": "success"
         }
       ]
     }
@@ -3277,7 +3282,7 @@
         "K02"
       ],
       "status": "IDENTIFIED_IN_EXACT_RUN",
-      "evidence": "The exact same installed Windows warm-cache line failed three runs: #170 46312864806 and 46314457338, #176 46318207597. #170 46316328781 and exact 2063292 run 46317633813 passed. Historical Actions logs only printed the generic condition and stored no failed tuple. Direct public conditional GET at 22:43 UTC returned HTTP 304/no body with the same OSV tag observed in the last passing Windows run. No intervening npm Pages publish shown. Automatic review rejected merging #170 before reconciling these observations. Diagnostic-only bounded receipt is being added without changing the gate. Diagnostic-only npm #177 03c5b0594d138d578ede9c77f91418fa795a46c8 adds safe per-route digest and outcome records without modifying assertions. Synthetic positive, duplicate body, swallowed 503, edition advance and caps recorded. Exact hosted run 46320002435 remains under observation. Diagnostic PR #177 merged c0f57c3a43692f7fb477853c7b30aedbf19499e7 after exact Windows CI 46320002435; the run passed so generated no failure tuple. Retesting the unmodified gates on diagnostics-integrated selector and signed knowledge branches. Exact signed #176 1621261 with diagnostics passed Windows 46321566109 and signed staging 46321566088 without triggering a failure tuple. Selector exact 0a1d2f0 under requalification. Captured 46322072376 job 141532677445 matches cold/warm body SHA-256 and shows a changed knowledge-index ETag. No assertion changed. Cause of upstream validator divergence remains unresolved. Exact current candidate 30d6ea4 on new npm main qualifies independently."
+      "evidence": "The exact same installed Windows warm-cache line failed three runs: #170 46312864806 and 46314457338, #176 46318207597. #170 46316328781 and exact 2063292 run 46317633813 passed. Historical Actions logs only printed the generic condition and stored no failed tuple. Direct public conditional GET at 22:43 UTC returned HTTP 304/no body with the same OSV tag observed in the last passing Windows run. No intervening npm Pages publish shown. Automatic review rejected merging #170 before reconciling these observations. Diagnostic-only bounded receipt is being added without changing the gate. Diagnostic-only npm #177 03c5b0594d138d578ede9c77f91418fa795a46c8 adds safe per-route digest and outcome records without modifying assertions. Synthetic positive, duplicate body, swallowed 503, edition advance and caps recorded. Exact hosted run 46320002435 remains under observation. Diagnostic PR #177 merged c0f57c3a43692f7fb477853c7b30aedbf19499e7 after exact Windows CI 46320002435; the run passed so generated no failure tuple. Retesting the unmodified gates on diagnostics-integrated selector and signed knowledge branches. Exact signed #176 1621261 with diagnostics passed Windows 46321566109 and signed staging 46321566088 without triggering a failure tuple. Selector exact 0a1d2f0 under requalification. Captured 46322072376 job 141532677445 matches cold/warm body SHA-256 and shows a changed knowledge-index ETag. No assertion changed. Cause of upstream validator divergence remains unresolved. Exact current candidate 30d6ea4 on new npm main qualifies independently. Exact draft #176 13278bd run 46323241799 job 141536304265 independently captured identical OSV pointer bytes with a changed validator, additional identical manifest read and 304 on the knowledge index. Monitor retained both route receipts and the original comparison gate."
     },
     {
       "id": "FOLLOWUP-MCP-CORE-EXACT-LIVE-PROXY-GATE",
@@ -3286,7 +3291,7 @@
         "A01"
       ],
       "status": "OPEN",
-      "evidence": "Exact pin draft MCP #78 95ba8c5b22928635c82e1d1ba4a2bd0105a97d47 matches accepted Core ecdc60ae and bundle content digest. 46320011984 verified actual bundle identity and OSV via proxy (five OSV and one registry CONNECT, known data), but failed full/compact candidate projection because the capped planner kept UNKNOWN with CANDIDATE_SEARCH_TRUNCATED. Evidence of source or fixture behavior regression is under independent review. Exact Core source A/B over identical synthetic package bytes and two immutable date layouts reproduced equal candidate sets in both revisions: cap 3 can cover 4/5 or 5/5 depending on date minima; cap 8 covers 5/5. #78 b2098f0 adds an explicit complete-search profile with the same positive assertions and explicit completeness. Product defaults unchanged. Native 3 targeted Core tests passed; exact new hosted qualification awaits. Cap 8 run 46321211970 proved complete search, proxy routes, OSV and bundle. It failed on real blocked/null target. Native Windows 3.14.3 exact Core old/new whole-planner A/B with identical synthetic packument and OSV found old 012ebb5 stays proposed while ecdc60a withdraws valid targets when a response cannot be retained (no-store, no-cache or Set-Cookie); cacheable control passes both. Production source for the exact live header remains UNKNOWN because prior hosted checks did not capture headers. Scope-bound planner facts fix in progress; storage and authority restrictions remain mandatory. Core #45 f979431 / 629b729 uses an owned per-plan metadata scope without reusing non-retainable entries. Exact archive ecdc60a failed prior synthetic CLI, then 79daa558 code tree passed CLI DRAFT_READY / PLANNING_ONLY / NOT_VERIFIED on the same frozen local input and passed 129 adjacent Windows Python 3.14.3 tests. Independent review confirmed four corrections and requested negative exact-response identity proof."
+      "evidence": "Exact pin draft MCP #78 95ba8c5b22928635c82e1d1ba4a2bd0105a97d47 matches accepted Core ecdc60ae and bundle content digest. 46320011984 verified actual bundle identity and OSV via proxy (five OSV and one registry CONNECT, known data), but failed full/compact candidate projection because the capped planner kept UNKNOWN with CANDIDATE_SEARCH_TRUNCATED. Evidence of source or fixture behavior regression is under independent review. Exact Core source A/B over identical synthetic package bytes and two immutable date layouts reproduced equal candidate sets in both revisions: cap 3 can cover 4/5 or 5/5 depending on date minima; cap 8 covers 5/5. #78 b2098f0 adds an explicit complete-search profile with the same positive assertions and explicit completeness. Product defaults unchanged. Native 3 targeted Core tests passed; exact new hosted qualification awaits. Cap 8 run 46321211970 proved complete search, proxy routes, OSV and bundle. It failed on real blocked/null target. Native Windows 3.14.3 exact Core old/new whole-planner A/B with identical synthetic packument and OSV found old 012ebb5 stays proposed while ecdc60a withdraws valid targets when a response cannot be retained (no-store, no-cache or Set-Cookie); cacheable control passes both. Production source for the exact live header remains UNKNOWN because prior hosted checks did not capture headers. Scope-bound planner facts fix in progress; storage and authority restrictions remain mandatory. Core #45 f979431 / 629b729 uses an owned per-plan metadata scope without reusing non-retainable entries. Exact archive ecdc60a failed prior synthetic CLI, then 79daa558 code tree passed CLI DRAFT_READY / PLANNING_ONLY / NOT_VERIFIED on the same frozen local input and passed 129 adjacent Windows Python 3.14.3 tests. Independent review confirmed four corrections and requested negative exact-response identity proof. Independent source reviewer accepted exact cd297b6 tree after all five follow-ups. Normal Core CI 46324350942 passed. Staged MCP 3cd004b includes exact Core pin and manifest, and its next real proxy failure 46324647053 changed to UNKNOWN_METADATA/registry-failed before OSV assessment. Bundle integrity and OSV preflight passed. Root of that later failure remains under investigation."
     },
     {
       "id": "FOLLOWUP-O02-EXACT-VERSION-CACHE-ISOLATION",
@@ -3330,8 +3335,8 @@
         "O02",
         "A01"
       ],
-      "status": "OPEN",
-      "evidence": "Stable 404/410 can indicate a version is absent. A response reflecting changed route or principal must leave absence UNKNOWN. Targeted correction in progress."
+      "status": "REVIEWED_LOCAL",
+      "evidence": "Stable 404/410 can indicate a version is absent. A response reflecting changed route or principal must leave absence UNKNOWN. Targeted correction in progress. Latest native focused 22 PASS, four changed-context cases fail before, stable 404/410 still pass. Exact independent source review and hosted Core CI passed, installed real proxy remains open."
     }
   ],
   "candidates": {
@@ -3426,17 +3431,17 @@
       "v3IndexSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972"
     },
     "exactCoreMcpIntegration": {
-      "core": "ecdc60ae3bea362ef8c13b3d71eb90ca77e58883",
+      "core": "cd297b6272bca22e1aa021be6534a0fbe4613e71",
       "version": "0.1.23",
-      "coreContentSha256": "c9c8ae639ccdfa1c921f12c81ba57469ae988332d953da1611261470e8a6f802",
+      "coreContentSha256": "77f9e487cf29ea0f47263c0a8d416e8155e47b6a995d77617dcedb9d0aa91877",
       "mcpVersion": "0.2.35",
-      "base": "13df1e7d88cda784f61e2cf78cf2d1cb91212392",
-      "status": "DRAFT_INTEGRATION_LIVE_GATE_FAILED",
+      "base": "5bae11555ff272f577527431b97c360b28550a9e",
+      "status": "STAGED_REAL_PROXY_UNKNOWN_METADATA",
       "tag": null,
       "mcpPr": 78,
-      "mcpHead": "95ba8c5b22928635c82e1d1ba4a2bd0105a97d47",
-      "failedRun": 46320011984,
-      "failedJob": 141525693376
+      "mcpHead": "3cd004bfb21b6ec0a6f39d99d96792333d86402d",
+      "failedRun": 46324647053,
+      "failedJob": 141540515168
     }
   },
   "corporateHandoff": {
