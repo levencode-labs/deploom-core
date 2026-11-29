@@ -3067,7 +3067,11 @@ class LiveDataClient:
         return value
 
     def _private_metadata_blocked(self, pkg: str) -> bool:
-        return (_private_package(pkg)
+        try:
+            scopes = osv_offline.normalize_private_scopes(os.environ.get("DEPLOOM_DRAFT_PRIVATE_SCOPES", ""))
+        except ValueError:
+            return True
+        return (pkg.partition("/")[0].lower() in scopes
                 and not (os.environ.get("DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE") == "1"
                          and not self.allow_registry_metadata_redirects
                          and corporate_registry_matches(self.registry, os.environ.get("DEPLOOM_DRAFT_PRIVATE_METADATA_REGISTRY", ""))))
@@ -3254,6 +3258,11 @@ class LiveDataClient:
         from npm_semver_batch import match_npm_semver_many
         from registry_advisory_evidence import RegistryAdvisoryEvidence, query_registry_advisories
 
+        try:
+            private_scopes = osv_offline.normalize_private_scopes(os.environ.get("DEPLOOM_DRAFT_PRIVATE_SCOPES", ""))
+        except ValueError:
+            return {pair: RegistryAdvisoryEvidence("UNKNOWN", "REGISTRY_NOT_APPROVED") for pair in pairs}
+
         configured_source = os.environ.get("DEPLOOM_DRAFT_REGISTRY_ADVISORY_SOURCE", "").rstrip("/")
         metadata_approval = os.environ.get("DEPLOOM_DRAFT_PRIVATE_METADATA_REGISTRY", "")
         private_allowed = (os.environ.get("DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE") == "1"
@@ -3261,7 +3270,7 @@ class LiveDataClient:
                            and (corporate_registry_matches(self.registry, metadata_approval)
                                 or _corporate_advisory_fallback(self.registry)))
         blocked = {pair: RegistryAdvisoryEvidence("UNKNOWN", "REGISTRY_NOT_APPROVED")
-                   for pair in pairs if not private_allowed and _private_package(pair[0])}
+                   for pair in pairs if not private_allowed and pair[0].partition("/")[0].lower() in private_scopes}
         permitted = [pair for pair in pairs if pair not in blocked]
         if not permitted:
             return blocked
