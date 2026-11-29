@@ -27,12 +27,12 @@ jobs:
       version: ${{ steps.identity.outputs.version }}
       ciRuns: ${{ steps.identity.outputs.ciRuns }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ inputs.tag || github.ref }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
       - name: Wait for existing full main CI on this exact commit
@@ -50,18 +50,19 @@ jobs:
       artifact-digest: ${{ steps.bundle.outputs.artifact-digest }}
       manifest-sha: ${{ steps.assets.outputs.manifest-sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ needs.qualify.outputs.commit }}
           fetch-depth: 0
           submodules: recursive
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: '24.18.0'
+          package-manager-cache: false
       - name: Install runtime and build prerequisites
         run: python -m pip install -e . build setuptools wheel
       - name: Sanitize, build, install, rebuild from sdist and smoke exact assets
@@ -71,7 +72,7 @@ jobs:
           REQUIRED_MAIN_CI_JSON: ${{ needs.qualify.outputs.ciRuns }}
           EXPECTED_TAG_OBJECT: ${{ needs.qualify.outputs.tagObject }}
         run: python scripts/release_ci.py build --tag $env:RELEASE_TAG
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         id: bundle
         with:
           name: component-release-${{ needs.qualify.outputs.commit }}
@@ -87,15 +88,15 @@ jobs:
       contents: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ needs.qualify.outputs.commit }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           artifact-ids: ${{ needs.package.outputs.artifact-id }}
           merge-multiple: true
