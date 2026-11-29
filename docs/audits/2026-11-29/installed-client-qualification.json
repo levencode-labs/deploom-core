@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "row": "M03",
+  "status": "PARTIAL_NATIVE_CLIENT_QUALIFICATION",
+  "host": {
+    "os": "Windows x64",
+    "python": "3.14.3",
+    "node": "24.18.0"
+  },
+  "staged": {
+    "mcp": "0.2.35",
+    "mcpCommit": "6da6edce78da89f4fd5989fe43d65f3a62b124a0",
+    "coreCommit": "ce9c95886b936c48373ae3e9dfb6f262accde947",
+    "wheelSha256": "bbb4cb18249ce4c27aa230be9d27eef7a1751e16cffd3458c854703e109359af",
+    "note": "Historical staged wheel used by the native client controls. This is not a public or final integrated release."
+  },
+  "skill": {
+    "command": "deploom-install-skill --client <codex|opencode> --scope project --project <fixture> --verify",
+    "identicalFilesPerClient": 14
+  },
+  "knowledge": [
+    {
+      "schema": 2,
+      "revision": 67,
+      "records": 1530,
+      "shards": 240,
+      "indexSha256": "a28b8bc53d73484c656a258ab14733b176ef03c8d6e90f9841cb134175238fec",
+      "signatureSha256": "2a41c0ce5bc6cc90245f4494a235f330bfb0ce6abfef50546117cd6dc83703c9"
+    },
+    {
+      "schema": 3,
+      "revision": 67,
+      "records": 1530,
+      "shards": 240,
+      "indexSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+      "signatureSha256": "50dee0d44f564c8940bf5984b687f4fb4d4a32c07fc69109581e72d1e28fc9bb"
+    }
+  ],
+  "routing": {
+    "profile": "cache-only",
+    "privateScope": "@synthetic-deploom",
+    "model": "qwen3-vl:2b-instruct",
+    "modelDigest": "ea422f1e73652a95479954d8572d3c8c6022f628ce2d38a1a04aae1b7f2d5300",
+    "provider": "Ollama 0.40.19 dedicated loopback",
+    "fullLocalContext": 16384
+  },
+  "clients": [
+    {
+      "name": "Codex CLI",
+      "version": "0.165.0",
+      "registration": "PASS_RUNNING_STDIO",
+      "skillInstall": "PASS",
+      "diagnosticRPC": {
+        "status": "PARTIAL",
+        "runtime": "READY",
+        "selectedSchema": 3,
+        "selectedRevision": 67,
+        "freshness": "NOT_TIME_BOUNDED",
+        "osv": {
+          "status": "UNKNOWN",
+          "reason": "SNAPSHOT_UNAVAILABLE"
+        },
+        "requiresProjectVerification": true,
+        "attempts": 3
+      },
+      "acceptance": "NOT_VERIFIED",
+      "attempts": [
+        {
+          "status": "FAIL_CONTEXT_4096",
+          "requestedTokens": 5473,
+          "stdoutSha256": "1bfe9c718354615bf067495728acb180e220e6f9a210db445d0a5564f9629d8e"
+        },
+        {
+          "status": "PARTIAL_DIAGNOSTICS",
+          "stdoutSha256": "0e699a3008e0d277a09d20e63ffa7754a035999b39bdd8bb1a6cd6ea87170d3a"
+        },
+        {
+          "status": "TIMEOUT",
+          "seconds": 280,
+          "completedBatchCalls": 0,
+          "agentProjectChecks": 0,
+          "stdoutSha256": "89e1b060630dd64761f5418dfb1b8f14d4c49f5c7a5dae4d24b0f66aabc5c853"
+        }
+      ]
+    },
+    {
+      "name": "OpenCode",
+      "version": "2.2.5",
+      "registration": "PASS_CONNECTED_AFTER_OFFICIAL_CLI_MCP_ADD",
+      "skillInstall": "PASS",
+      "acceptance": "NOT_VERIFIED",
+      "attempts": [
+        {
+          "status": "FAIL_PROVIDER_NO_ROUTE",
+          "provider": "ollama/qwen3-vl:2b-instruct"
+        },
+        {
+          "status": "FAIL_PROVIDER_NO_ROUTE",
+          "provider": "local/deploom",
+          "stdoutSha256": "d574d5b10666037a6c95dceb0fd91a327e3fb7bb0cd4bb1dcc94334d84b15f07"
+        }
+      ]
+    },
+    {
+      "name": "Claude Code",
+      "version": "2.1.241",
+      "registration": "NOT_VERIFIED",
+      "skillInstall": "NOT_VERIFIED",
+      "acceptance": "NOT_VERIFIED",
+      "reason": "Windows npm shim is not a native executable, optional native package unavailable through this host's usable public npm route."
+    }
+  ],
+  "directControls": {
+    "queries": [
+      {
+        "package": "react-router-dom",
+        "from": "6.30.3",
+        "to": "7.18.4",
+        "status": "found",
+        "knowledge": 4
+      },
+      {
+        "package": "@synthetic-deploom/withheld",
+        "from": "1.0.0",
+        "to": "2.0.0",
+        "status": "skipped-private-scope",
+        "knowledge": 0
+      }
+    ],
+    "projectCheck": {
+      "command": "node check.cjs",
+      "exit": 0,
+      "marker": "DEPLOOM_M03_PROJECT_CHECK_PASS"
+    },
+    "sourceFilesUnchanged": true,
+    "note": "Direct controls were separate from live model-assisted acceptance."
+  }
+}
