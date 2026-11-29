@@ -113,6 +113,14 @@ class CurrentWorkspaceVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(MaterializedWorkspaceVerificationError,'INPUT_CHANGED'):
             self.invoke("require('node:fs').mkdirSync('dist');require('node:fs').writeFileSync('dist/result.js','changed');")
 
+    def test_rejected_input_reports_only_the_failed_identity(self):
+        with patch("materialized_workspace_verifier.emit_observability_event") as emit, patch(
+                "materialized_workspace_verifier.source_snapshot_live_source_continuity", return_value=False):
+            with self.assertRaisesRegex(MaterializedWorkspaceVerificationError, "CURRENT_WORKSPACE_INPUT_CHANGED"):
+                self.invoke("process.exit(0);")
+        emit.assert_called_once_with("workspace.input-rejected", failureReason="SOURCE_CONTINUITY")
+        self.assertFalse((self.project / "node_modules").exists())
+
     def test_missing_tree_backend_refuses_before_install(self):
         with patch("materialized_workspace_verifier.has_guaranteed_tree_backend", return_value=False), \
              patch("materialized_workspace_verifier.run_supervised") as runner:

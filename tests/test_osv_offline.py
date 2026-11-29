@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import sqlite3
@@ -26,9 +27,54 @@ class OfflineEvidenceTests(unittest.TestCase):
             conn.commit()
         self.now = int(time.time())
         self.manifest = dict(schema=1, ecosystem="npm", sha256=self.digest,
-                             unpacked=db.stat().st_size, published=self.now)
+                             unpacked=db.stat().st_size, published=self.now,
+                             databaseSha256=hashlib.sha256(db.read_bytes()).hexdigest())
         self.pointer = self.root / "active.json"
         self.pointer.write_text(json.dumps(self.manifest))
+
+    def _publish_fixture_digest(self):
+        db = self.root / (self.digest + ".sqlite")
+        self.manifest["databaseSha256"] = hashlib.sha256(db.read_bytes()).hexdigest()
+        self.pointer.write_text(json.dumps(self.manifest))
+
+    def test_plan_reads_one_verified_image_through_replacement_and_expiry(self):
+        db = self.root / (self.digest + ".sqlite")
+        with patch.object(sqlite3, "connect", wraps=sqlite3.connect) as connect:
+            with osv_offline.open_edition(self.root) as pinned:
+                replacement = self.root / "replacement"
+                replacement.write_bytes(b"!" * db.stat().st_size)
+                replacement.replace(db)
+                self.pointer.write_text("{}")
+                for _ in range(3):
+                    pair = osv_offline.assess(self.root, "example", ["1.0.0"], edition=pinned)["1.0.0"]
+                    self.assertEqual(pair.findings, {"TEST-1": "high"})
+                with self.assertRaises(sqlite3.OperationalError):
+                    pinned.connection.execute("DELETE FROM advisory")
+                with patch.object(osv_offline.time, "time", return_value=self.now + 7 * 86400):
+                    pair = osv_offline.assess(self.root, "example", ["1.0.0"], edition=pinned)["1.0.0"]
+                    self.assertEqual(pair.reason, "SNAPSHOT_STALE")
+            connect.assert_called_once()
+        with self.assertRaises(sqlite3.ProgrammingError):
+            pinned.connection.execute("SELECT 1")
+
+    def test_historical_assessment_preserves_findings_for_an_expired_pinned_image(self):
+        with osv_offline.open_edition(self.root) as edition, patch.object(
+                osv_offline.time, "time", return_value=self.now + 7 * 86400):
+            self.assertEqual(edition.info()["status"], "stale")
+            self.assertEqual(edition.assess_recorded("example", ["1.0.0"])["1.0.0"].findings,
+                             {"TEST-1": "high"})
+
+    def test_equal_size_database_change_never_clears_a_finding(self):
+        db = self.root / (self.digest + ".sqlite")
+        def read():
+            return osv_offline.assess(self.root, "example", ["1.0.0"], public_names="example")["1.0.0"]
+        self.assertEqual(read().findings, {"TEST-1": "high"})
+        with closing(sqlite3.connect(db)) as conn:
+            conn.execute("UPDATE advisory SET name='changed'")
+            conn.commit()
+            self.assertEqual(conn.execute("PRAGMA quick_check").fetchone(), ("ok",))
+        self.assertEqual(db.stat().st_size, self.manifest["unpacked"])
+        self.assertEqual(read().reason, "SNAPSHOT_INTEGRITY_UNCONFIRMED")
 
     def test_only_confirmed_versions_receive_evidence(self):
         evidence = osv_offline.query(self.root, "example", ["1.9.0", "2.0.0-rc.1", "2.0.0", "latest"])
@@ -73,6 +119,7 @@ class OfflineEvidenceTests(unittest.TestCase):
                 ("unrated", "TEST-3", None, '["1.0.0"]', "[]"),
             ])
             conn.commit()
+        self._publish_fixture_digest()
         versions = ["1.0.0", "2.0.0"]
         self.assertEqual(osv_offline.assess(self.root, "uncertain", versions)["1.0.0"].reason,
                          "UNSUPPORTED_OSV_RANGE")
@@ -89,7 +136,7 @@ class OfflineEvidenceTests(unittest.TestCase):
                          "INVALID_EXACT_VERSION")
         db.write_bytes(b"!" * db.stat().st_size)
         self.assertEqual(osv_offline.assess(self.root, "other", versions, public_names="other")["1.0.0"].reason,
-                         "SNAPSHOT_READ_ERROR")
+                         "SNAPSHOT_INTEGRITY_UNCONFIRMED")
 
     def test_corporate_fallback_queries_only_exact_gaps_and_preserves_positive_ids(self):
         import dependency_live_roadmap_generator as core
@@ -100,6 +147,7 @@ class OfflineEvidenceTests(unittest.TestCase):
             conn.execute("INSERT INTO advisory VALUES (?,?,?,?,?)",
                          ("example", ghsa, None, '["1.0.0"]', "[]"))
             conn.commit()
+        self._publish_fixture_digest()
         client = core.LiveDataClient(registry, timeout=2, batch_size=16, sleep_sec=0)
         self.addCleanup(client.session.close)
         client.session.post = MagicMock()
