@@ -335,28 +335,15 @@ def _pid_is_zombie(pid: int) -> bool:
 
 
 def _posix_parent_exited(process: subprocess.Popen[str]) -> bool:
-    """Observe exit without releasing the leader's process/group ID."""
-    if hasattr(os, "waitid"):
-        try:
-            return os.waitid(
-                os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT,
-            ) is not None
-        except ChildProcessError as exc:
-            raise ProcessSupervisionError("PROCESS_SUPERVISION_POSIX_LEADER_REAPED") from exc
+    """Observe exit while the current process still owns the group leader."""
+    from verification_posix_wait import waitable_child_exited
 
-    # Python 3.12 on macOS exposes kqueue but has no os.waitid.
-    import select
-    from contextlib import closing
-
-    with closing(select.kqueue()) as watcher:
-        event = select.kevent(
-            process.pid, filter=select.KQ_FILTER_PROC,
-            flags=select.KQ_EV_ADD | select.KQ_EV_ONESHOT, fflags=select.KQ_NOTE_EXIT,
-        )
-        try:
-            return bool(watcher.control([event], 1, 0))
-        except ProcessLookupError:
-            return True
+    try:
+        return waitable_child_exited(process.pid)
+    except (ChildProcessError, ProcessLookupError) as exc:
+        raise ProcessSupervisionError("PROCESS_SUPERVISION_POSIX_LEADER_REAPED") from exc
+    except OSError as exc:
+        raise ProcessSupervisionError("PROCESS_SUPERVISION_POSIX_LEADER_UNPROVEN") from exc
 
 
 def _reap_linux_group_children(pgid: int) -> bool:
@@ -646,6 +633,7 @@ def run_supervised(
     pgid = 0
     reader_thread = None
     reader_started = False
+    stop_reader = threading.Event() if sys.platform == "darwin" else None
     tree_closed = False
     linux_owner_finished = False
 
@@ -666,8 +654,18 @@ def run_supervised(
             # small progress messages while a package manager is still running.
             buffer = getattr(stream, "buffer", None)
             decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
-            while True:
-                raw = buffer.read1(64 * 1024) if buffer is not None else stream.read(64 * 1024)
+            if stop_reader is not None:
+                fd = stream.fileno()
+                os.set_blocking(fd, False)
+            while stop_reader is None or not stop_reader.is_set():
+                if stop_reader is None:
+                    raw = buffer.read1(64 * 1024) if buffer is not None else stream.read(64 * 1024)
+                else:
+                    try:
+                        raw = os.read(fd, 64 * 1024)
+                    except BlockingIOError:
+                        stop_reader.wait(.05)
+                        continue
                 if not raw:
                     if buffer is not None:
                         capture.feed(decoder.decode(b"", final=True))
@@ -681,6 +679,14 @@ def run_supervised(
                 stream.close()
             except (OSError, ValueError):
                 pass
+
+    def drain_output() -> None:
+        reader_thread.join(timeout=3.0)
+        if reader_thread.is_alive():
+            if stop_reader is not None:
+                stop_reader.set()
+                reader_thread.join(timeout=.1)
+            raise ProcessSupervisionError("PROCESS_SUPERVISION_OUTPUT_REMAINS")
 
     next_progress = started + interval
     timed_out = False
@@ -823,10 +829,8 @@ def run_supervised(
                 raise ProcessSupervisionError("PROCESS_SUPERVISION_LINUX_NAMESPACE_INIT_REMAINS")
             quality, killed, remaining = "guaranteed-tree", None, 0
             quiescence_ms = int((time.monotonic() - closure_started) * 1000)
-        reader_thread.join(timeout=3.0)
-        if (namespace is not None or linux_owner is not None) and reader_thread.is_alive():
-            raise ProcessSupervisionError("PROCESS_SUPERVISION_OUTPUT_REMAINS")
         tree_closed = True
+        drain_output()
         output, captured_bytes, dropped_bytes, truncated = capture.render()
         metadata = SupervisionMetadata(
             quality=quality,
@@ -899,8 +903,6 @@ def run_supervised(
                 job.close()
             if process is not None and not tree_closed and process.stdout is not None:
                 if reader_started:
-                    reader_thread.join(timeout=3.0)
-                    if reader_thread.is_alive():
-                        raise ProcessSupervisionError("PROCESS_SUPERVISION_OUTPUT_REMAINS")
+                    drain_output()
                 else:
                     process.stdout.close()

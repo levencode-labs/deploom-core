@@ -9,9 +9,11 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from verification_process_supervisor import run_supervised
+from verification_process_supervisor import (
+    ProcessSupervisionError, run_supervised, terminate_process_tree,
+)
 
 
 class ProgressFailureTests(unittest.TestCase):
@@ -55,6 +57,17 @@ class ProgressFailureTests(unittest.TestCase):
                                 process.kill()
                                 process.wait(timeout=3)
                             process.stdout.close()
+
+    def test_lost_process_identity_never_signals_group(self):
+        proc = Mock(pid=42, returncode=None)
+        for error in (ProcessLookupError, ChildProcessError):
+            with self.subTest(error=error), \
+                 patch("verification_process_supervisor.os.name", "posix"), \
+                 patch("verification_posix_wait.waitable_child_exited", side_effect=error), \
+                 patch("verification_process_supervisor.os.killpg", create=True) as kill:
+                with self.assertRaisesRegex(ProcessSupervisionError, "PROCESS_SUPERVISION_POSIX_LEADER_REAPED"):
+                    terminate_process_tree(proc)
+                kill.assert_not_called()
 
     @unittest.skipUnless(os.name == "posix" and hasattr(os, "waitid"), "requires waitid")
     def test_posix_cleanup_signals_only_before_reaping_the_group_leader(self):
@@ -163,3 +176,54 @@ print('worker complete')
         )
         self.assertEqual(result.returncode, 0)
         self.assertEqual(set(result.stdout.splitlines()), {"LANG=C", "OWNERSHIP_TEST=preserved"})
+
+    @unittest.skipUnless(sys.platform == "darwin", "requires native macOS")
+    def test_live_inherited_output_causes_bounded_refusal_and_closes_reader(self):
+        child = """
+from pathlib import Path
+import sys, time
+root = Path(sys.argv[1])
+(root / "ready").touch()
+deadline = time.monotonic() + 8
+while not (root / "stop").exists() and time.monotonic() < deadline:
+    time.sleep(.01)
+(root / "done").touch()
+"""
+        parent = """
+from pathlib import Path
+import subprocess, sys, time
+root = Path(sys.argv[1])
+subprocess.Popen([sys.executable, "-c", sys.argv[2], str(root)], start_new_session=True)
+deadline = time.monotonic() + 5
+while not (root / "ready").exists() and time.monotonic() < deadline:
+    time.sleep(.01)
+assert (root / "ready").exists()
+"""
+        spawn = subprocess.Popen
+        roots = []
+
+        def track_root(argv, **kwargs):
+            process = spawn(argv, **kwargs)
+            if argv[0] == sys.executable:
+                roots.append(process)
+            return process
+
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            try:
+                started = time.monotonic()
+                with patch("verification_process_supervisor.subprocess.Popen", side_effect=track_root):
+                    with self.assertRaisesRegex(ProcessSupervisionError, "PROCESS_SUPERVISION_OUTPUT_REMAINS"):
+                        run_supervised(
+                            [sys.executable, "-c", parent, str(root), child], root, timeout_seconds=8,
+                        )
+                self.assertLess(time.monotonic() - started, 7)
+                self.assertEqual(len(roots), 1)
+                self.assertEqual(roots[0].returncode, 0)
+                self.assertTrue(roots[0].stdout.closed)
+                self.assertFalse((root / "done").exists(), "fixture was still holding the inherited pipe")
+            finally:
+                (root / "stop").touch()
+                deadline = time.monotonic() + 2
+                while (root / "ready").exists() and not (root / "done").exists() and time.monotonic() < deadline:
+                    time.sleep(.01)

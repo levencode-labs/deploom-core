@@ -99,3 +99,22 @@ jobs:
           else:
               raise AssertionError("required tree ownership must refuse the group-only profile")
           PY
+
+  native-macos-ownership-312:
+    name: macOS arm64 Core process (py3.12)
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Identify native platform
+        run: |
+          uname -sm
+          test "$(uname -m)" = arm64
+          python -VV
+      - name: Source process lifecycle tests
+        run: python -m unittest discover -s tests -p test_verification_process_supervisor.py -v
