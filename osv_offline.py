@@ -31,6 +31,13 @@ class Edition:
     published: int = 0
     error: str = ""
 
+    def assess_recorded(self, package, versions, private_scopes="", public_names=""):
+        """Read exact pairs from this verified image, including for historical replay."""
+        if self.error or self.connection is None:
+            return {raw: PairAssessment(reason=self.error or "SNAPSHOT_INTEGRITY_UNCONFIRMED")
+                    for raw in versions}
+        return _assess_connection(self.connection, package, versions, private_scopes, public_names)
+
     def info(self):
         if self.error:
             return {"status": "unavailable", "reason": self.error}
@@ -163,7 +170,7 @@ def assess(directory, package, versions, private_scopes="", public_names="", *, 
     reason = edition.error or ("SNAPSHOT_STALE" if edition.info()["status"] == "stale" else "")
     if reason:
         return {raw: PairAssessment(reason=reason) for raw in versions}
-    return _assess_connection(edition.connection, package, versions, private_scopes, public_names)
+    return edition.assess_recorded(package, versions, private_scopes, public_names)
 
 
 def assess_database(db, package, versions, private_scopes="", public_names=""):
@@ -171,7 +178,7 @@ def assess_database(db, package, versions, private_scopes="", public_names=""):
     with open_edition(db.parent) as edition:
         if edition.error or db.name != edition.digest + ".sqlite":
             return {raw: PairAssessment(reason=edition.error or "SNAPSHOT_INTEGRITY_UNCONFIRMED") for raw in versions}
-        return _assess_connection(edition.connection, package, versions, private_scopes, public_names)
+        return edition.assess_recorded(package, versions, private_scopes, public_names)
 
 
 def _assess_connection(conn, package, versions, private_scopes, public_names):

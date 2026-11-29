@@ -57,6 +57,13 @@ class OfflineEvidenceTests(unittest.TestCase):
         with self.assertRaises(sqlite3.ProgrammingError):
             pinned.connection.execute("SELECT 1")
 
+    def test_historical_assessment_preserves_findings_for_an_expired_pinned_image(self):
+        with osv_offline.open_edition(self.root) as edition, patch.object(
+                osv_offline.time, "time", return_value=self.now + 7 * 86400):
+            self.assertEqual(edition.info()["status"], "stale")
+            self.assertEqual(edition.assess_recorded("example", ["1.0.0"])["1.0.0"].findings,
+                             {"TEST-1": "high"})
+
     def test_equal_size_database_change_never_clears_a_finding(self):
         db = self.root / (self.digest + ".sqlite")
         def read():
