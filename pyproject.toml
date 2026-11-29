@@ -9,7 +9,7 @@ description = "Headless, planning-only dependency decision engine for DepLoom"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.12,<3.15"
 dependencies = [
   "requests",
   "semantic_version",
