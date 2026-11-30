@@ -1,0 +1,468 @@
+{
+  "trials": 5,
+  "operations": 32,
+  "packumentVersions": 1000,
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "revisions": {
+    "before": "a787066ec9bd49e51a6f0d02e6fe308b5a06c8d8",
+    "after": "95721965ea736f61fc40afc99800a926e315fa10"
+  },
+  "cases": {
+    "metadata-cold": {
+      "before": {
+        "case": "metadata-cold",
+        "inputSha256": "1891cb67a46fd82c5d8e45658bdfc30c7f6a8ea738d6678dace924859f8ef9db",
+        "shapeValidations": 32,
+        "registryResponses": 32,
+        "packumentParses": 32,
+        "sqliteOpens": 0,
+        "manifestParses": 0,
+        "osvRowParses": 0,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 299.5544,
+        "medianPeakRssBytes": 105807872,
+        "samples": [
+          {
+            "wallMs": 301.5666,
+            "peakRssBytes": 105476096
+          },
+          {
+            "wallMs": 299.5544,
+            "peakRssBytes": 106340352
+          },
+          {
+            "wallMs": 280.6275,
+            "peakRssBytes": 105807872
+          },
+          {
+            "wallMs": 299.4541,
+            "peakRssBytes": 106549248
+          },
+          {
+            "wallMs": 305.2132,
+            "peakRssBytes": 105467904
+          }
+        ]
+      },
+      "after": {
+        "case": "metadata-cold",
+        "inputSha256": "1891cb67a46fd82c5d8e45658bdfc30c7f6a8ea738d6678dace924859f8ef9db",
+        "shapeValidations": 32,
+        "registryResponses": 32,
+        "packumentParses": 32,
+        "sqliteOpens": 0,
+        "manifestParses": 0,
+        "osvRowParses": 0,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 246.7259,
+        "medianPeakRssBytes": 55586816,
+        "samples": [
+          {
+            "wallMs": 260.6115,
+            "peakRssBytes": 55238656
+          },
+          {
+            "wallMs": 246.7259,
+            "peakRssBytes": 55595008
+          },
+          {
+            "wallMs": 198.189,
+            "peakRssBytes": 55586816
+          },
+          {
+            "wallMs": 252.6081,
+            "peakRssBytes": 55205888
+          },
+          {
+            "wallMs": 242.1739,
+            "peakRssBytes": 55975936
+          }
+        ]
+      }
+    },
+    "metadata-warm": {
+      "before": {
+        "case": "metadata-warm",
+        "inputSha256": "1891cb67a46fd82c5d8e45658bdfc30c7f6a8ea738d6678dace924859f8ef9db",
+        "shapeValidations": 32,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 0,
+        "manifestParses": 0,
+        "osvRowParses": 0,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 55.7162,
+        "medianPeakRssBytes": 106246144,
+        "samples": [
+          {
+            "wallMs": 64.0914,
+            "peakRssBytes": 105394176
+          },
+          {
+            "wallMs": 55.7162,
+            "peakRssBytes": 104943616
+          },
+          {
+            "wallMs": 68.1628,
+            "peakRssBytes": 106311680
+          },
+          {
+            "wallMs": 20.0813,
+            "peakRssBytes": 106893312
+          },
+          {
+            "wallMs": 42.2464,
+            "peakRssBytes": 106246144
+          }
+        ]
+      },
+      "after": {
+        "case": "metadata-warm",
+        "inputSha256": "1891cb67a46fd82c5d8e45658bdfc30c7f6a8ea738d6678dace924859f8ef9db",
+        "shapeValidations": 0,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 0,
+        "manifestParses": 0,
+        "osvRowParses": 0,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 8.9326,
+        "medianPeakRssBytes": 55140352,
+        "samples": [
+          {
+            "wallMs": 9.4094,
+            "peakRssBytes": 55140352
+          },
+          {
+            "wallMs": 21.2446,
+            "peakRssBytes": 54923264
+          },
+          {
+            "wallMs": 8.6618,
+            "peakRssBytes": 55697408
+          },
+          {
+            "wallMs": 8.9326,
+            "peakRssBytes": 54919168
+          },
+          {
+            "wallMs": 5.6697,
+            "peakRssBytes": 55222272
+          }
+        ]
+      }
+    },
+    "public-warm": {
+      "before": {
+        "case": "public-warm",
+        "inputSha256": "1891cb67a46fd82c5d8e45658bdfc30c7f6a8ea738d6678dace924859f8ef9db",
+        "shapeValidations": 32,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 0,
+        "manifestParses": 0,
+        "osvRowParses": 0,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 59.4014,
+        "medianPeakRssBytes": 106000384,
+        "samples": [
+          {
+            "wallMs": 66.0083,
+            "peakRssBytes": 105373696
+          },
+          {
+            "wallMs": 59.4014,
+            "peakRssBytes": 106655744
+          },
+          {
+            "wallMs": 102.1432,
+            "peakRssBytes": 105607168
+          },
+          {
+            "wallMs": 56.2878,
+            "peakRssBytes": 106000384
+          },
+          {
+            "wallMs": 45.6426,
+            "peakRssBytes": 107089920
+          }
+        ]
+      },
+      "after": {
+        "case": "public-warm",
+        "inputSha256": "1891cb67a46fd82c5d8e45658bdfc30c7f6a8ea738d6678dace924859f8ef9db",
+        "shapeValidations": 0,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 0,
+        "manifestParses": 0,
+        "osvRowParses": 0,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 32,
+        "externalNetwork": 0,
+        "medianWallMs": 196.102,
+        "medianPeakRssBytes": 57528320,
+        "samples": [
+          {
+            "wallMs": 196.102,
+            "peakRssBytes": 57520128
+          },
+          {
+            "wallMs": 198.6313,
+            "peakRssBytes": 57528320
+          },
+          {
+            "wallMs": 188.8236,
+            "peakRssBytes": 57839616
+          },
+          {
+            "wallMs": 194.1996,
+            "peakRssBytes": 58392576
+          },
+          {
+            "wallMs": 200.7844,
+            "peakRssBytes": 57450496
+          }
+        ]
+      }
+    },
+    "prefetch-warm": {
+      "before": {
+        "case": "prefetch-warm",
+        "inputSha256": "1891cb67a46fd82c5d8e45658bdfc30c7f6a8ea738d6678dace924859f8ef9db",
+        "shapeValidations": 32,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 0,
+        "manifestParses": 0,
+        "osvRowParses": 0,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 49.1221,
+        "medianPeakRssBytes": 106594304,
+        "samples": [
+          {
+            "wallMs": 50.5663,
+            "peakRssBytes": 106307584
+          },
+          {
+            "wallMs": 49.1221,
+            "peakRssBytes": 106594304
+          },
+          {
+            "wallMs": 48.2625,
+            "peakRssBytes": 106270720
+          },
+          {
+            "wallMs": 48.2765,
+            "peakRssBytes": 107069440
+          },
+          {
+            "wallMs": 50.5359,
+            "peakRssBytes": 107008000
+          }
+        ]
+      },
+      "after": {
+        "case": "prefetch-warm",
+        "inputSha256": "1891cb67a46fd82c5d8e45658bdfc30c7f6a8ea738d6678dace924859f8ef9db",
+        "shapeValidations": 0,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 0,
+        "manifestParses": 0,
+        "osvRowParses": 0,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 8.906,
+        "medianPeakRssBytes": 55484416,
+        "samples": [
+          {
+            "wallMs": 14.1468,
+            "peakRssBytes": 55484416
+          },
+          {
+            "wallMs": 6.4375,
+            "peakRssBytes": 55398400
+          },
+          {
+            "wallMs": 14.8347,
+            "peakRssBytes": 55926784
+          },
+          {
+            "wallMs": 6.4586,
+            "peakRssBytes": 55345152
+          },
+          {
+            "wallMs": 8.906,
+            "peakRssBytes": 55599104
+          }
+        ]
+      }
+    },
+    "osv-plan": {
+      "before": {
+        "case": "osv-plan",
+        "inputSha256": "04632452cb79d6a1bc63d2ce9f49a238b86f9f08ddf619714c7b4f45499f1a75",
+        "shapeValidations": 0,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 1,
+        "manifestParses": 1,
+        "osvRowParses": 2048,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 42.378,
+        "medianPeakRssBytes": 105988096,
+        "samples": [
+          {
+            "wallMs": 43.2162,
+            "peakRssBytes": 105234432
+          },
+          {
+            "wallMs": 34.3977,
+            "peakRssBytes": 105836544
+          },
+          {
+            "wallMs": 42.378,
+            "peakRssBytes": 105988096
+          },
+          {
+            "wallMs": 43.0974,
+            "peakRssBytes": 106917888
+          },
+          {
+            "wallMs": 40.0793,
+            "peakRssBytes": 106070016
+          }
+        ]
+      },
+      "after": {
+        "case": "osv-plan",
+        "inputSha256": "04632452cb79d6a1bc63d2ce9f49a238b86f9f08ddf619714c7b4f45499f1a75",
+        "shapeValidations": 0,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 1,
+        "manifestParses": 1,
+        "osvRowParses": 64,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 23.6815,
+        "medianPeakRssBytes": 53383168,
+        "samples": [
+          {
+            "wallMs": 22.5781,
+            "peakRssBytes": 53383168
+          },
+          {
+            "wallMs": 26.1116,
+            "peakRssBytes": 53288960
+          },
+          {
+            "wallMs": 25.1513,
+            "peakRssBytes": 53047296
+          },
+          {
+            "wallMs": 19.2512,
+            "peakRssBytes": 53698560
+          },
+          {
+            "wallMs": 23.6815,
+            "peakRssBytes": 53403648
+          }
+        ]
+      }
+    },
+    "osv-replay": {
+      "before": {
+        "case": "osv-replay",
+        "inputSha256": "04632452cb79d6a1bc63d2ce9f49a238b86f9f08ddf619714c7b4f45499f1a75",
+        "shapeValidations": 0,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 32,
+        "manifestParses": 32,
+        "osvRowParses": 2048,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 127.3137,
+        "medianPeakRssBytes": 106676224,
+        "samples": [
+          {
+            "wallMs": 117.5255,
+            "peakRssBytes": 106999808
+          },
+          {
+            "wallMs": 124.3242,
+            "peakRssBytes": 106176512
+          },
+          {
+            "wallMs": 137.3075,
+            "peakRssBytes": 106676224
+          },
+          {
+            "wallMs": 138.4249,
+            "peakRssBytes": 106446848
+          },
+          {
+            "wallMs": 127.3137,
+            "peakRssBytes": 106692608
+          }
+        ]
+      },
+      "after": {
+        "case": "osv-replay",
+        "inputSha256": "04632452cb79d6a1bc63d2ce9f49a238b86f9f08ddf619714c7b4f45499f1a75",
+        "shapeValidations": 0,
+        "registryResponses": 0,
+        "packumentParses": 0,
+        "sqliteOpens": 32,
+        "manifestParses": 32,
+        "osvRowParses": 2048,
+        "diskPackumentReads": 0,
+        "publicCopyParses": 0,
+        "externalNetwork": 0,
+        "medianWallMs": 118.298,
+        "medianPeakRssBytes": 53379072,
+        "samples": [
+          {
+            "wallMs": 79.1049,
+            "peakRssBytes": 53411840
+          },
+          {
+            "wallMs": 130.6608,
+            "peakRssBytes": 53092352
+          },
+          {
+            "wallMs": 104.306,
+            "peakRssBytes": 53628928
+          },
+          {
+            "wallMs": 122.1796,
+            "peakRssBytes": 52830208
+          },
+          {
+            "wallMs": 118.298,
+            "peakRssBytes": 53379072
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "artifact": 15332640262,
+  "workflowRun": 46316799921,
+  "zipSha256": "9bb2df773bfa65aff98331f2de607a694898ef1ea74c94fc6f53a829a9ed88f4",
+  "archives": {
+    "baseline": [
+      {
+        "name": "@tailwindcss/vite",
+        "version": "4.3.1",
+        "bytes": 5503,
+        "sha256": "f38c5db9da21e150ca11a7563a8d7d23488e45cd33697ee650ad0116988ad22c",
+        "integrity": "sha512-hItDHuIIlEV61R+faXu66s1K36aTurO/Qw0e45Vskz57gXl9pWOT6eg3zmcEui6CZXddbN7zd41bwmvag4JGwQ=="
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.1",
+        "bytes": 182564,
+        "sha256": "4ace1427e4de9ed1937693d43c49092f9109a753a36b18401976b61e973e3f20",
+        "integrity": "sha512-hk+TB1m+K8CYNrP6rjQaq/Y+4Zylwpa87mLYBKCunwnnQ9p+fHb7kmSfGqyEJoxF/O6CDyABWVFEafNSYKll+Q=="
+      },
+      {
+        "name": "vite",
+        "version": "8.1.4",
+        "bytes": 549023,
+        "sha256": "cf5c2d9bb7f9874ca48eae6b6401aab7a27d2080a574a28239aa69efae5de28c",
+        "integrity": "sha512-bTT9PsdWO+MQMNG9ZXIP/qM9wGh37DFxTV/sPq9cFpHr3w4jkgef032PkAL9jAqhk3Nz8NQw3O8n6/xFkqO4QQ=="
+      }
+    ],
+    "recipient": [
+      {
+        "name": "@tailwindcss/vite",
+        "version": "4.3.2",
+        "bytes": 5505,
+        "sha256": "27d6c8e5161318b0edee4a71959cf97e63e6016a8bd4e4314e65a0315917b32a",
+        "integrity": "sha512-eHpMeX4JXfVNJDEcsouTeCBubJBTcTLigeaw/NTUW6PB5ATKKXdyonnXgTBX2VuRbjz1hjfz6C5XAhr52ImQXA=="
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.3.2",
+        "bytes": 182635,
+        "sha256": "3673da9004404d12d4672bb5d002945319c2b3dea8c13ea022fdd33a3e260e62",
+        "integrity": "sha512-WtctNNSH8A9jlMIqxzuYumOHU5uGZyRv0Q5svQl+oEPy5w84YpBxdb7MdqyiSPQge5jTJ6zFQLq0PFygdccSBA=="
+      },
+      {
+        "name": "vite",
+        "version": "8.1.4",
+        "bytes": 549023,
+        "sha256": "cf5c2d9bb7f9874ca48eae6b6401aab7a27d2080a574a28239aa69efae5de28c",
+        "integrity": "sha512-bTT9PsdWO+MQMNG9ZXIP/qM9wGh37DFxTV/sPq9cFpHr3w4jkgef032PkAL9jAqhk3Nz8NQw3O8n6/xFkqO4QQ=="
+      }
+    ]
+  },
+  "identities": [
+    "9c6655c6fd3bedc00dc89c823422a1fd5c7aadcfff82383e385633e52bbf13f2  baseline/package-lock.json",
+    "0f59386f9a956125cb3d63e525fdfe82493b4e7916ff8c9da95aab3d2b89a976  recipient/package-lock.json",
+    "5f99d7ddbe4ea5f55d9e9bd81d54bc6ea9fb70aa16a08abe3bb508a11e6ae662  baseline/scripts/verify.mjs",
+    "90d6c31586b252242ddef35efa559c13c4dc7c64ab2547008829111c1885deee  recipient/component-sources.css"
+  ],
+  "held": "text-green-500: missing",
+  "repair": "text-green-500: present",
+  "scope": "PINNED_LINUX_UPSTREAM_RECIPIENT"
+}
