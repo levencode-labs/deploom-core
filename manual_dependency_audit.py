@@ -31,10 +31,28 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 from dateutil.relativedelta import relativedelta
 
 from cli_io import configure_utf8_stdio
+from registry_privacy import standalone_audit_block_reason
 
 SECTIONS = ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies")
 AUDIT_ROOT_SECTIONS = ("dependencies", "devDependencies", "optionalDependencies")
 SEVERITIES = ("critical", "high", "moderate", "low", "unknown")
+
+
+class ManualAuditPolicyError(ValueError):
+    """The standalone helper cannot satisfy the host's native network policy."""
+
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(
+            f"{code}: use MCP audit_dependencies with the host-approved audit route; "
+            "keep a blocked or UNKNOWN result when that route is unavailable."
+        )
+
+
+def _require_standalone_audit_policy(runtime_env=None) -> None:
+    reason = standalone_audit_block_reason(os.environ, runtime_env)
+    if reason:
+        raise ManualAuditPolicyError(reason)
 
 
 def read_json(path: Path) -> Dict[str, Any]:
@@ -518,6 +536,9 @@ def direct_dependencies(project: Path) -> List[Dict[str, str]]:
 
 
 def run(command: List[str], cwd: Path, env: Optional[Dict[str, str]] = None, timeout: Optional[int] = None) -> Tuple[int, str, str]:
+    # This is the standalone subprocess adapter. The MCP worker supplies its
+    # own admitted Runner instead of asking this helper to enforce egress.
+    _require_standalone_audit_policy(env)
     if not command:
         return 127, "", "cannot execute empty command"
 
@@ -1504,6 +1525,7 @@ def run_audit(
     yarn_audit_engine: Optional[str] = None,
     runtime_env: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
+    _require_standalone_audit_policy(runtime_env)
     if manager == "yarn":
         mode = str(
             yarn_audit_engine
@@ -1935,6 +1957,7 @@ def build_report(
     max_known_low: Optional[int] = None,
     runtime_env: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
+    _require_standalone_audit_policy(runtime_env)
     manager = package_manager(project)
     deps = direct_dependencies(project)
     policies = load_lag_policies(dashboard_state, project_name)
@@ -2050,20 +2073,25 @@ def main() -> int:
         raise SystemExit(f"package.json not found: {project / 'package.json'}")
     dashboard_state = Path(args.dashboard_state).expanduser().resolve() if args.dashboard_state else None
     audit_workspace = Path(args.audit_workspace).expanduser().resolve() if args.audit_workspace else None
-    report = build_report(
-        project,
-        args.project_name,
-        args.registry,
-        args.lag_months,
-        dashboard_state,
-        audit_workspace,
-        yarn_audit_engine=args.yarn_audit_engine,
-        target_level=args.target_level,
-        min_lag_ok_pct=args.min_lag_ok_pct,
-        max_known_high=args.max_known_high,
-        max_known_moderate=args.max_known_moderate,
-        max_known_low=args.max_known_low,
-    )
+    try:
+        report = build_report(
+            project,
+            args.project_name,
+            args.registry,
+            args.lag_months,
+            dashboard_state,
+            audit_workspace,
+            yarn_audit_engine=args.yarn_audit_engine,
+            target_level=args.target_level,
+            min_lag_ok_pct=args.min_lag_ok_pct,
+            max_known_high=args.max_known_high,
+            max_known_moderate=args.max_known_moderate,
+            max_known_low=args.max_known_low,
+        )
+    except ManualAuditPolicyError as exc:
+        print(json.dumps({"complete": False, "auditComplete": False,
+                          "error": {"code": exc.code, "message": str(exc)}}, ensure_ascii=False), file=sys.stderr)
+        return 2
     md = markdown(report, args.lang)
     print(md)
     if args.json_out:

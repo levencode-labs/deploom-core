@@ -209,6 +209,17 @@ def refine_transition_safe_groups(
         missing = sorted(expected - set(target_assignment))
         raise ValueError(f"transition target assignment is missing: {', '.join(missing)}")
 
+    # The normal planner supplies a solved assignment, but this API must not
+    # label an out-of-domain target safe. The recorded baseline may be outside
+    # the final candidate domain when an upgrade is required.
+    outside_domain = tuple(
+        f"INVALID_TARGET_ENDPOINT: OUTSIDE_DOMAIN: {package.name}@{target_assignment[package.name]}"
+        for package in model.packages
+        if target_assignment[package.name] not in package.domain
+    )
+    if outside_domain:
+        return TransitionSafetyResult(groups=(), unresolved=outside_domain)
+
     # shortcut: grouped cardinalities need a dedicated transition proof before support.
     if model.cardinalities:
         return TransitionSafetyResult(

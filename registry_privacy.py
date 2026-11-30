@@ -31,3 +31,25 @@ def private_package(package: str, private_scopes: str) -> bool:
         return package.partition("/")[0].lower() in normalize_private_scopes(private_scopes)
     except ValueError:
         return True
+
+
+def standalone_audit_block_reason(host_environment, runtime_environment=None) -> str:
+    """The standalone helper cannot enforce a guarded native audit route.
+
+    A supplied command environment may add restrictions, but cannot erase the
+    host's policy. The MCP worker owns its separate admitted native Runner.
+    """
+    environments = (host_environment,) if runtime_environment is None else (host_environment, runtime_environment)
+    has_private_scopes = False
+    for environment in environments:
+        for key in ("DEPLOOM_DRAFT_PRIVATE_SCOPES", "DEPLOOM_MCP_PRIVATE_SCOPES"):
+            try:
+                has_private_scopes = bool(normalize_private_scopes(environment.get(key, ""))) or has_private_scopes
+            except (ValueError, TypeError, AttributeError):
+                return "INVALID_PRIVATE_SCOPES"
+    if any(environment.get(key) == "1" for environment in environments for key in (
+        "DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE", "DEPLOOM_MCP_DISABLE_EXTERNAL_EVIDENCE",
+        "DEPLOOM_MCP_LOCAL_CACHE_ONLY", "DEPLOOM_MCP_RECORDS_MIRROR_ONLY",
+    )):
+        return "NETWORK_POLICY_REQUIRES_GUARDED_AUDIT"
+    return "PRIVATE_SCOPE_POLICY_REQUIRES_GUARDED_AUDIT" if has_private_scopes else ""
