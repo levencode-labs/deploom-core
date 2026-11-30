@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "rows": [
+    "O02",
+    "A01"
+  ],
+  "source": {
+    "merge": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+    "head": "7e3fe96696270014de6782ea224514c47439b293",
+    "tree": "201d4b2d1d221034a0ee8b6148819c6aaaddb583"
+  },
+  "conditionalOptIn": "The public anonymous planning lane keeps original proxy and TLS settings with an independent cookie jar. Credentialed routes use the unchanged guarded binding.",
+  "baseline": [
+    {
+      "mcp": "95ba8c5b22928635c82e1d1ba4a2bd0105a97d47",
+      "core": "ecdc60ae3bea362ef8c13b3d71eb90ca77e58883",
+      "run": 46320011984,
+      "observed": "CANDIDATE_SEARCH_TRUNCATED"
+    },
+    {
+      "mcp": "b2098f0b6dde8ccbb00176db443256d712d9eca1",
+      "core": "ecdc60ae3bea362ef8c13b3d71eb90ca77e58883",
+      "run": 46321211970,
+      "observed": "Complete search, verified proxy and OSV, blocked/null target"
+    },
+    {
+      "mcp": "3cd004bfb21b6ec0a6f39d99d96792333d86402d",
+      "core": "cd297b6272bca22e1aa021be6534a0fbe4613e71",
+      "run": 46324647053,
+      "observed": "UNKNOWN_METADATA before live OSV assessment, exact hosted response header unavailable"
+    }
+  ],
+  "nativeSuite": {
+    "host": "Windows x64",
+    "python": "3.14.3",
+    "requests": "2.34.2",
+    "tests": 131,
+    "testsExit": 0
+  },
+  "stagedProxy": {
+    "completeCandidateSearch": true,
+    "coreReleaseInventoryVerified": true,
+    "coreRevision": "7e3fe96696270014de6782ea224514c47439b293",
+    "diagnosticBlueprintAssessment": {
+      "postPlanCritical": 0,
+      "postPlanGoal": "feasible",
+      "postPlanHigh": 0,
+      "postPlanLagOk": 1,
+      "postPlanLagOkPct": 100,
+      "postPlanLow": 0,
+      "postPlanModerate": 1,
+      "postPlanPolicyRequired": 1,
+      "postPlanPolicyShortfall": 0,
+      "postPlanReserveRequired": 1,
+      "postPlanReserveShortfall": 0,
+      "postPlanScopeTotal": 1,
+      "postPlanSecurityKnown": 1,
+      "postPlanSecurityTotal": 1,
+      "postPlanSecurityUnknown": 0,
+      "postPlanShortfall": 0,
+      "postPlanTargetLevel": "yellow"
+    },
+    "diagnosticManifestMetadata": {
+      "metadataKnown": 1,
+      "metadataTotal": 1,
+      "osvUnknown": 0,
+      "postPlanGoal": "feasible",
+      "postPlanSecurityKnown": 1,
+      "postPlanSecurityTotal": 1,
+      "postPlanSecurityUnknown": 0,
+      "securityKnown": 1,
+      "securityTotal": 1,
+      "securityUnknown": 0
+    },
+    "diagnosticPlanRow": {
+      "candidateSearchTruncated": false,
+      "current": "4.17.20",
+      "draftUnknown": "",
+      "package": "lodash",
+      "reason": "C/H можно быстро закрыть конкретным target; срочный, но небольшой security MR",
+      "scanState": "done",
+      "status": "proposed",
+      "target": "4.18.0"
+    },
+    "draftStatus": "DRAFT_READY",
+    "effectiveDraftMaxCandidates": 8,
+    "mcpOk": true,
+    "note": "Planning evidence only: no installed-tree or runtime security proof.",
+    "preflightVulnerabilityRecords": 4,
+    "projectUnchanged": true,
+    "proxyConnects": {
+      "api.osv.dev": 5,
+      "registry.npmjs.org": 1
+    },
+    "registryDiagnosticProjectionConfirmed": true,
+    "requestedDraftMaxCandidates": 8,
+    "securityKnown": 1,
+    "securityTotal": 1,
+    "stage": "mcp-core-osv",
+    "status": "LIVE_OSV_CONFIRMED",
+    "statusCounts": {
+      "PROPOSED": 1
+    },
+    "job": 141544204649,
+    "run": 46325810360
+  },
+  "stagedD1": [
+    {
+      "job": 141544204589,
+      "gate": "GO",
+      "modelCalls": 0,
+      "requests": [
+        [
+          "LEGACY_PINNED",
+          true,
+          "NO_TARGET",
+          null,
+          "OTHER_OR_NONE"
+        ],
+        [
+          "LATEST_IN_APPROVED_5",
+          true,
+          "PROPOSED",
+          "5.6.2",
+          "OTHER_OR_NONE"
+        ],
+        [
+          "LEGACY_REQUIRED",
+          true,
+          "PROPOSED",
+          "5.0.0",
+          "OTHER_OR_NONE"
+        ],
+        [
+          "ORIGINAL_EXACT_5_3_0",
+          true,
+          "PROPOSED",
+          "5.3.0",
+          "OTHER_OR_NONE"
+        ],
+        [
+          "SEPARATE_MAJOR5_5_6_2",
+          true,
+          "PROPOSED",
+          "5.6.2",
+          "OTHER_OR_NONE"
+        ],
+        [
+          "SEPARATE_CURRENT_POLICY_MIN_6_0_0",
+          true,
+          "PROPOSED",
+          "6.0.0",
+          "OTHER_OR_NONE"
+        ]
+      ]
+    },
+    {
+      "job": 141544204792,
+      "gate": "GO",
+      "modelCalls": 0,
+      "requests": [
+        [
+          "LEGACY_PINNED",
+          true,
+          "NO_TARGET",
+          null,
+          "OTHER_OR_NONE"
+        ],
+        [
+          "LATEST_IN_APPROVED_5",
+          true,
+          "PROPOSED",
+          "5.6.2",
+          "OTHER_OR_NONE"
+        ],
+        [
+          "LEGACY_REQUIRED",
+          true,
+          "PROPOSED",
+          "5.0.0",
+          "OTHER_OR_NONE"
+        ],
+        [
+          "ORIGINAL_EXACT_5_3_0",
+          true,
+          "PROPOSED",
+          "5.3.0",
+          "OTHER_OR_NONE"
+        ],
+        [
+          "SEPARATE_MAJOR5_5_6_2",
+          true,
+          "PROPOSED",
+          "5.6.2",
+          "OTHER_OR_NONE"
+        ],
+        [
+          "SEPARATE_CURRENT_POLICY_MIN_6_0_0",
+          true,
+          "PROPOSED",
+          "6.0.0",
+          "OTHER_OR_NONE"
+        ]
+      ]
+    }
+  ],
+  "mergedCoreProxy": {
+    "completeCandidateSearch": true,
+    "coreReleaseInventoryVerified": true,
+    "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+    "diagnosticBlueprintAssessment": {
+      "postPlanCritical": 0,
+      "postPlanGoal": "feasible",
+      "postPlanHigh": 0,
+      "postPlanLagOk": 1,
+      "postPlanLagOkPct": 100,
+      "postPlanLow": 0,
+      "postPlanModerate": 1,
+      "postPlanPolicyRequired": 1,
+      "postPlanPolicyShortfall": 0,
+      "postPlanReserveRequired": 1,
+      "postPlanReserveShortfall": 0,
+      "postPlanScopeTotal": 1,
+      "postPlanSecurityKnown": 1,
+      "postPlanSecurityTotal": 1,
+      "postPlanSecurityUnknown": 0,
+      "postPlanShortfall": 0,
+      "postPlanTargetLevel": "yellow"
+    },
+    "diagnosticManifestMetadata": {
+      "metadataKnown": 1,
+      "metadataTotal": 1,
+      "osvUnknown": 0,
+      "postPlanGoal": "feasible",
+      "postPlanSecurityKnown": 1,
+      "postPlanSecurityTotal": 1,
+      "postPlanSecurityUnknown": 0,
+      "securityKnown": 1,
+      "securityTotal": 1,
+      "securityUnknown": 0
+    },
+    "diagnosticPlanRow": {
+      "candidateSearchTruncated": false,
+      "current": "4.17.20",
+      "draftUnknown": "",
+      "package": "lodash",
+      "reason": "C/H можно быстро закрыть конкретным target; срочный, но небольшой security MR",
+      "scanState": "done",
+      "status": "proposed",
+      "target": "4.18.0"
+    },
+    "draftStatus": "DRAFT_READY",
+    "effectiveDraftMaxCandidates": 8,
+    "mcpOk": true,
+    "note": "Planning evidence only: no installed-tree or runtime security proof.",
+    "preflightVulnerabilityRecords": 4,
+    "projectUnchanged": true,
+    "proxyConnects": {
+      "api.osv.dev": 5,
+      "registry.npmjs.org": 1
+    },
+    "registryDiagnosticProjectionConfirmed": true,
+    "requestedDraftMaxCandidates": 8,
+    "securityKnown": 1,
+    "securityTotal": 1,
+    "stage": "mcp-core-osv",
+    "status": "LIVE_OSV_CONFIRMED",
+    "statusCounts": {
+      "PROPOSED": 1
+    },
+    "run": 46326437625,
+    "job": 141546201119
+  }
+}
