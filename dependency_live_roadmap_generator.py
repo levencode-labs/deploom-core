@@ -25699,6 +25699,23 @@ def _draft_audit_command_block(policy_hash: str, language: str, ctx: Mapping[str
     """The ready-to-run manual_dependency_audit.py PowerShell command with real
     values substituted (batch B3 contract) plus the engine/accuracy rationale
     delivered directly in the prompt."""
+    from registry_privacy import standalone_audit_block_reason
+
+    blocked = standalone_audit_block_reason(os.environ)
+    if blocked:
+        if language == "ru":
+            return (
+                f"Host policy: `{blocked}`. Для аудита используй MCP `audit_dependencies` с разрешённым host маршрутом. "
+                "Самостоятельный helper не обеспечивает ограничения сети и приватных scopes. Если MCP недоступен "
+                "или отказывает по политике, сохрани blocked/UNKNOWN и укажи недостающее разрешение или evidence. "
+                "Не обходи ограничение прямым npm/yarn audit или npm view и не отключай host policy."
+            )
+        return (
+            f"Host policy: `{blocked}`. Use MCP `audit_dependencies` with the host-approved audit route. "
+            "The standalone helper cannot enforce network or private-scope restrictions. If MCP is unavailable "
+            "or refuses under policy, preserve blocked/UNKNOWN and identify the missing authorization or evidence. "
+            "Do not bypass the restriction with npm/yarn audit or npm view, or disable the host policy."
+        )
     tool_root = str(ctx.get("toolRoot") or Path(__file__).resolve().parent)
     project_path = str(ctx.get("projectPath") or "<candidate-project>")
     project_name = str(ctx.get("projectName") or "<project-name>")
@@ -25750,7 +25767,7 @@ def _draft_audit_command_block(policy_hash: str, language: str, ctx: Mapping[str
             + "\n\n"
             + f"- `policyHash` этого run: `{policy_hash}`; подставляй пользовательскую политику, а не константы примера.\n"
             + "- Если задана per-package политика (dashboard-state), передавай её через `--dashboard-state`.\n"
-            + "- Проект именно Yarn: `--lag-months/--min-lag-ok-pct/--max-known-high` берутся из политики выше; "
+            + "- `--lag-months/--min-lag-ok-pct/--max-known-high` берутся из политики запуска выше; "
             + "проверь, что все флаги поддерживаются текущей версией helper (иначе threshold невыразим — это честное ограничение, не скрывай расхождение)."
         )
     return (
@@ -25758,7 +25775,7 @@ def _draft_audit_command_block(policy_hash: str, language: str, ctx: Mapping[str
         + "\n\n"
         + f"- `policyHash` of this run: `{policy_hash}`; substitute the user policy, not example constants.\n"
         + "- If a per-package policy exists (dashboard-state), pass it via `--dashboard-state`.\n"
-        + "- The project is Yarn: `--lag-months/--min-lag-ok-pct/--max-known-high` come from the policy above; "
+        + "- `--lag-months/--min-lag-ok-pct/--max-known-high` come from the run policy above; "
         + "verify the flags are supported by the installed helper (otherwise the threshold is simply not expressible - an honest limitation, not a hidden drift)."
     )
 
@@ -25999,6 +26016,8 @@ def build_draft_prompt(
 
     contract = contract_from_snapshot(snapshot if snapshot is not None else policy_snapshot_from_env())
     lines += decision_contract_prompt(contract, language)
+    from registry_privacy import standalone_audit_block_reason
+    audit_helper_blocked = bool(standalone_audit_block_reason(os.environ))
     ctx = execution_context or {}
     registry = str(ctx.get("registry") or "").strip()
     registry_note = "—" if not registry else "см. ниже (без credentials)"
@@ -26079,16 +26098,21 @@ def build_draft_prompt(
             "",
         ]
         lines += [
-            "## Аудит уязвимостей (штатная команда, подставлены реальные значения)",
+            "## Аудит уязвимостей",
             "",
             _draft_audit_command_block(policy_hash, language, ctx, artifact_root) + "",
-            "- НЕ заменяй helper прямым `yarn audit`: Yarn `auto` сейчас означает изолированный npm-lock-bridge; "
-            "корневой yarn.lock остаётся каноническим, сгенерированный package-lock не попадает в исходный проект.",
-            "- `accuracy=npm-resolved-approximation` — сверка по другому разрешённому графу, а не точное доказательство "
-            "безопасности Yarn-графа; не выдавай approximate/trusted за canonical pass.",
-            "- Для строгой canonical проверки используй `--yarn-audit-engine yarn-inventory`: точные package/version из "
-            "yarn.lock через npm security endpoint без нового разрешения диапазонов; неполный inventory/registry — "
-            "unknown, не zero.",
+        ]
+        if not audit_helper_blocked:
+            lines += [
+                "- НЕ заменяй helper прямым `yarn audit`: Yarn `auto` сейчас означает изолированный npm-lock-bridge; "
+                "корневой yarn.lock остаётся каноническим, сгенерированный package-lock не попадает в исходный проект.",
+                "- `accuracy=npm-resolved-approximation` — сверка по другому разрешённому графу, а не точное доказательство "
+                "безопасности Yarn-графа; не выдавай approximate/trusted за canonical pass.",
+                "- Для строгой canonical проверки используй `--yarn-audit-engine yarn-inventory`: точные package/version из "
+                "yarn.lock через npm security endpoint без нового разрешения диапазонов; неполный inventory/registry — "
+                "unknown, не zero.",
+            ]
+        lines += [
             "- Выводи отдельно: OSV/direct (генератор), canonical inventory и npm bridge. До/после сравнивай ОДИН engine "
             "и одну единицу подсчёта; храни время и источник adivsories, coverage, raw evidence.",
             "- Exit code аудита интерпретируй по структурированному результату: findings и failure получения данных — "
@@ -26221,16 +26245,21 @@ def build_draft_prompt(
             "",
         ]
         lines += [
-            "## Vulnerability audit (canonical helper command, real values substituted)",
+            "## Vulnerability audit",
             "",
             _draft_audit_command_block(policy_hash, language, ctx, artifact_root) + "",
-            "- Do NOT replace the helper with a plain `yarn audit`: Yarn `auto` currently means an isolated npm-lock-"
-            "bridge; the root yarn.lock stays canonical and the generated package-lock never lands in the project.",
-            "- `accuracy=npm-resolved-approximation` is a cross-check against another resolved graph, not proof of "
-            "security of the Yarn graph; do not present approximate/trusted as a canonical pass.",
-            "- For a strict canonical check use `--yarn-audit-engine yarn-inventory`: exact package/version from "
-            "yarn.lock via the npm security endpoint without re-resolving ranges; an incomplete inventory/registry is "
-            "unknown, not zero.",
+        ]
+        if not audit_helper_blocked:
+            lines += [
+                "- Do NOT replace the helper with a plain `yarn audit`: Yarn `auto` currently means an isolated npm-lock-"
+                "bridge; the root yarn.lock stays canonical and the generated package-lock never lands in the project.",
+                "- `accuracy=npm-resolved-approximation` is a cross-check against another resolved graph, not proof of "
+                "security of the Yarn graph; do not present approximate/trusted as a canonical pass.",
+                "- For a strict canonical check use `--yarn-audit-engine yarn-inventory`: exact package/version from "
+                "yarn.lock via the npm security endpoint without re-resolving ranges; an incomplete inventory/registry is "
+                "unknown, not zero.",
+            ]
+        lines += [
             "- Report separately: OSV/direct (generator), canonical inventory, and npm bridge. Before/after must use "
             "the SAME engine and the same counting unit; keep advisory source/time, coverage, raw evidence.",
             "- Interpret the audit exit code from the structured result: findings and data-fetch failure are different "

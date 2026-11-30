@@ -20,7 +20,7 @@ For an application migration, start with the [npm installer and walkthrough](htt
 
 ### Check the engine from source
 
-Supported Core Python range: **3.12–3.13** (`>=3.12,<3.14`). From a clean checkout:
+Supported Core Python range: **3.12–3.14** (`>=3.12,<3.15`). From a clean checkout:
 
 ```sh
 python -m venv .venv
@@ -42,6 +42,23 @@ Use the interpreter from your virtual environment if `python` resolves elsewhere
 - Supports constrained npm workspace scenarios, but does **not** claim arbitrary monorepo, lockfile, or runtime correctness from a static assignment.
 
 A Draft proposal is **`PLANNING_ONLY` / `NOT_VERIFIED`**. An accepted lockfile, a clean install, effective dependency providers, project checks, and runtime acceptance are separate results.
+
+### Manual audit under a host policy
+
+The standalone `manual_dependency_audit.py` helper runs native package-manager
+commands. When the host configures private scopes or restricts network evidence,
+use MCP `audit_dependencies`, which admits the inventory and controls its native
+audit route. The standalone helper refuses these host policies before native
+dispatch with a typed error. A blocked or unavailable guarded route remains
+`UNKNOWN`. Ordinary explicit registry and mirror audits without a restrictive
+host policy retain the standalone helper path.
+
+This admission check covers `DEPLOOM_DRAFT_PRIVATE_SCOPES`,
+`DEPLOOM_MCP_PRIVATE_SCOPES`, `DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE`,
+`DEPLOOM_MCP_DISABLE_EXTERNAL_EVIDENCE`, `DEPLOOM_MCP_LOCAL_CACHE_ONLY`, and
+`DEPLOOM_MCP_RECORDS_MIRROR_ONLY`. Migration and knowledge-only flags retain
+their separate scope. These settings do not provide a system-wide network
+sandbox for package managers, installation scripts, or project commands.
 
 ## Where it fits
 

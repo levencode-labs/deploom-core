@@ -24,6 +24,33 @@ class PeerSolverTransitionTests(unittest.TestCase):
             assignment = transition_assignment_for_groups(current, target, groups, applied)
             self.assertEqual("", model.assignment_issue(assignment), (groups, applied, assignment))
 
+    def test_target_outside_model_domain_is_not_a_safe_transition(self):
+        model = PeerOptimizationModel(packages=(package("a"),), objective_width=1)
+        current, target = {"a": "1"}, {"a": "3"}
+        self.assertEqual("", model.validation_issue())
+        self.assertEqual("OUTSIDE_DOMAIN: a@3", model.assignment_issue(target))
+
+        result = refine_transition_safe_groups(model, current, target)
+
+        self.assertFalse(result.safe)
+        self.assertEqual((), result.groups)
+        self.assertEqual(("INVALID_TARGET_ENDPOINT: OUTSIDE_DOMAIN: a@3",), result.unresolved)
+
+    def test_recorded_current_version_may_be_outside_final_candidate_domain(self):
+        # A required upgrade can exclude the installed baseline from the final
+        # candidate domain. Domain admission must not reject that starting point.
+        variable = dataclasses.replace(package("a"), domain=("2",), scores=(("2", (1,)),))
+        model = PeerOptimizationModel(packages=(variable,), objective_width=1)
+        current, target = {"a": "1"}, {"a": "2"}
+        self.assertEqual("", model.validation_issue())
+        self.assertEqual("OUTSIDE_DOMAIN: a@1", model.assignment_issue(current))
+        self.assertEqual("", model.assignment_issue(target))
+
+        result = refine_transition_safe_groups(model, current, target)
+
+        self.assertTrue(result.safe, result.unresolved)
+        self.assertEqual((("a",),), result.groups)
+
     def test_cardinality_rejects_transition_with_valid_endpoints_and_invalid_intermediate_states(self):
         current = {"a": "1", "b": "2"}
         target = {"a": "2", "b": "1"}
