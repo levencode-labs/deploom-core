@@ -147,12 +147,20 @@ class ExactVersionObjectiveTests(unittest.TestCase):
                      "dist": {"tarball": f"{self.REGISTRY}/sample-lib/-/sample-lib-2.3.0.tgz"}}
         self.client.registry_exact_version_manifest.return_value = (
             confirmed, "EXACT_VERSION_METADATA_ADMITTED")
-        roadmap.apply_decision_contract_targets({"synthetic": [row]}, self.client)
-        self.assertEqual("2.3.0", row.target_default)
-        self.assertEqual("1.0.0", row.requested_spec, "source declaration remains baseline evidence")
-        self.assertIn("2.3.0", self.client.npm_cache["sample-lib"]["versions"])
-        self.assertEqual(["2.3.0", "1.0.0"],
-                         roadmap._candidate_domain(row, "default", self.client))
+        context, _ = self.client.metadata_request_context()
+        original = self.client._admit_owned_packument(
+            row.name, self.client.npm_cache[row.name], context,
+            credentials=roadmap.ANONYMOUS_REQUEST_CREDENTIALS,
+        )
+        self.client.npm_cache[row.name] = original
+        with self.client.planning_metadata():
+            roadmap.apply_decision_contract_targets({"synthetic": [row]}, self.client)
+            self.assertEqual("2.3.0", row.target_default)
+            self.assertEqual("1.0.0", row.requested_spec, "source declaration remains baseline evidence")
+            self.assertEqual(["2.3.0", "1.0.0"],
+                             roadmap._candidate_domain(row, "default", self.client))
+        self.assertIs(original, self.client.npm_cache[row.name])
+        self.assertNotIn("2.3.0", self.client.npm_cache[row.name]["versions"])
 
     def test_version_endpoint_guards_identity_origin_and_missing_target(self):
         fetch = roadmap.LiveDataClient.registry_exact_version_manifest
