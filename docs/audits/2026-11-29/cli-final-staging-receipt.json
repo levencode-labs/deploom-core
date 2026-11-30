@@ -1,0 +1,974 @@
+{
+  "observedAt": "2026-11-30 00:59:58 UTC",
+  "releaseDecision": "NO_GO",
+  "codeState": "MERGED_NONPUBLISHING_CANDIDATE",
+  "candidateVersions": {
+    "core": "0.1.23",
+    "mcp": "0.2.35",
+    "cli": "0.2.32"
+  },
+  "publicVersions": {
+    "core": "0.1.22",
+    "mcp": "0.2.34",
+    "cli": "0.2.31",
+    "knowledgeRevision": 67
+  },
+  "verifiedPostmergeMcp": {
+    "run": 46327460279,
+    "artifact": 15336900967,
+    "archive": "ba7dbe48c72f6e3f7d27cbaeac876446b0b868d3fd12f870c131a4c6db6af82a",
+    "mcp": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
+    "core": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+    "size": 6665275,
+    "wheel": "275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f",
+    "wheelBytes": 3292542,
+    "sdist": "fe7238759fcd7a63f7b8fa9c12f008fad9f9a266a4e1025a10fc1fd46d215c4c",
+    "sdistBytes": 3398681,
+    "coreContentSha256": "1026b9f8d09c05bacd70a61c1a0b0df1fa3eb054a80735242c87ded3e27a1beb"
+  },
+  "lifecycle": {
+    "head": "380c7f9a0f7c28c106e3aa2dab5cd9e8ba533394",
+    "merge": "ac7b38aeec990323bd19b6a7acdff9d3aa2fa84e",
+    "tree": "4898a1be6e783a8a47be028c0ebd3295896e2168",
+    "run": 46329701587,
+    "profiles": [
+      [
+        141556607008,
+        "Native darwin-arm64"
+      ],
+      [
+        141556607009,
+        "Native linux-arm64"
+      ],
+      [
+        141556607024,
+        "Native linux-x64"
+      ],
+      [
+        141556669305,
+        "Native win32-x64"
+      ]
+    ],
+    "artifacts": [
+      {
+        "id": 15337996388,
+        "name": "cli-postmerge-win32-x64",
+        "zipSha256": "783e0996c8ce166eb70e685e91ab910307df3d3fbf06a8ec4f3c742f6a3ea359",
+        "bytes": 50759944
+      },
+      {
+        "id": 15337278141,
+        "name": "cli-postmerge-linux-x64",
+        "zipSha256": "155bee405bfb2ff894ffc44720d71e4a104cf258b5823582704478348967c5e5",
+        "bytes": 106421810
+      },
+      {
+        "id": 15337278125,
+        "name": "cli-postmerge-darwin-arm64",
+        "zipSha256": "6623d4f8c58d266d075915b487c3296257acc365c9513e8e10756c5af95e09fa",
+        "bytes": 64590824
+      },
+      {
+        "id": 15337202368,
+        "name": "cli-postmerge-linux-arm64",
+        "zipSha256": "e8760172fc3e9ca4308df320d4fa20de4fb1161b45ad350a5e20bab6d2cf4999",
+        "bytes": 98636829
+      }
+    ],
+    "archiveHashType": "SHA-256 of the native TGZ",
+    "profileDetails": {
+      "darwin-arm64": {
+        "run": 46329701587,
+        "job": 141556607008,
+        "digest": "cf76b74f2d3bbe75d97b98845da089038a7d212d175df1dc7343181daa8f98e4",
+        "boundary": "macos-loopback-only",
+        "lifecycle": {
+          "previous": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "recovery": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "rollback": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "updated": [
+            "0.2.35",
+            "725cce877300630f1ebf1d4fb4402bbc1687c168"
+          ]
+        },
+        "proxyObservedRequests": 0,
+        "installedKnowledgeModes": {
+          "mirror-only": {
+            "results": [
+              {
+                "matchingCount": 0,
+                "snapshotSource": null,
+                "status": "snapshot-unavailable"
+              }
+            ],
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable"
+          },
+          "offline": {
+            "results": [
+              {
+                "matchingCount": 0,
+                "snapshotSource": null,
+                "status": "snapshot-unavailable"
+              }
+            ],
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable"
+          }
+        },
+        "status": "PASS"
+      },
+      "linux-arm64": {
+        "run": 46329701587,
+        "job": 141556607009,
+        "digest": "0875de51d6b256a9129e4618bef42fd8ba1fbbbe055b80a583dbc3ded12fa42d",
+        "boundary": "linux-loopback-only",
+        "lifecycle": {
+          "previous": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "recovery": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "rollback": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "updated": [
+            "0.2.35",
+            "725cce877300630f1ebf1d4fb4402bbc1687c168"
+          ]
+        },
+        "proxyObservedRequests": 0,
+        "installedKnowledgeModes": {
+          "mirror-only": {
+            "results": [
+              {
+                "matchingCount": 0,
+                "snapshotSource": null,
+                "status": "snapshot-unavailable"
+              }
+            ],
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable"
+          },
+          "offline": {
+            "results": [
+              {
+                "matchingCount": 0,
+                "snapshotSource": null,
+                "status": "snapshot-unavailable"
+              }
+            ],
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable"
+          }
+        },
+        "status": "PASS"
+      },
+      "linux-x64": {
+        "run": 46329701587,
+        "job": 141556607024,
+        "digest": "d32687a04b5a62011a0984506536281c5f858e3eb57eacb6f3514b2ec4b8c653",
+        "boundary": "linux-loopback-only",
+        "lifecycle": {
+          "previous": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "recovery": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "rollback": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "updated": [
+            "0.2.35",
+            "725cce877300630f1ebf1d4fb4402bbc1687c168"
+          ]
+        },
+        "proxyObservedRequests": 0,
+        "installedKnowledgeModes": {
+          "mirror-only": {
+            "results": [
+              {
+                "matchingCount": 0,
+                "snapshotSource": null,
+                "status": "snapshot-unavailable"
+              }
+            ],
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable"
+          },
+          "offline": {
+            "results": [
+              {
+                "matchingCount": 0,
+                "snapshotSource": null,
+                "status": "snapshot-unavailable"
+              }
+            ],
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable"
+          }
+        },
+        "status": "PASS"
+      },
+      "win32-x64": {
+        "run": 46329701587,
+        "job": 141556669305,
+        "digest": "cc5bb54a6d24be366e084de6beca45fa30e587a94ac6bf3ecfab13c343027bda",
+        "boundary": "proxy-observed",
+        "lifecycle": {
+          "previous": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "recovery": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "rollback": [
+            "0.2.34",
+            "8c65fc7311062169d1b1e058c5463a39efaed3d9"
+          ],
+          "updated": [
+            "0.2.35",
+            "725cce877300630f1ebf1d4fb4402bbc1687c168"
+          ]
+        },
+        "proxyObservedRequests": 0,
+        "installedKnowledgeModes": {
+          "mirror-only": {
+            "results": [
+              {
+                "matchingCount": 0,
+                "snapshotSource": null,
+                "status": "snapshot-unavailable"
+              }
+            ],
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable"
+          },
+          "offline": {
+            "results": [
+              {
+                "matchingCount": 0,
+                "snapshotSource": null,
+                "status": "snapshot-unavailable"
+              }
+            ],
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable"
+          }
+        },
+        "status": "PASS"
+      }
+    },
+    "windowsNetworkNone": "PASS: separate Windows Server Core clean install with no network and no system Visual C++ runtime"
+  },
+  "signedLauncher": {
+    "head": "c1b9a5f7ba1740ee4398c9409d98a493f2d43532",
+    "merge": "f2a69bf4cbf59972cc0b66bfe66f59178e8b28bf",
+    "tree": "777dc941305885049bd76fdda3f94182b07dc436",
+    "run": 46331290402,
+    "profiles": [
+      [
+        141563453099,
+        "Signed knowledge linux-arm64"
+      ],
+      [
+        141563453149,
+        "Signed knowledge darwin-arm64"
+      ],
+      [
+        141563453151,
+        "Signed knowledge linux-x64"
+      ],
+      [
+        141563453153,
+        "Signed knowledge win32-x64"
+      ]
+    ],
+    "status": "PASS 4/4 native staged profiles",
+    "archiveSourceRun": 46329701587,
+    "profileDetails": {
+      "linux-arm64": {
+        "job": 141563453099,
+        "archiveSha256": "0875de51d6b256a9129e4618bef42fd8ba1fbbbe055b80a583dbc3ded12fa42d",
+        "egressBoundary": "linux-loopback-only",
+        "fixtureSha256": "df7567314481c6d320a8c713a6c4bf36171b8c11122f064b22db83db2f17155a",
+        "indexSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+        "modes": {
+          "cache-only": {
+            "databaseUnchanged": true,
+            "diagnosticCoverage": {
+              "fullKnowledgeEdition": "UNKNOWN",
+              "osv": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "displayedQueries": 32,
+            "knowledgePolicy": {
+              "cachedKnowledgeEnabled": true,
+              "mirrorOnly": false
+            },
+            "matchingQueries": 32,
+            "recommendations": 55,
+            "reopenedDetail": {
+              "sameRecord": true,
+              "sameSourceCommit": true,
+              "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+              "status": "found"
+            },
+            "resultBytes": 32590,
+            "results": 32,
+            "runtime": {
+              "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+              "installedWheel": true,
+              "mcpVersion": "0.2.35",
+              "status": "READY"
+            },
+            "snapshotRevision": 67,
+            "snapshotSchema": 3,
+            "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+            "snapshotSource": "verified-pages",
+            "status": "ready",
+            "statuses": [
+              "found"
+            ]
+          },
+          "explicit-external-disable": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21306,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "disabled-by-policy",
+            "statuses": [
+              "disabled-by-policy"
+            ]
+          },
+          "explicit-knowledge-disable": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21306,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "disabled-by-policy",
+            "statuses": [
+              "disabled-by-policy"
+            ]
+          },
+          "invalid-signature": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21542,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable",
+            "statuses": [
+              "snapshot-unavailable"
+            ]
+          },
+          "mirror-only": {
+            "databaseUnchanged": true,
+            "diagnosticCoverage": {
+              "fullKnowledgeEdition": "UNKNOWN",
+              "osv": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "displayedQueries": 32,
+            "knowledgePolicy": {
+              "cachedKnowledgeEnabled": true,
+              "mirrorOnly": true
+            },
+            "matchingQueries": 32,
+            "recommendations": 55,
+            "reopenedDetail": {
+              "sameRecord": true,
+              "sameSourceCommit": true,
+              "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+              "status": "found"
+            },
+            "resultBytes": 32590,
+            "results": 32,
+            "runtime": {
+              "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+              "installedWheel": true,
+              "mcpVersion": "0.2.35",
+              "status": "READY"
+            },
+            "snapshotRevision": 67,
+            "snapshotSchema": 3,
+            "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+            "snapshotSource": "verified-pages",
+            "status": "ready",
+            "statuses": [
+              "found"
+            ]
+          },
+          "requested-shard-missing": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21542,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable",
+            "statuses": [
+              "snapshot-unavailable"
+            ]
+          }
+        },
+        "phase": "requested-shard-missing",
+        "proxyObservedRequests": [],
+        "publisherCommit": "c54e025418e44c9f8f858628cd6fc1b170e6fb5e",
+        "requestedBuckets": 30,
+        "requestedShards": 30,
+        "scope": "NONPUBLISHING_INSTALLED_QUALIFICATION",
+        "status": "PASS"
+      },
+      "darwin-arm64": {
+        "job": 141563453149,
+        "archiveSha256": "cf76b74f2d3bbe75d97b98845da089038a7d212d175df1dc7343181daa8f98e4",
+        "egressBoundary": "macos-loopback-only",
+        "fixtureSha256": "df7567314481c6d320a8c713a6c4bf36171b8c11122f064b22db83db2f17155a",
+        "indexSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+        "modes": {
+          "cache-only": {
+            "databaseUnchanged": true,
+            "diagnosticCoverage": {
+              "fullKnowledgeEdition": "UNKNOWN",
+              "osv": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "displayedQueries": 32,
+            "knowledgePolicy": {
+              "cachedKnowledgeEnabled": true,
+              "mirrorOnly": false
+            },
+            "matchingQueries": 32,
+            "recommendations": 55,
+            "reopenedDetail": {
+              "sameRecord": true,
+              "sameSourceCommit": true,
+              "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+              "status": "found"
+            },
+            "resultBytes": 32590,
+            "results": 32,
+            "runtime": {
+              "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+              "installedWheel": true,
+              "mcpVersion": "0.2.35",
+              "status": "READY"
+            },
+            "snapshotRevision": 67,
+            "snapshotSchema": 3,
+            "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+            "snapshotSource": "verified-pages",
+            "status": "ready",
+            "statuses": [
+              "found"
+            ]
+          },
+          "explicit-external-disable": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21306,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "disabled-by-policy",
+            "statuses": [
+              "disabled-by-policy"
+            ]
+          },
+          "explicit-knowledge-disable": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21306,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "disabled-by-policy",
+            "statuses": [
+              "disabled-by-policy"
+            ]
+          },
+          "invalid-signature": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21542,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable",
+            "statuses": [
+              "snapshot-unavailable"
+            ]
+          },
+          "mirror-only": {
+            "databaseUnchanged": true,
+            "diagnosticCoverage": {
+              "fullKnowledgeEdition": "UNKNOWN",
+              "osv": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "displayedQueries": 32,
+            "knowledgePolicy": {
+              "cachedKnowledgeEnabled": true,
+              "mirrorOnly": true
+            },
+            "matchingQueries": 32,
+            "recommendations": 55,
+            "reopenedDetail": {
+              "sameRecord": true,
+              "sameSourceCommit": true,
+              "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+              "status": "found"
+            },
+            "resultBytes": 32590,
+            "results": 32,
+            "runtime": {
+              "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+              "installedWheel": true,
+              "mcpVersion": "0.2.35",
+              "status": "READY"
+            },
+            "snapshotRevision": 67,
+            "snapshotSchema": 3,
+            "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+            "snapshotSource": "verified-pages",
+            "status": "ready",
+            "statuses": [
+              "found"
+            ]
+          },
+          "requested-shard-missing": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21542,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable",
+            "statuses": [
+              "snapshot-unavailable"
+            ]
+          }
+        },
+        "phase": "requested-shard-missing",
+        "proxyObservedRequests": [],
+        "publisherCommit": "c54e025418e44c9f8f858628cd6fc1b170e6fb5e",
+        "requestedBuckets": 30,
+        "requestedShards": 30,
+        "scope": "NONPUBLISHING_INSTALLED_QUALIFICATION",
+        "status": "PASS"
+      },
+      "linux-x64": {
+        "job": 141563453151,
+        "archiveSha256": "d32687a04b5a62011a0984506536281c5f858e3eb57eacb6f3514b2ec4b8c653",
+        "egressBoundary": "linux-loopback-only",
+        "fixtureSha256": "df7567314481c6d320a8c713a6c4bf36171b8c11122f064b22db83db2f17155a",
+        "indexSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+        "modes": {
+          "cache-only": {
+            "databaseUnchanged": true,
+            "diagnosticCoverage": {
+              "fullKnowledgeEdition": "UNKNOWN",
+              "osv": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "displayedQueries": 32,
+            "knowledgePolicy": {
+              "cachedKnowledgeEnabled": true,
+              "mirrorOnly": false
+            },
+            "matchingQueries": 32,
+            "recommendations": 55,
+            "reopenedDetail": {
+              "sameRecord": true,
+              "sameSourceCommit": true,
+              "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+              "status": "found"
+            },
+            "resultBytes": 32590,
+            "results": 32,
+            "runtime": {
+              "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+              "installedWheel": true,
+              "mcpVersion": "0.2.35",
+              "status": "READY"
+            },
+            "snapshotRevision": 67,
+            "snapshotSchema": 3,
+            "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+            "snapshotSource": "verified-pages",
+            "status": "ready",
+            "statuses": [
+              "found"
+            ]
+          },
+          "explicit-external-disable": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21306,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "disabled-by-policy",
+            "statuses": [
+              "disabled-by-policy"
+            ]
+          },
+          "explicit-knowledge-disable": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21306,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "disabled-by-policy",
+            "statuses": [
+              "disabled-by-policy"
+            ]
+          },
+          "invalid-signature": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21542,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable",
+            "statuses": [
+              "snapshot-unavailable"
+            ]
+          },
+          "mirror-only": {
+            "databaseUnchanged": true,
+            "diagnosticCoverage": {
+              "fullKnowledgeEdition": "UNKNOWN",
+              "osv": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "displayedQueries": 32,
+            "knowledgePolicy": {
+              "cachedKnowledgeEnabled": true,
+              "mirrorOnly": true
+            },
+            "matchingQueries": 32,
+            "recommendations": 55,
+            "reopenedDetail": {
+              "sameRecord": true,
+              "sameSourceCommit": true,
+              "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+              "status": "found"
+            },
+            "resultBytes": 32590,
+            "results": 32,
+            "runtime": {
+              "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+              "installedWheel": true,
+              "mcpVersion": "0.2.35",
+              "status": "READY"
+            },
+            "snapshotRevision": 67,
+            "snapshotSchema": 3,
+            "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+            "snapshotSource": "verified-pages",
+            "status": "ready",
+            "statuses": [
+              "found"
+            ]
+          },
+          "requested-shard-missing": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21542,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable",
+            "statuses": [
+              "snapshot-unavailable"
+            ]
+          }
+        },
+        "phase": "requested-shard-missing",
+        "proxyObservedRequests": [],
+        "publisherCommit": "c54e025418e44c9f8f858628cd6fc1b170e6fb5e",
+        "requestedBuckets": 30,
+        "requestedShards": 30,
+        "scope": "NONPUBLISHING_INSTALLED_QUALIFICATION",
+        "status": "PASS"
+      },
+      "win32-x64": {
+        "job": 141563453153,
+        "archiveSha256": "cc5bb54a6d24be366e084de6beca45fa30e587a94ac6bf3ecfab13c343027bda",
+        "egressBoundary": "proxy-observed",
+        "fixtureSha256": "df7567314481c6d320a8c713a6c4bf36171b8c11122f064b22db83db2f17155a",
+        "indexSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+        "modes": {
+          "cache-only": {
+            "databaseUnchanged": true,
+            "diagnosticCoverage": {
+              "fullKnowledgeEdition": "UNKNOWN",
+              "osv": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "displayedQueries": 32,
+            "knowledgePolicy": {
+              "cachedKnowledgeEnabled": true,
+              "mirrorOnly": false
+            },
+            "matchingQueries": 32,
+            "recommendations": 55,
+            "reopenedDetail": {
+              "sameRecord": true,
+              "sameSourceCommit": true,
+              "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+              "status": "found"
+            },
+            "resultBytes": 32590,
+            "results": 32,
+            "runtime": {
+              "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+              "installedWheel": true,
+              "mcpVersion": "0.2.35",
+              "status": "READY"
+            },
+            "snapshotRevision": 67,
+            "snapshotSchema": 3,
+            "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+            "snapshotSource": "verified-pages",
+            "status": "ready",
+            "statuses": [
+              "found"
+            ]
+          },
+          "explicit-external-disable": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21306,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "disabled-by-policy",
+            "statuses": [
+              "disabled-by-policy"
+            ]
+          },
+          "explicit-knowledge-disable": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21306,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "disabled-by-policy",
+            "statuses": [
+              "disabled-by-policy"
+            ]
+          },
+          "invalid-signature": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21542,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable",
+            "statuses": [
+              "snapshot-unavailable"
+            ]
+          },
+          "mirror-only": {
+            "databaseUnchanged": true,
+            "diagnosticCoverage": {
+              "fullKnowledgeEdition": "UNKNOWN",
+              "osv": "UNKNOWN",
+              "status": "UNKNOWN"
+            },
+            "displayedQueries": 32,
+            "knowledgePolicy": {
+              "cachedKnowledgeEnabled": true,
+              "mirrorOnly": true
+            },
+            "matchingQueries": 32,
+            "recommendations": 55,
+            "reopenedDetail": {
+              "sameRecord": true,
+              "sameSourceCommit": true,
+              "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+              "status": "found"
+            },
+            "resultBytes": 32590,
+            "results": 32,
+            "runtime": {
+              "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+              "installedWheel": true,
+              "mcpVersion": "0.2.35",
+              "status": "READY"
+            },
+            "snapshotRevision": 67,
+            "snapshotSchema": 3,
+            "snapshotSha256": "d9e8c0f3f08539005d8282d5ef6109a9e54cc27213899096444fb72058a3c972",
+            "snapshotSource": "verified-pages",
+            "status": "ready",
+            "statuses": [
+              "found"
+            ]
+          },
+          "requested-shard-missing": {
+            "databaseUnchanged": true,
+            "displayedQueries": 0,
+            "matchingQueries": 0,
+            "recommendations": 0,
+            "resultBytes": 21542,
+            "results": 32,
+            "snapshotRevision": null,
+            "snapshotSchema": null,
+            "snapshotSha256": null,
+            "snapshotSource": "none",
+            "status": "snapshot-unavailable",
+            "statuses": [
+              "snapshot-unavailable"
+            ]
+          }
+        },
+        "phase": "requested-shard-missing",
+        "proxyObservedRequests": [],
+        "publisherCommit": "c54e025418e44c9f8f858628cd6fc1b170e6fb5e",
+        "requestedBuckets": 30,
+        "requestedShards": 30,
+        "scope": "NONPUBLISHING_INSTALLED_QUALIFICATION",
+        "status": "PASS"
+      }
+    },
+    "localReproduction": "python -B -m unittest discover -s qualification/postmerge-cli -p test_stage.py (5 passed)"
+  },
+  "freshnessCandidate": {
+    "pr": 176,
+    "head": "c6b6bcb5e5f2ae17628d86631d5c1c946b7694b7",
+    "run": 46328927489,
+    "job": 141554013925,
+    "artifacts": [
+      {
+        "id": 15337251503,
+        "name": "installed-knowledge-freshness-candidate",
+        "zipSha256": "a4e782221c2100d814889c6ba505a0373039e95788d8039bded80cf1a0398fb0",
+        "bytes": 1107
+      }
+    ],
+    "existingCardsStrengthened": 26,
+    "qualifiedNewCards": 2,
+    "records": 1532,
+    "packages": 697,
+    "exactTransitions": 1521,
+    "status": "PASS_SIGNED_STAGING_DRAFT_PENDING_PUBLICATION",
+    "signatureScope": "Ephemeral test fixture signing. The production edition and trust configuration are unchanged."
+  },
+  "failingBefore": [
+    {
+      "run": 46328697514,
+      "id": "FOLLOWUP-CLI-STAGING-PIN-DRIFT",
+      "observation": "Main-integrated archives contained the corrected Core and MCP pins. The lifecycle probe and Windows assembly still used duplicated candidate pins and rejected the staged product.",
+      "fix": "Derive archive assembly and install verification from the same exact source, version and archive digest pins.",
+      "passingAfter": 46329701587
+    },
+    {
+      "run": 46329217150,
+      "id": "FOLLOWUP-CLI-ISOLATED-PROBE-IMPORT",
+      "observation": "The revised candidate reached post-update release identity verification, then the isolated Python knowledge subprocess failed on ModuleNotFoundError: stage.",
+      "fix": "Keep installed knowledge calls runnable in isolated mode and import staging-only code from the outer verifier.",
+      "passingAfter": 46329701587
+    }
+  ],
+  "remaining": {
+    "historicalWindowsIssue": {
+      "issue": "https://github.com/levencode-labs/deploom-mcp/issues/53",
+      "job": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46243956429/job/141286776774",
+      "status": "UNKNOWN_ORIGINAL_FAILED_RECEIPT_MISSING"
+    },
+    "supportedClientFullUserPath": "NOT_VERIFIED for Codex project verification, OpenCode provider.no-route, and unavailable Claude Code native client.",
+    "productionDelivery": "NO_GO. Tags, ordinary published binaries, signed knowledge and corporate transfer remain pending."
+  }
+}
