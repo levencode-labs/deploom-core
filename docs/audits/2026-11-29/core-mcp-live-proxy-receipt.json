@@ -270,5 +270,118 @@
     },
     "run": 46326437625,
     "job": 141546201119
+  },
+  "acceptedMcp": {
+    "head": "89014fa473fb4f87ff8b54c5add7ec497f288d2b",
+    "merge": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
+    "tree": "5499e04c71a43ec72a7dd8b4b16796c7173d4465",
+    "ci": [
+      [
+        46326437625,
+        "proxy-osv-live",
+        "success"
+      ],
+      [
+        46326437487,
+        "d1-pilot-no-agent-preflight",
+        "success"
+      ],
+      [
+        46326437476,
+        "audit-native",
+        "success"
+      ],
+      [
+        46326437483,
+        "ci",
+        "success"
+      ]
+    ]
+  },
+  "mergedCoreD1": [
+    {
+      "job": 141546200232,
+      "name": "no-paid-models",
+      "run": 46326437487,
+      "outcome": "GO",
+      "modelCalls": 0,
+      "requests": [
+        [
+          "LEGACY_PINNED",
+          "NO_TARGET",
+          null
+        ],
+        [
+          "LATEST_IN_APPROVED_5",
+          "PROPOSED",
+          "5.6.2"
+        ],
+        [
+          "LEGACY_REQUIRED",
+          "PROPOSED",
+          "5.0.0"
+        ],
+        [
+          "ORIGINAL_EXACT_5_3_0",
+          "PROPOSED",
+          "5.3.0"
+        ],
+        [
+          "SEPARATE_MAJOR5_5_6_2",
+          "PROPOSED",
+          "5.6.2"
+        ],
+        [
+          "SEPARATE_CURRENT_POLICY_MIN_6_0_0",
+          "PROPOSED",
+          "6.0.0"
+        ]
+      ]
+    },
+    {
+      "job": 141546200507,
+      "name": "Full Yellow/P2/installed-wheel stdio/real runtime (Windows PS 5.1)",
+      "run": 46326437487,
+      "outcome": "GO",
+      "modelCalls": 0,
+      "requests": [
+        [
+          "LEGACY_PINNED",
+          "NO_TARGET",
+          null
+        ],
+        [
+          "LATEST_IN_APPROVED_5",
+          "PROPOSED",
+          "5.6.2"
+        ],
+        [
+          "LEGACY_REQUIRED",
+          "PROPOSED",
+          "5.0.0"
+        ],
+        [
+          "ORIGINAL_EXACT_5_3_0",
+          "PROPOSED",
+          "5.3.0"
+        ],
+        [
+          "SEPARATE_MAJOR5_5_6_2",
+          "PROPOSED",
+          "5.6.2"
+        ],
+        [
+          "SEPARATE_CURRENT_POLICY_MIN_6_0_0",
+          "PROPOSED",
+          "6.0.0"
+        ]
+      ]
+    }
+  ],
+  "postmergeMcpRun": {
+    "run": 46327460279,
+    "head": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
+    "branch": "main",
+    "scope": "Pending retained exact CLI staging input at this checkpoint"
   }
 }

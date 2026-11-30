@@ -1,5 +1,5 @@
 {
-  "checkpoint": "2026-11-30 00:03:57 UTC",
+  "checkpoint": "2026-11-30 00:13:14 UTC",
   "sources": {
     "DepLoom_Audit_2026-11-29.docx": "9524f35239197f8eb923f842d215bae9225aa00b6375b29d59394004a0fb0e38",
     "DepLoom_Reaudit_2026-11-29.xlsx": "6f2cf3ca4b7fdb018785fc704db2dd0976ae88169baa24b78259e7368654d1f2",
@@ -338,7 +338,7 @@
         "core/published-parity.json"
       ],
       "implementation": "Core registry privacy grammar extracted and scope delimiters aligned; MCP consumer in local branch waiting for integrated Core pin. Core cardinality and trust interfaces retain existing use.",
-      "verification": "Exact bundled Core grammar used for candidate/native audit, registry policy and private knowledge. Independent malformed/missing Core check confirms single/batch/details refuse private corpus before loading. Focused native tests, current integrated full CI 46315168525 and audit-native 46315168536 all green.",
+      "verification": "Exact bundled Core grammar used for candidate/native audit, registry policy and private knowledge. Independent malformed/missing Core check confirms single/batch/details refuse private corpus before loading. Focused native tests, current integrated full CI 46315168525 and audit-native 46315168536 all green. Core planner registry representations remain scoped to exact request, transport, privacy and prepared credential identity. Exact version checks, 304 provenance and stable 404/410 controls passed. Core #45 and MCP #78 were merged after the independent and hosted gates.",
       "merge": "Core b9df398c6c2265ec267381edddd05c05ebf60b02; MCP 27076584f0039b86bed7118da8358ae6e4484437",
       "publication": null,
       "installed": null,
@@ -349,7 +349,13 @@
         "https://github.com/levencode-labs/deploom-core/pull/38",
         "https://github.com/levencode-labs/deploom-mcp/pull/76",
         "https://github.com/levencode-labs/deploom-mcp/actions/runs/46310576304",
-        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46315168525"
+        "https://github.com/levencode-labs/deploom-mcp/actions/runs/46315168525",
+        {
+          "corePr": "https://github.com/levencode-labs/deploom-core/pull/45",
+          "coreMerge": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+          "mcpPr": "https://github.com/levencode-labs/deploom-mcp/pull/78",
+          "mcpMerge": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2"
+        }
       ]
     },
     {
@@ -576,8 +582,8 @@
         "https://github.com/levencode-labs/deploom-core/blob/1ccddf16b2ae4a56377362871baa16285d94142c/registry_candidate_diagnostics.py"
       ],
       "implementation": "OSV connection reused across package queries on one plan. Core #38 prepares immutable metadata views, mutable public copies, and bounded verified-edition OSV row reuse. Benchmark under review.",
-      "verification": "17/18 targeted offline OSV checks, 76 registry and 30 peer solver Windows checks. Fixed no-store cross-session, Mapping follow-up and actual GET/POST auth, including route-dependent and expired cookie negatives. Review then identified authority escalation after durable redirect reload and revalidation, now under corrective work. Exact paired 9572196 against a787066 retained: private warm 55.72→8.93ms, prefetch 49.12→8.91, public defensive copy 59.4→196.1, checked OSV plan 42.38→23.68 with 1 open and 2048→64 row parses. Benchmark authority scoped to measured commit. Final bd960821 preserves proof only for an actually admitted direct anonymous GET, bounded same-context cache refresh, and verified 304 lineage. Against prior three persistence controls, redirect, legacy durable payload and redirected 304 stay UNKNOWN after reread. Verified Windows registry 76/OSV 19/public provenance 5 and exact Core 46315656164 full native; independent review READY. Merged ecdc60ae. Raw paired measurements remain for the measured 95721965 candidate. Final exact local controlled performance 012ebb5→cd297b6, 32 operations per sample, 5 paired rounds AB/BA on native Windows Python 3.14.3 without network. Cold registry 76.15→74.83 ms, metadata warm 14.08→5.46, prefetch warm 11.91→3.25, public defensive copy 13.72→63.50, OSV same plan 16.86→14.14 and separate replay 38.63→38.45. Plan stays one verified SQLite open and parses 2048→64 advisory rows. Scope and RSS/work counters recorded per case. The validated anonymous public planning request keeps its own response cookies while leaving the proxy/TLS/credential route intact. Exact installed real OSV proxy passed after final Core merge, with full lookup, target 4.18.0 and matching Core/Blueprint/MCP diagnostics. Windows local suite 131 PASS. Independent review matched merged Core tree to the tested candidate bytes. Latest full MCP D1/native/CI remains in qualification.",
-      "merge": "Core ecdc60ae3bea362ef8c13b3d71eb90ca77e58883; Core five context follow-ups 725cce877300630f1ebf1d4fb4402bbc1687c168",
+      "verification": "17/18 targeted offline OSV checks, 76 registry and 30 peer solver Windows checks. Fixed no-store cross-session, Mapping follow-up and actual GET/POST auth, including route-dependent and expired cookie negatives. Review then identified authority escalation after durable redirect reload and revalidation, now under corrective work. Exact paired 9572196 against a787066 retained: private warm 55.72→8.93ms, prefetch 49.12→8.91, public defensive copy 59.4→196.1, checked OSV plan 42.38→23.68 with 1 open and 2048→64 row parses. Benchmark authority scoped to measured commit. Final bd960821 preserves proof only for an actually admitted direct anonymous GET, bounded same-context cache refresh, and verified 304 lineage. Against prior three persistence controls, redirect, legacy durable payload and redirected 304 stay UNKNOWN after reread. Verified Windows registry 76/OSV 19/public provenance 5 and exact Core 46315656164 full native; independent review READY. Merged ecdc60ae. Raw paired measurements remain for the measured 95721965 candidate. Final exact local controlled performance 012ebb5→cd297b6, 32 operations per sample, 5 paired rounds AB/BA on native Windows Python 3.14.3 without network. Cold registry 76.15→74.83 ms, metadata warm 14.08→5.46, prefetch warm 11.91→3.25, public defensive copy 13.72→63.50, OSV same plan 16.86→14.14 and separate replay 38.63→38.45. Plan stays one verified SQLite open and parses 2048→64 advisory rows. Scope and RSS/work counters recorded per case. The validated anonymous public planning request keeps its own response cookies while leaving the proxy/TLS/credential route intact. Exact installed real OSV proxy passed after final Core merge, with full lookup, target 4.18.0 and matching Core/Blueprint/MCP diagnostics. Windows local suite 131 PASS. Independent review matched merged Core tree to the tested candidate bytes. All four exact MCP workflows passed at 89014fa. Installed D1 Windows PS 5.1 and Ubuntu both reported GO with zero model calls. Chalk before/after uses the same targets and profile and keeps the explicit legacy no-target control.",
+      "merge": "Core ecdc60ae3bea362ef8c13b3d71eb90ca77e58883; Core five context follow-ups 725cce877300630f1ebf1d4fb4402bbc1687c168; exact MCP pin 0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
       "publication": null,
       "installed": "Exact staged MCP CI with final merged Core gitlink. Real HTTPS CONNECT proxy PASS. Ordinary installed public distribution pending.",
       "profiles": [
@@ -2923,27 +2929,27 @@
       "num": 78,
       "pr": "https://github.com/levencode-labs/deploom-mcp/pull/78",
       "head": "89014fa473fb4f87ff8b54c5add7ec497f288d2b",
-      "merged": null,
+      "merged": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
       "ci": [
-        {
-          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46326437487",
-          "name": "d1-pilot-no-agent-preflight",
-          "status": "in_progress"
-        },
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46326437625",
           "name": "proxy-osv-live",
           "status": "success"
         },
         {
+          "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46326437487",
+          "name": "d1-pilot-no-agent-preflight",
+          "status": "success"
+        },
+        {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46326437476",
           "name": "audit-native",
-          "status": "in_progress"
+          "status": "success"
         },
         {
           "url": "https://github.com/levencode-labs/deploom-mcp/actions/runs/46326437483",
           "name": "ci",
-          "status": "in_progress"
+          "status": "success"
         }
       ]
     },
@@ -3429,8 +3435,8 @@
         "O02",
         "A01"
       ],
-      "status": "CORE_MERGED_STAGED_LIVE_PASS",
-      "evidence": "Exact pin draft MCP #78 95ba8c5b22928635c82e1d1ba4a2bd0105a97d47 matches accepted Core ecdc60ae and bundle content digest. 46320011984 verified actual bundle identity and OSV via proxy (five OSV and one registry CONNECT, known data), but failed full/compact candidate projection because the capped planner kept UNKNOWN with CANDIDATE_SEARCH_TRUNCATED. Evidence of source or fixture behavior regression is under independent review. Exact Core source A/B over identical synthetic package bytes and two immutable date layouts reproduced equal candidate sets in both revisions: cap 3 can cover 4/5 or 5/5 depending on date minima; cap 8 covers 5/5. #78 b2098f0 adds an explicit complete-search profile with the same positive assertions and explicit completeness. Product defaults unchanged. Native 3 targeted Core tests passed; exact new hosted qualification awaits. Cap 8 run 46321211970 proved complete search, proxy routes, OSV and bundle. It failed on real blocked/null target. Native Windows 3.14.3 exact Core old/new whole-planner A/B with identical synthetic packument and OSV found old 012ebb5 stays proposed while ecdc60a withdraws valid targets when a response cannot be retained (no-store, no-cache or Set-Cookie); cacheable control passes both. Production source for the exact live header remains UNKNOWN because prior hosted checks did not capture headers. Scope-bound planner facts fix in progress; storage and authority restrictions remain mandatory. Core #45 f979431 / 629b729 uses an owned per-plan metadata scope without reusing non-retainable entries. Exact archive ecdc60a failed prior synthetic CLI, then 79daa558 code tree passed CLI DRAFT_READY / PLANNING_ONLY / NOT_VERIFIED on the same frozen local input and passed 129 adjacent Windows Python 3.14.3 tests. Independent review confirmed four corrections and requested negative exact-response identity proof. Independent source reviewer accepted exact cd297b6 tree after all five follow-ups. Normal Core CI 46324350942 passed. Staged MCP 3cd004b includes exact Core pin and manifest, and its next real proxy failure 46324647053 changed to UNKNOWN_METADATA/registry-failed before OSV assessment. Bundle integrity and OSV preflight passed. Root of that later failure remains under investigation. Fresh exact hosted D1 installed Chalk failed on both Windows PS5.1 and Ubuntu with UNKNOWN_METADATA/TARGET_VERSION_METADATA_ABSENT (46324647019). The transport metadata issue was also reproduced on native Windows with real local TLS/CONNECT and actual Requests cookie adoption versus same-byte no-cookie controls. No fault attributed to unobserved hosted headers. A narrowly isolated anonymous planning request fix is in progress and required gates remain active. Exact same-byte TLS/CONNECT Chalk/is-number receipt rejected both offered-cookie variants before and selected Chalk 5.3.0 with healthy held is-number after. Broader native Windows 131 passed. Prequalified installed MCP candidate 759f8dc passed real OSV and both D1 runners. Trusted Core merged 725cce8 with identical code tree 201d4b2. Exact final pin 89014fa passed real OSV proxy again (46326437625). Other exact final MCP gates remain in progress."
+      "status": "MERGED_SOURCE",
+      "evidence": "Exact pin draft MCP #78 95ba8c5b22928635c82e1d1ba4a2bd0105a97d47 matches accepted Core ecdc60ae and bundle content digest. 46320011984 verified actual bundle identity and OSV via proxy (five OSV and one registry CONNECT, known data), but failed full/compact candidate projection because the capped planner kept UNKNOWN with CANDIDATE_SEARCH_TRUNCATED. Evidence of source or fixture behavior regression is under independent review. Exact Core source A/B over identical synthetic package bytes and two immutable date layouts reproduced equal candidate sets in both revisions: cap 3 can cover 4/5 or 5/5 depending on date minima; cap 8 covers 5/5. #78 b2098f0 adds an explicit complete-search profile with the same positive assertions and explicit completeness. Product defaults unchanged. Native 3 targeted Core tests passed; exact new hosted qualification awaits. Cap 8 run 46321211970 proved complete search, proxy routes, OSV and bundle. It failed on real blocked/null target. Native Windows 3.14.3 exact Core old/new whole-planner A/B with identical synthetic packument and OSV found old 012ebb5 stays proposed while ecdc60a withdraws valid targets when a response cannot be retained (no-store, no-cache or Set-Cookie); cacheable control passes both. Production source for the exact live header remains UNKNOWN because prior hosted checks did not capture headers. Scope-bound planner facts fix in progress; storage and authority restrictions remain mandatory. Core #45 f979431 / 629b729 uses an owned per-plan metadata scope without reusing non-retainable entries. Exact archive ecdc60a failed prior synthetic CLI, then 79daa558 code tree passed CLI DRAFT_READY / PLANNING_ONLY / NOT_VERIFIED on the same frozen local input and passed 129 adjacent Windows Python 3.14.3 tests. Independent review confirmed four corrections and requested negative exact-response identity proof. Independent source reviewer accepted exact cd297b6 tree after all five follow-ups. Normal Core CI 46324350942 passed. Staged MCP 3cd004b includes exact Core pin and manifest, and its next real proxy failure 46324647053 changed to UNKNOWN_METADATA/registry-failed before OSV assessment. Bundle integrity and OSV preflight passed. Root of that later failure remains under investigation. Fresh exact hosted D1 installed Chalk failed on both Windows PS5.1 and Ubuntu with UNKNOWN_METADATA/TARGET_VERSION_METADATA_ABSENT (46324647019). The transport metadata issue was also reproduced on native Windows with real local TLS/CONNECT and actual Requests cookie adoption versus same-byte no-cookie controls. No fault attributed to unobserved hosted headers. A narrowly isolated anonymous planning request fix is in progress and required gates remain active. Exact same-byte TLS/CONNECT Chalk/is-number receipt rejected both offered-cookie variants before and selected Chalk 5.3.0 with healthy held is-number after. Broader native Windows 131 passed. Prequalified installed MCP candidate 759f8dc passed real OSV and both D1 runners. Trusted Core merged 725cce8 with identical code tree 201d4b2. Exact final pin 89014fa passed real OSV proxy again (46326437625). Other exact final MCP gates remain in progress. All four exact final pin workflows passed including real proxy, both installed D1 profiles, all general tests and native audit. MCP merged 0ff43ef1fcf4fdd050c75139c83bb3d633842dc2 with exactly the tested tree 5499e04c71a43ec72a7dd8b4b16796c7173d4465. Exact on-main archive pending ordinary staging."
     },
     {
       "id": "FOLLOWUP-O02-EXACT-VERSION-CACHE-ISOLATION",
@@ -3575,13 +3581,16 @@
       "coreContentSha256": "1026b9f8d09c05bacd70a61c1a0b0df1fa3eb054a80735242c87ded3e27a1beb",
       "mcpVersion": "0.2.35",
       "base": "5bae11555ff272f577527431b97c360b28550a9e",
-      "status": "CORE_MERGED_MCP_REAL_PROXY_PASSED",
+      "status": "CORE_AND_MCP_MERGED",
       "tag": null,
       "mcpPr": 78,
       "mcpHead": "89014fa473fb4f87ff8b54c5add7ec497f288d2b",
       "failedRun": 46324647053,
       "failedJob": 141540515168,
-      "lastPassingProxyRun": 46326437625
+      "lastPassingProxyRun": 46326437625,
+      "mcpMerge": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
+      "mcpTree": "5499e04c71a43ec72a7dd8b4b16796c7173d4465",
+      "mcpMainCI": 46327460279
     }
   },
   "corporateHandoff": {
@@ -3620,6 +3629,22 @@
       "head": "03c5b0594d138d578ede9c77f91418fa795a46c8",
       "merge": "c0f57c3a43692f7fb477853c7b30aedbf19499e7",
       "tree": "629456970a42e479443b2daf50f1d0f99e15d528",
+      "sameQualifiedTree": true
+    },
+    {
+      "repo": "core",
+      "n": 45,
+      "head": "7e3fe96696270014de6782ea224514c47439b293",
+      "merge": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+      "tree": "201d4b2d1d221034a0ee8b6148819c6aaaddb583",
+      "sameQualifiedTree": true
+    },
+    {
+      "repo": "mcp",
+      "n": 78,
+      "head": "89014fa473fb4f87ff8b54c5add7ec497f288d2b",
+      "merge": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
+      "tree": "5499e04c71a43ec72a7dd8b4b16796c7173d4465",
       "sameQualifiedTree": true
     }
   ],
