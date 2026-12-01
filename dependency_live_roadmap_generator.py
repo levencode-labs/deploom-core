@@ -2439,6 +2439,25 @@ def _private_package(name):
     return osv_offline.private_package(name, os.environ.get("DEPLOOM_DRAFT_PRIVATE_SCOPES", ""))
 
 
+def _public_evidence_block_reason(package=None):
+    from registry_privacy import public_evidence_block_reason
+    return public_evidence_block_reason(os.environ, package)
+
+
+def _github_authorization(url, hosts):
+    """A GitHub token belongs only to an exact HTTPS GitHub origin."""
+    try:
+        parsed = urlparse(url)
+        if (parsed.scheme != "https" or parsed.hostname not in hosts
+                or parsed.port not in (None, 443) or parsed.username is not None
+                or parsed.password is not None or any(ord(char) < 33 or ord(char) == 127 for char in url)):
+            return {}
+    except (TypeError, ValueError):
+        return {}
+    token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
+    return {"Authorization": f"Bearer {token}"} if token else {}
+
+
 def _corporate_advisory_fallback(registry):
     return (os.environ.get("DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE") == "1"
             and corporate_advisory_source_matches(
@@ -3812,20 +3831,34 @@ class LiveDataClient:
             ) from e
 
 
+    @contextmanager
+    def _public_evidence_session(self, url):
+        # Preserve the configured proxy and CA route, without carrying registry
+        # auth, cookies, headers, query parameters or client certificates to a
+        # public source. trust_env=False also prevents implicit netrc auth.
+        settings = self.session.merge_environment_settings(url, {}, True, None, None)
+        with requests.Session() as session:
+            session.trust_env = False
+            session.proxies.update(settings["proxies"])
+            session.verify = settings["verify"]
+            yield session
+
     def fetch_text(self, url: str, quiet: bool = True) -> Optional[str]:
+        if _public_evidence_block_reason():
+            return None
         if url in self.text_cache:
             return self.text_cache[url]
         self.progress(operation="fetch text", step="scan")
         try:
             headers = {"Accept": "text/plain, text/markdown, application/json"}
-            token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
-            if token and "github" in url:
-                headers["Authorization"] = f"Bearer {token}"
-            response = self._supervised(
-                lambda url=url, headers=headers: self.session.get(url, timeout=self._budgeted_timeout(), headers=headers, stream=True)
-            )
-            response.raise_for_status()
-            text = self._bounded_text(response)
+            headers.update(_github_authorization(url, {"github.com", "api.github.com", "raw.githubusercontent.com"}))
+            with self._public_evidence_session(url) as session:
+                response = self._supervised(
+                    lambda: session.get(url, timeout=self._budgeted_timeout(), headers=headers, stream=True)
+                )
+                with response:
+                    response.raise_for_status()
+                    text = self._bounded_text(response)
             self.text_cache[url] = text
             self._bounded_sleep(self.sleep_sec)
             return text
@@ -3838,19 +3871,21 @@ class LiveDataClient:
             return None
 
     def fetch_json_url(self, url: str, quiet: bool = True) -> Optional[Any]:
+        if _public_evidence_block_reason():
+            return None
         if url in self.json_cache:
             return self.json_cache[url]
         self.progress(operation="fetch json", step="scan")
         try:
             headers = {"Accept": "application/vnd.github+json, application/json"}
-            token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
-            if token and "api.github.com" in url:
-                headers["Authorization"] = f"Bearer {token}"
-            response = self._supervised(
-                lambda url=url, headers=headers: self.session.get(url, timeout=self._budgeted_timeout(), headers=headers, stream=True)
-            )
-            response.raise_for_status()
-            data = self._bounded_json(response)
+            headers.update(_github_authorization(url, {"api.github.com"}))
+            with self._public_evidence_session(url) as session:
+                response = self._supervised(
+                    lambda: session.get(url, timeout=self._budgeted_timeout(), headers=headers, stream=True)
+                )
+                with response:
+                    response.raise_for_status()
+                    data = self._bounded_json(response)
             self.json_cache[url] = data
             self._bounded_sleep(self.sleep_sec)
             return data
@@ -3927,6 +3962,8 @@ class LiveDataClient:
         return b"".join(chunks)
 
     def fetch_release_intelligence(self, package: str, meta: Dict[str, Any], current: str, target: str) -> ReleaseIntelligence:
+        if _public_evidence_block_reason(package):
+            return build_release_intelligence(self, package, meta, current, target)
         cache_key = (package, current, target)
         if cache_key in self.release_intelligence_cache:
             return self.release_intelligence_cache[cache_key]
@@ -4335,9 +4372,9 @@ def analyze_release_text(text: str, current: str, target: str, source_count: int
 def build_release_intelligence(client: LiveDataClient, package: str, meta: Dict[str, Any], current: str, target: str) -> ReleaseIntelligence:
     if not target_is_action(target):
         return ReleaseIntelligence(target=target, status="not-applicable", summary="Для строки нет target-обновления")
-    if _private_package(package):
+    if reason := _public_evidence_block_reason(package):
         return ReleaseIntelligence(target=target, status="unavailable",
-                                   summary="External release lookups are disabled for private packages")
+                                   summary=f"External release lookups unavailable: {reason}")
     repo_url = repository_url_from_metadata(meta, target)
     repo = github_repo_parts(repo_url)
     sources: List[Dict[str, str]] = []

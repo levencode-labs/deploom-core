@@ -12,6 +12,13 @@ The [headless Core CI](../.github/workflows/ci.yml) runs every
 - Ubuntu + Python 3.12
 - Ubuntu + Python 3.13
 - Windows + Python 3.12
+- Ubuntu + Python 3.14
+- Windows + Python 3.14
+- macOS arm64 + Python 3.14
+
+Separate required jobs exercise Linux PID-namespace ownership and native macOS
+arm64 process lifecycle on Python 3.12 and 3.13. The Python 3.14 matrix legs also
+install and inspect the built wheel outside the checkout.
 
 This is a **single selected contract suite**, not a filtered invocation that
 silently ignores newly added files. Regression failures block the PR.

@@ -15,6 +15,28 @@ def package(name: str, current: str = "1.0.0", upgraded: str = "2.0.0") -> Packa
 
 
 class RequiredUpdateTransitionTests(unittest.TestCase):
+    def test_final_only_obligations_still_reject_an_unchanged_target(self):
+        current = {"router": "1.0.0"}
+        for reason, provenance in (
+            ("USER_BASELINE_REQUIRED_UPDATE: router must change", "user-baseline-intent"),
+            ("USER_EXACT_TARGET: router must be 2.0.0", "user-exact-target"),
+        ):
+            with self.subTest(reason=reason):
+                model = PeerOptimizationModel(
+                    packages=(package("router"),),
+                    constraints=(forbidden(
+                        [("router", "1.0.0")], reason=reason, provenance=provenance,
+                    ),),
+                    objective_width=1,
+                )
+                self.assertEqual(reason, model.assignment_issue(current))
+
+                transition = refine_transition_safe_groups(model, current, current)
+
+                self.assertFalse(transition.safe)
+                self.assertEqual((), transition.groups)
+                self.assertEqual((f"INVALID_TARGET_ENDPOINT: {reason}",), transition.unresolved)
+
     def test_required_is_final_only_and_z3_enforces_it(self):
         current = {"router": "1.0.0"}
         target = {"router": "2.0.0"}
