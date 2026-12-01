@@ -227,6 +227,11 @@ def refine_transition_safe_groups(
             unresolved=("UNSUPPORTED_TRANSITION_CARDINALITY",),
         )
 
+    # Final-only obligations may be relaxed for the recorded baseline below,
+    # but never for the target itself, including an unchanged target.
+    if issue := model.assignment_issue(target_assignment):
+        return TransitionSafetyResult(groups=(), unresolved=(f"INVALID_TARGET_ENDPOINT: {issue}",))
+
     union_find = _UnionFind(names)
     for group in initial_groups or ():
         members = sorted(set(group) & expected)

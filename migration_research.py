@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import queue
 import threading
@@ -11,6 +12,7 @@ from urllib.parse import urlsplit, quote
 import requests
 
 from planning_cache import cached_query
+from registry_privacy import public_evidence_block_reason
 
 MAX_RESPONSE = 2 * 1024 * 1024
 
@@ -62,6 +64,9 @@ def github_repository(value):
 def collect(package, before, after, *, repository="", include_osv=False, fetch=_public_json, root=None):
     result = {"schemaVersion": 1, "package": package, "from": before, "to": after,
               "authority": "guidance-only", "unknown": [], "releases": []}
+    if reason := public_evidence_block_reason(os.environ, package):
+        result["unknown"].append(reason)
+        return result
     repo = github_repository(repository)
     if repo:
         url = f"https://api.github.com/repos/{repo}/releases?per_page=30"
