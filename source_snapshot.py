@@ -1630,10 +1630,13 @@ def _retain_live_source_watcher(
     if reason is None:
         key = _active_key(snapshot.original_project_path)
         with _LOCK:
-            if key not in _LIVE_SOURCE_WATCHERS:
+            if deadline is not None and time.monotonic() >= deadline:
+                reason = "TIMEOUT"
+            elif key in _LIVE_SOURCE_WATCHERS:
+                reason = "EXISTING_WATCHER"
+            else:
                 _LIVE_SOURCE_WATCHERS[key] = snapshot, watcher, root_identity, project_identity, len(delivered)
                 return True
-        reason = "EXISTING_WATCHER"
     if retention_facts is not None:
         retention_facts.update(failureReason=reason, eventCursor=len(delivered))
     emit_observability_event(
@@ -1681,8 +1684,14 @@ def source_snapshot_live_source_continuity(
         failure_reason = _live_source_watcher_failure(
             (watcher, sealed_root_identity, sealed_project_identity), live_root, live_project, deadline=deadline,
         )
-        if failure_reason is None and (type(event_cursor) is not int or not 0 <= event_cursor <= len(watcher.events)):
-            failure_reason = "EVENT_CURSOR"
+        if failure_reason is None:
+            delivered = list(watcher.events)
+            if type(event_cursor) is not int or not 0 <= event_cursor <= len(delivered):
+                failure_reason = "EVENT_CURSOR"
+            else:
+                relevant_events = _content_relevant_events(delivered[event_cursor:])
+                if deadline is not None and time.monotonic() >= deadline:
+                    failure_reason = "TIMEOUT"
         if failure_reason is not None:
             # Diagnostic facts only: never rescan/re-arm to recover this lost
             # interval. Invalidation must keep the existing fail-closed verdict.
@@ -1719,7 +1728,6 @@ def source_snapshot_live_source_continuity(
             _retire_live_source_watcher(snapshot)
             return False
 
-        relevant_events = _content_relevant_events(list(watcher.events)[event_cursor:])
         if not relevant_events:
             emit_observability_event(
                 "source.snapshot.live-continuity",

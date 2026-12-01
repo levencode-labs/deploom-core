@@ -179,6 +179,50 @@ class RetentionRevalidationTests(unittest.TestCase):
             self.assertEqual(state.captures, 2)
             self.assertEqual(state.candidate.stops, 1)
 
+    def test_retention_rejects_deadline_reached_while_acquiring_lock(self):
+        clock = [100.0]
+        identity = core._tree_object_identity(self.project)
+        snapshot = SimpleNamespace(original_project_path=self.project)
+        candidate = Watcher()
+        facts = {}
+        key = core._active_key(self.project)
+        self.addCleanup(core._LIVE_SOURCE_WATCHERS.pop, key, None)
+
+        @contextmanager
+        def delayed_lock():
+            clock[0] = 110.0
+            yield
+
+        with patch.object(core, "_LOCK", delayed_lock()), patch.object(
+                core, "_drain_watcher", return_value=True), patch.object(
+                core.time, "monotonic", side_effect=lambda: clock[0]):
+            self.assertFalse(core._retain_live_source_watcher(
+                snapshot, (candidate, identity, identity), self.project, self.project,
+                deadline=110.0, retention_facts=facts,
+            ))
+        self.assertEqual(facts["failureReason"], "TIMEOUT")
+        self.assertNotIn(key, core._LIVE_SOURCE_WATCHERS)
+
+    def test_watcher_hit_rejects_deadline_reached_filtering_irrelevant_events(self):
+        with self.scenario(self.one_late_directory) as state:
+            self.assertTrue(state.result)
+            clock = [100.0]
+            actual_filter = core._content_relevant_events
+            state.candidate.events.append((3, "node_modules/ignored.txt"))
+
+            def delayed_filter(events):
+                result = actual_filter(events)
+                clock[0] = 110.0
+                return result
+
+            with patch.object(core.time, "monotonic", side_effect=lambda: clock[0]), patch.object(
+                    core, "_content_relevant_events", side_effect=delayed_filter):
+                self.assertFalse(core.source_snapshot_live_source_continuity(state.snapshot, timeout_seconds=10))
+            self.assertEqual(state.captures, 2)
+            self.assertEqual(state.candidate.stops, 1)
+            self.assertNotIn(state.key, core._LIVE_SOURCE_WATCHERS)
+            self.assertIn("TIMEOUT", [call.kwargs.get("failureReason") for call in state.emit.call_args_list])
+
     def test_second_capture_uses_original_deadline(self):
         clock = [100.0]
         def expire(state):
