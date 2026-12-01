@@ -1,0 +1,145 @@
+{
+  "coreDirectory": "installed-official-wheel/_core",
+  "expected": "vulnerable",
+  "loaded": {
+    "dependency_live_roadmap_generator": "installed-official-wheel/_core/dependency_live_roadmap_generator.py",
+    "migration_research": "installed-official-wheel/_core/migration_research.py",
+    "peer_solver_model": "installed-official-wheel/_core/peer_solver_model.py",
+    "peer_solver_transition": "installed-official-wheel/_core/peer_solver_transition.py"
+  },
+  "fileSha256": {
+    "dependency_live_roadmap_generator.py": "7aa5cea3b14ea4148a1f7f1a74dd0ddb97170ab36f223a6c39157eaf58ed59b6",
+    "migration_research.py": "f95a8c7de05a867374f20582838ce7313504c8717b3d36ebf3bdebfd30b8c4d9",
+    "peer_solver_model.py": "7653535756327a2c2e30f7971374e11b9a64e237546af79ea6cbb44a24408b7b",
+    "peer_solver_transition.py": "80a00cec7aa2a2ebbf7907c121682dcae8a56a9f1c1aec6669df5b779b3a78eb"
+  },
+  "C01": [
+    {
+      "scope": "collect",
+      "environment": {
+        "DEPLOOM_DRAFT_PRIVATE_SCOPES": "@company"
+      },
+      "package": "@company/private",
+      "publicCallbackCalls": 1,
+      "unknown": [],
+      "outboundPackage": "@company/private"
+    },
+    {
+      "scope": "collect",
+      "environment": {
+        "DEPLOOM_MCP_PRIVATE_SCOPES": "@company"
+      },
+      "package": "@company/private",
+      "publicCallbackCalls": 1,
+      "unknown": [],
+      "outboundPackage": "@company/private"
+    },
+    {
+      "scope": "collect",
+      "environment": {
+        "DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE": "1"
+      },
+      "package": "public-name",
+      "publicCallbackCalls": 1,
+      "unknown": [],
+      "outboundPackage": "public-name"
+    },
+    {
+      "scope": "collect",
+      "environment": {
+        "DEPLOOM_MCP_LOCAL_CACHE_ONLY": "1"
+      },
+      "package": "public-name",
+      "publicCallbackCalls": 1,
+      "unknown": [],
+      "outboundPackage": "public-name"
+    },
+    {
+      "scope": "release-builder",
+      "status": "unavailable",
+      "jsonCalls": 1,
+      "textCalls": 10,
+      "summary": "Не удалось получить changelog/release notes; breaking changes не проверены; список промежуточных версий недоступен"
+    }
+  ],
+  "C02": [
+    {
+      "scope": "github-origin",
+      "method": "fetch_text",
+      "url": "https://evil.invalid/github/changelog",
+      "syntheticBearerPresent": true
+    },
+    {
+      "scope": "github-origin",
+      "method": "fetch_json_url",
+      "url": "https://api.github.com.evil.invalid/releases",
+      "syntheticBearerPresent": true
+    },
+    {
+      "scope": "github-origin",
+      "method": "fetch_json_url",
+      "url": "http://api.github.com/repos/example/project/releases",
+      "syntheticBearerPresent": true
+    },
+    {
+      "scope": "registry-session",
+      "basicAuth": true,
+      "customHeader": true,
+      "cookie": true,
+      "queryParameter": true,
+      "clientCertificate": true
+    }
+  ],
+  "C03": [
+    {
+      "reason": "USER_BASELINE_REQUIRED_UPDATE: router must change",
+      "modelRejectsTarget": "USER_BASELINE_REQUIRED_UPDATE: router must change",
+      "safe": true,
+      "groups": [
+        [
+          "router"
+        ]
+      ],
+      "unresolved": []
+    },
+    {
+      "reason": "USER_EXACT_TARGET: router must be 2.0.0",
+      "modelRejectsTarget": "USER_EXACT_TARGET: router must be 2.0.0",
+      "safe": true,
+      "groups": [
+        [
+          "router"
+        ]
+      ],
+      "unresolved": []
+    }
+  ],
+  "network": "All transports intercepted; socket.connect/connect_ex forbidden",
+  "releaseIdentity": {
+    "mcpVersion": "0.2.34",
+    "coreVersion": "0.1.22",
+    "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+    "manifestFileHashesMatch": {
+      "dependency_live_roadmap_generator.py": true,
+      "migration_research.py": true,
+      "peer_solver_model.py": true,
+      "peer_solver_transition.py": true
+    },
+    "directUrl": {
+      "archive_info": {
+        "hash": "sha256=38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
+        "hashes": {
+          "sha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad"
+        }
+      },
+      "url": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl"
+    }
+  },
+  "scenarioCount": 11,
+  "result": "PASS_EXPECTED_VULNERABLE",
+  "harnessSha256": "cb3737b1f3e1480a0281c769899aafe3ae490bd10caafa6d2fe3d527629391b3",
+  "retainedReceipt": {
+    "locationRedaction": "Only local absolute source paths were replaced by role-relative paths. Scenario results, module hashes, release identity and harness hash are unchanged.",
+    "originalReceiptSha256": "751101b18ac560a4a3796a0f176a96f15be72ef5a10353d8fbddf550fa376d71"
+  }
+}

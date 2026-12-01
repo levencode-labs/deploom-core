@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "run": "https://github.com/levencode-labs/deploom-npm/actions/runs/46581955083",
+    "job": "https://github.com/levencode-labs/deploom-npm/actions/runs/46581955083/job/142420495940",
+    "format": "JSON objects extracted from decoded successful GitHub Actions job log; no fields rewritten."
+  },
+  "releaseQualification": "These receipts verify published data compatibility and freshness. The staged data-only reader is historical and does not qualify the new MCP audit fixes for release.",
+  "releasedRuntimeReadback": {
+    "aggregateRefresh": {
+      "ok": true,
+      "schemaVersion": 1,
+      "sources": {
+        "knowledgeV1": {
+          "status": "READY"
+        },
+        "knowledgeV2": {
+          "status": "READY"
+        },
+        "knowledgeV3": {
+          "status": "READY"
+        },
+        "osv": {
+          "edition": "osv-1796038397-d847d5e30c66e469",
+          "status": "READY"
+        }
+      },
+      "status": "READY"
+    },
+    "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+    "expiredSnapshot": {
+      "reason": "SNAPSHOT_STALE",
+      "status": "UNKNOWN"
+    },
+    "installedRuntime": {
+      "coreFilesVerified": 158,
+      "coreRevision": "8c65fc7311062169d1b1e058c5463a39efaed3d9",
+      "installedRecordFilesVerified": 294,
+      "mcpCommit": "0c990137e3b713f944cd7a053f04d0e8470af337",
+      "mcpVersion": "0.2.34",
+      "runtimeOrigin": "installed-published-wheel",
+      "sourceImportsAllowed": false,
+      "status": "EXACT_PUBLISHED_WHEEL_INSTALLED",
+      "wheelSha256": "38bf385854cedb97734d5f86d38803d2bba49ce106a1e36d3bded2b89cabc5ad",
+      "wheelUrl": "https://github.com/levencode-labs/deploom-mcp/releases/download/v0.2.34/deploom_mcp-0.2.34-py3-none-any.whl"
+    },
+    "knowledge": {
+      "evidenceLevels": {
+        "fixture-behavior": 228,
+        "module-load": 124,
+        "source-inspection": 70,
+        "source-pinned-metadata": 1083,
+        "typecheck": 27
+      },
+      "reviewedRecordParity": true,
+      "v1": {
+        "revision": 88,
+        "signatureVerified": true
+      },
+      "v2": {
+        "records": 1532,
+        "revision": 88,
+        "signatureVerified": true,
+        "sourceSha256": "56eecca8f25ba1436d02707baa3a327d7b8efa4d7c68188aa24b4d2561423073"
+      },
+      "v3": {
+        "records": 1532,
+        "revision": 88,
+        "signatureVerified": true,
+        "sourceSha256": "14002b40ba0f4670f3db243a96fda71f7c330fbb0be8c5ba65e931d4dc484db8"
+      }
+    },
+    "mcpVersion": "0.2.34",
+    "osv": {
+      "expires": 1796643197,
+      "manifestAndDatabaseVerified": true,
+      "published": 1796038397,
+      "sha256": "d847d5e30c66e469b4637f043869ac1eb1e3c81995e2c3795604fed20c75b680",
+      "tag": "osv-1796038397-d847d5e30c66e469"
+    }
+  },
+  "knowledgeDataOnlyReadback": {
+    "aggregateRefresh": {
+      "historyRecorded": true,
+      "ok": true,
+      "schemaVersion": 1,
+      "sources": {
+        "knowledgeV1": {
+          "status": "READY"
+        },
+        "knowledgeV2": {
+          "status": "READY"
+        },
+        "knowledgeV3": {
+          "status": "READY"
+        },
+        "osv": {
+          "edition": "osv-1796038397-d847d5e30c66e469",
+          "status": "READY"
+        }
+      },
+      "status": "READY"
+    },
+    "coreRevision": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+    "expiredSnapshot": {
+      "reason": "SNAPSHOT_STALE",
+      "status": "UNKNOWN"
+    },
+    "installedRuntime": {
+      "artifactId": 15336900967,
+      "artifactSha256": "ba7dbe48c72f6e3f7d27cbaeac876446b0b868d3fd12f870c131a4c6db6af82a",
+      "coreHead": "725cce877300630f1ebf1d4fb4402bbc1687c168",
+      "coreVersion": "0.1.23",
+      "installedArchiveFilesVerified": 314,
+      "mcpHead": "0ff43ef1fcf4fdd050c75139c83bb3d633842dc2",
+      "mcpRunId": 46327460279,
+      "mcpVersion": "0.2.35",
+      "runtimeReleaseAccepted": false,
+      "scope": "KNOWLEDGE_DATA_GATE_ONLY",
+      "sourceImportsAllowed": false,
+      "status": "EXACT_QUALIFIED_CI_WHEEL_INSTALLED",
+      "wheelSha256": "275cabb262e9192043f517f5c45cb2f66a0b168d400583d0a2a887a7e3c1810f"
+    },
+    "knowledge": {
+      "evidenceLevels": {
+        "fixture-behavior": 228,
+        "module-load": 124,
+        "source-inspection": 70,
+        "source-pinned-metadata": 1083,
+        "typecheck": 27
+      },
+      "reviewedRecordParity": true,
+      "v1": {
+        "revision": 88,
+        "signatureVerified": true
+      },
+      "v2": {
+        "expiresAt": 1796707271,
+        "freshness": "FRESH",
+        "freshnessSha256": "5390edb456b4930a0cadf53b8153f82315aa0556468116e78cfa8d11aa855239",
+        "freshnessSignatureSha256": "1aafaf3d3f7a31568e7e6cff5695cf141857eceacd3c5ed7809fea3f1985a191",
+        "indexSha256": "4f2d04bf0de970699c47137c8da7dca6aa0f09f2b8ef447c7f82e97f1aef407c",
+        "issuedAt": 1796102471,
+        "records": 1532,
+        "revision": 88,
+        "signatureVerified": true,
+        "sourceSha256": "56eecca8f25ba1436d02707baa3a327d7b8efa4d7c68188aa24b4d2561423073"
+      },
+      "v3": {
+        "expiresAt": 1796707271,
+        "freshness": "FRESH",
+        "freshnessSha256": "8cf48c01e7f14cadf4b770cbb01613b70f02084146c9c17b8f2b37089e3c9618",
+        "freshnessSignatureSha256": "63763d83e5bb6fffa09a1e1c78459a1e9ed7dca8377f2003ac8dc63a4ae452ef",
+        "indexSha256": "12c6f62d4339af88276a84f6845b8be498fd3d6f984ffba15145bd141962e93a",
+        "issuedAt": 1796102471,
+        "records": 1532,
+        "revision": 88,
+        "signatureVerified": true,
+        "sourceSha256": "14002b40ba0f4670f3db243a96fda71f7c330fbb0be8c5ba65e931d4dc484db8"
+      }
+    },
+    "mcpVersion": "0.2.35",
+    "osv": {
+      "expires": 1796643197,
+      "manifestAndDatabaseVerified": true,
+      "published": 1796038397,
+      "sha256": "d847d5e30c66e469b4637f043869ac1eb1e3c81995e2c3795604fed20c75b680",
+      "tag": "osv-1796038397-d847d5e30c66e469"
+    }
+  }
+}
