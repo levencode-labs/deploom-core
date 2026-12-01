@@ -1,0 +1,1476 @@
+{
+  "aggregate": {
+    "attempts": [
+      {
+        "elapsedSeconds": 25.281,
+        "exitCode": 0,
+        "id": "attempt-01",
+        "outputSha256": "0999a1f53298b142422c94d53b170748792d802379be4cdf9fc62c9e789d0f44",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "ed3f91bd7316c40eb3756120c6277efb7445ba1eda211d1fb572dbc00cb62982"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "64916773e3c8159e961ff0e744657707d477c8378b6dad800bc3f26021bda1ed"
+          },
+          "verification.json": {
+            "bytes": 7879,
+            "sha256": "3c8be6de0aa9430c0572ae6b02778938464e143b6b460c07df335ca0ec6855c6"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.141,
+        "exitCode": 0,
+        "id": "attempt-02",
+        "outputSha256": "c5ac45d8fa88f43bf4fdd61d9ce76a9a767a8bc84ea2b8b84d321383dd9c19fb",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "c2552018b83551a8fff3f0b72da520c0e56d19489b2bd580d30e3a07d69c692a"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "cb1d3f7110cb76a6f90a81130bf2de424014f8038f54f957021b2af0be362fb9"
+          },
+          "verification.json": {
+            "bytes": 7878,
+            "sha256": "577b935635119d19c0097ddb13fa52ef9ff7b5e4cbf1ed86e5b4932429f9f74c"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.047,
+        "exitCode": 0,
+        "id": "attempt-03",
+        "outputSha256": "d6a6bd1364252e7f3b80bd7e053f255ca4ef98fcd25bf0b26da11e833d25dc1f",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "0d7c5ab322e92a9f23558e1a78da09c2c7e9dbf90f8684fb1f8cbb7226c40732"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "52771226302c9bab7f2f935c139f65973ed53f8286c322a387b1bc726c4b397a"
+          },
+          "verification.json": {
+            "bytes": 7878,
+            "sha256": "f4ec925f0feb366eb250a013df7ae5e82df695f628aa4b3d8db45236db91fb30"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.047,
+        "exitCode": 0,
+        "id": "attempt-04",
+        "outputSha256": "b39ce0a3c8eae4cd771f953e8501a2ac607d202182a984ec51b0e0e975a3ff08",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "c5706cf252f6eaf3c54c1cb164064892870e486bee1f3f0799c6e0dc5c1a9acd"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "aa8ea7dec64df844832085204cd96b1fc6dfb19f31eb954e65f6fba5d57a9155"
+          },
+          "verification.json": {
+            "bytes": 7879,
+            "sha256": "6672972056134d94638d7dcfd2531a609087414533002591368c4f12c7bf1b6b"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.14,
+        "exitCode": 0,
+        "id": "attempt-05",
+        "outputSha256": "d7db02aa4cc61869fd1eb3470b99f04568a9029ed43a2e84a088632db8ed4e49",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "6aa650947c2403e99809c49cee56233dafc74a2adbfaf26586bd2db8e4357e51"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "3707097305870666dfc9a960e4072085514248490f82ccad622f8a7c56ac8883"
+          },
+          "verification.json": {
+            "bytes": 7879,
+            "sha256": "91c690e4fc02c2e7e99f3887585f263cbae431320a04fb85ae14c86910b0460e"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.141,
+        "exitCode": 0,
+        "id": "attempt-06",
+        "outputSha256": "11d632596b94984ea19f61355b452552e5f165cc8ca651141c19c72dff0b6faf",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "c7f196be2daa77f0af08a2ecd17c1e19336d37e3e5bf895d32d37b71ee585abb"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "f8b50f7160c04a09b20587d68b7b5a26256c5afe4e419103c37d08acf9e85a6b"
+          },
+          "verification.json": {
+            "bytes": 7879,
+            "sha256": "644089cdc6efd08907a8f62d84e8d6eed614dcfc535e376e9159ed6d05cde0f1"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.093,
+        "exitCode": 0,
+        "id": "attempt-07",
+        "outputSha256": "39721fca1d3e0a4213e0f5d6851728e0b62f3e3729311945135d34ce3b961a36",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "15bec19e42b11397e5255ccc6244aa412364ed9d40c1d23412d2426ceafe5cd4"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "179ba03e54eec96c3abdca5f77996c57b330baba9a7364b66ef0741a19abbf44"
+          },
+          "verification.json": {
+            "bytes": 7879,
+            "sha256": "b5bc94427949a4bab1e9d6f98602b671e375eaef78e3e0dd58031c3257c48918"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.172,
+        "exitCode": 0,
+        "id": "attempt-08",
+        "outputSha256": "ca5a3f304230eb0d0f17aa1d2be9cfb40a0759daa1f3ec42358ce792fda167ad",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "cb4ad263a9e87137c3351650014d2e3231c568ccc6d767975266ad4ccd92e9a9"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "449c81cb218c41dae9699c7128199218a03818f3090c8fc181d9dd1cb0f7de5d"
+          },
+          "verification.json": {
+            "bytes": 7878,
+            "sha256": "aad7041a5eca22563d4d588f22ae1d22c7ea29ec4a50a9bc36aed68494c5985c"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.0,
+        "exitCode": 0,
+        "id": "attempt-09",
+        "outputSha256": "9491e55bf71348508f1c2b377c83213b42a72b0c7d17e6260ad385373789f398",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "955c9ce4dc46f00b3c42420fb7053169d5ef51a8004f43282500e2da07dee4e9"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "851a2733ba3084f2f5d5e1d38db0219f2a7d4b8b5f82d30038aac0ec841909f0"
+          },
+          "verification.json": {
+            "bytes": 7878,
+            "sha256": "d4c7837fc7e2bc062af0042187b3da244f7a228f0277724c566128782cdb88d2"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 18.656,
+        "errorSha256": "45d205168ecb3b196e0c96cf75c6e5af779d112b616d6be9a5699d07e5ad368d",
+        "errorType": "ValueError",
+        "exitCode": 1,
+        "id": "attempt-10",
+        "outputSha256": "4a32ff0ad1d5b016c99a353e777f05f40288920c2e66b71e2dd428f0d71bcc75",
+        "receipts": {
+          "verification-diagnostics.json": {
+            "bytes": 6364,
+            "sha256": "fdd9f731cf07c812e464047c81a73b55cb8e211eb555da965c8bcf13cbd241bb"
+          },
+          "verification.json": {
+            "bytes": 569,
+            "sha256": "6bb963e7797d5f3765bc82719356bf7964e00b8443e897b1073c75d2f660b311"
+          }
+        },
+        "status": "FAIL",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 6094,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.093,
+        "exitCode": 0,
+        "id": "attempt-11",
+        "outputSha256": "31cb88d333b5345327f71bd81a19b8622dd2cbe4ae5556414bdc69c581c6521d",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "849505aa07e8ebb299469a1cae5d42fab84792f9e014ef8adaa4a62cc9f0d62e"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "cb1d3f7110cb76a6f90a81130bf2de424014f8038f54f957021b2af0be362fb9"
+          },
+          "verification.json": {
+            "bytes": 7879,
+            "sha256": "ff6ac20106ae60826a08a3fd1667c40e35e8c6793d8bb32f78586fc8cc78fe1d"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      },
+      {
+        "elapsedSeconds": 23.141,
+        "exitCode": 0,
+        "id": "attempt-12",
+        "outputSha256": "c5b7cc7fdbb4915fe9d22bcfe6d925795ef94f331eb09a94991a0b7ed9db91f3",
+        "receipts": {
+          "report.json": {
+            "bytes": 997,
+            "sha256": "fb850d483d18a626cb53f4086ba6d550195d42ace3f074097521926e9cd30939"
+          },
+          "verification-diagnostics.json": {
+            "bytes": 9091,
+            "sha256": "e5a3ed917c21f4631b09403be76fa620c49b78511da2a4d98f3ccab46d5c6e92"
+          },
+          "verification.json": {
+            "bytes": 7878,
+            "sha256": "dcfe8aaa16e6e42cbdd204210b6af9c93a84f0f5be5c3815893e0e2e3a42332c"
+          }
+        },
+        "status": "PASS",
+        "supervision": {
+          "attach_before_execution": true,
+          "captured_bytes": 934,
+          "descendants_remaining": 0,
+          "descendants_terminated": 0,
+          "dropped_bytes": 0,
+          "output_truncated": false,
+          "quality": "guaranteed-tree",
+          "quiescence_ms": 0
+        }
+      }
+    ],
+    "authority": "BOUNDED_NATIVE_OBSERVATION_ONLY",
+    "coreRevision": "1113e47d93e3129ff7cd9018b6be22573775bed2",
+    "elapsedSeconds": 275.0,
+    "imageOS": "win25-vs2026",
+    "imageVersion": "20261123.321.1",
+    "inputs": {
+      "scripts/react_workspace_watcher_diagnostics.py": "d8c122e236154381c2ee0c240182439e8c36420161e27a0297770b07b9dbb211",
+      "scripts/repeat_react_workspace.py": "3dc213e93992f998347adb577b9de8a8601f989314b7712d50134012b183e8b3",
+      "scripts/smoke_react_workspace.py": "43fa2b1879928794633c149b45bd45891a1566f69edbfe6c5ec76f8040766d7e",
+      "tests/fixtures/react_workspace.json": "5cd3e5f1059198dfaf0cc329c4631b88b039cd4d0410be301db03c6b4a4b2b38"
+    },
+    "mcpVersion": "0.2.35",
+    "platform": "win32",
+    "policy": {
+      "automaticRetries": false,
+      "freshWorkspaceAndCache": true,
+      "modelCalls": 0,
+      "perAttemptSeconds": 180,
+      "plannedAttempts": 12,
+      "totalSeconds": 900
+    },
+    "python": "3.12.10",
+    "runAttempt": "1",
+    "runId": "46650876381",
+    "schema": 1,
+    "sourceCommit": "4c8764783cac45bd0319d6c265ad08cc8b6490ea",
+    "sourceInputsUnchanged": true,
+    "status": "FAIL",
+    "wheelSha256": "66e93e0a7cefbdf149cdd6e2303f3fe136a998247b2818b54770d54897782ff8"
+  },
+  "artifactBytes": 58112,
+  "artifactId": 15490290830,
+  "artifactSha256": "daa9fd851457768a9119e5f0cec90e239900d9ec41be2b8e32ed7c417c65557e",
+  "authority": "RETAINED_NATIVE_DIAGNOSTIC_EVIDENCE_ONLY",
+  "coreCommit": "1113e47d93e3129ff7cd9018b6be22573775bed2",
+  "failedDiagnostics": {
+    "authority": "DIAGNOSTIC_ONLY",
+    "events": [
+      {
+        "backend": "ReadDirectoryChangesW-overlapped",
+        "bufferBytes": 65536,
+        "event": "filesystem.watcher.armed",
+        "outcome": "passed"
+      },
+      {
+        "capture": "GUARD_FILTER_INPUT",
+        "deliveredEventCount": 5,
+        "event": "ci.fixture.watcher-retention",
+        "filterCalls": 1,
+        "guardPhase": "RETENTION",
+        "originalResult": "ACCEPTED",
+        "relevantEventCount": 0,
+        "retainedEventCount": 0,
+        "truncated": false
+      },
+      {
+        "backend": "ReadDirectoryChangesW-overlapped",
+        "bufferBytes": 65536,
+        "event": "filesystem.watcher.armed",
+        "outcome": "passed"
+      },
+      {
+        "event": "source.snapshot.live-continuity",
+        "outcome": "watcher-hit"
+      },
+      {
+        "capture": "GUARD_FILTER_INPUT",
+        "deliveredEventCount": 10,
+        "event": "ci.fixture.watcher-continuity",
+        "filterCalls": 1,
+        "guardPhase": "LIVE_CONTINUITY",
+        "originalResult": "ACCEPTED",
+        "relevantEventCount": 0,
+        "retainedEventCount": 0,
+        "truncated": false
+      },
+      {
+        "event": "source.snapshot.live-continuity",
+        "outcome": "watcher-event-strong-revalidation"
+      },
+      {
+        "backend": "ReadDirectoryChangesW-overlapped",
+        "bufferBytes": 65536,
+        "event": "filesystem.watcher.armed",
+        "outcome": "passed"
+      },
+      {
+        "continuityRestored": false,
+        "event": "source.snapshot.live-continuity",
+        "failureReason": "RELEVANT_EVENT",
+        "outcome": "watcher-retention-refused"
+      },
+      {
+        "capture": "GUARD_FILTER_INPUT",
+        "deliveredEventCount": 5,
+        "event": "ci.fixture.watcher-retention",
+        "filterCalls": 1,
+        "guardPhase": "RETENTION",
+        "originalResult": "REFUSED",
+        "relevantEventCount": 1,
+        "retainedEventCount": 1,
+        "truncated": false
+      },
+      {
+        "actionCode": 3,
+        "canonicalExcludedComponent": false,
+        "canonicalFixturePathId": "LEGACY_DIRECTORY",
+        "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+        "event": "ci.fixture.watcher-event",
+        "eventIndex": 0,
+        "excludedComponent": false,
+        "fixturePathId": "LEGACY_DIRECTORY",
+        "guardPhase": "RETENTION",
+        "kind": "DIRECTORY",
+        "pathLength": 15,
+        "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+        "shortNameShape": false
+      },
+      {
+        "capture": "GUARD_FILTER_INPUT",
+        "deliveredEventCount": 1586,
+        "event": "ci.fixture.watcher-continuity",
+        "filterCalls": 1,
+        "guardPhase": "LIVE_CONTINUITY",
+        "originalResult": "REFUSED",
+        "relevantEventCount": 1,
+        "retainedEventCount": 1,
+        "truncated": false
+      },
+      {
+        "actionCode": 3,
+        "canonicalExcludedComponent": false,
+        "canonicalFixturePathId": "APP_DIRECTORY",
+        "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+        "event": "ci.fixture.watcher-event",
+        "eventIndex": 0,
+        "excludedComponent": false,
+        "fixturePathId": "APP_DIRECTORY",
+        "guardPhase": "LIVE_CONTINUITY",
+        "kind": "DIRECTORY",
+        "pathLength": 12,
+        "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+        "shortNameShape": false
+      },
+      {
+        "event": "workspace.input-rejected",
+        "failureReason": "SOURCE_CONTINUITY"
+      }
+    ],
+    "publicFixturePaths": [
+      {
+        "fixturePathId": "ROOT",
+        "relativePath": ".",
+        "relativePathSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8"
+      },
+      {
+        "fixturePathId": "ROOT_MANIFEST",
+        "relativePath": "package.json",
+        "relativePathSha256": "7ae45ad102eab3b6d7e7896acd08c427a9b25b346470d7bc6507b6481575d519"
+      },
+      {
+        "fixturePathId": "ROOT_LOCK",
+        "relativePath": "package-lock.json",
+        "relativePathSha256": "053150b640a7ce75eff69d1a22cae7f0f94ad64ce9a855db544dda0929316519"
+      },
+      {
+        "fixturePathId": "WORKSPACE_PARENT",
+        "relativePath": "packages",
+        "relativePathSha256": "b28b1ed9821f38c64524ea13e19264bb0772f8376afffd5d8a1f8277621833eb"
+      },
+      {
+        "fixturePathId": "APP_DIRECTORY",
+        "relativePath": "packages/app",
+        "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4"
+      },
+      {
+        "fixturePathId": "APP_MANIFEST",
+        "relativePath": "packages/app/package.json",
+        "relativePathSha256": "9fa008865bef344ab2f931a4ddf20163882b86ee764718adacf098dc19991946"
+      },
+      {
+        "fixturePathId": "APP_SOURCE",
+        "relativePath": "packages/app/main.cjs",
+        "relativePathSha256": "7e93d7a750f58a212dd0062d44af1680457496eb4f216febc7bf8dcf36007242"
+      },
+      {
+        "fixturePathId": "LEGACY_DIRECTORY",
+        "relativePath": "packages/legacy",
+        "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb"
+      },
+      {
+        "fixturePathId": "LEGACY_MANIFEST",
+        "relativePath": "packages/legacy/package.json",
+        "relativePathSha256": "32441c0145c4a7c5b2c81141d9bbf5c79d46dfb9166bd910697c5b340e2b7022"
+      },
+      {
+        "fixturePathId": "LEGACY_SOURCE",
+        "relativePath": "packages/legacy/main.cjs",
+        "relativePathSha256": "e92e3d6f11940222ee69cc3cca86b2cbe60c4717ef0ff51edbde290414267a44"
+      },
+      {
+        "fixturePathId": "UI_DIRECTORY",
+        "relativePath": "packages/ui",
+        "relativePathSha256": "26725b8410f0a6b1027ca7ee545ac941922cf7e16921c89aa344e2af102d619c"
+      },
+      {
+        "fixturePathId": "UI_MANIFEST",
+        "relativePath": "packages/ui/package.json",
+        "relativePathSha256": "1ae5a5e8c23bd3bc31ea590a9cbe48eb9ad3bbddc0fb5732d08c04a53c8ad51d"
+      },
+      {
+        "fixturePathId": "UI_SOURCE",
+        "relativePath": "packages/ui/index.cjs",
+        "relativePathSha256": "f58373dfbafb8a1a75cdb855a14dabc1d9c272af3f2f2d52b5e225e0750e2c84"
+      },
+      {
+        "fixturePathId": "DEPENDENCY_DIRECTORY",
+        "relativePath": "node_modules",
+        "relativePathSha256": "dba27c31aad935787bb275c3e5e4e957708f15386de599eff1db476022cd7e4c"
+      },
+      {
+        "fixturePathId": "DRAIN_DIRECTORY",
+        "relativePath": ".dependency-roadmap",
+        "relativePathSha256": "15d4b15ae40b97a57a2b37c2cd247c432fa9cffc2d1d114094e470b0a969f366"
+      }
+    ],
+    "schemaVersion": 1
+  },
+  "failedVerification": {
+    "error": "CURRENT_WORKSPACE_INPUT_CHANGED",
+    "operations": [
+      {
+        "argvDigest": "67e2f8bbdebfcc224c1864d960d3bd79834eea2c702da70323c3e96b822874ac",
+        "cancelled": false,
+        "commandIndex": null,
+        "descendantsRemaining": 0,
+        "durationMs": 702,
+        "elapsedStartMs": 484,
+        "operation": "strict-frozen-install",
+        "returnCode": 0,
+        "supervision": "guaranteed-tree",
+        "timedOut": false
+      }
+    ],
+    "status": "WORKSPACE_VERIFICATION_UNPROVEN",
+    "verificationAdmissionSha256": "e1a65e6f8725cba6ad5d21c5656eb989597a62080926d92955a3c74d626542dc",
+    "verificationAttemptId": "d9272ddbde63490e86029fe509bb86ab"
+  },
+  "interpretation": {
+    "eventTimeIdentity": "UNPROVEN",
+    "exactWriterCause": "UNPROVEN",
+    "historical46615397868Cause": "UNPROVEN_ORIGINAL_EVENT_PATH_NOT_RETAINED",
+    "historicalMcpIssue53": "OPEN_ORIGINAL_RECEIPT_ABSENT",
+    "newFailure": "LATE_RELEVANT_EVENT_ATTRIBUTED_TO_LEGACY_DIRECTORY",
+    "runtimeReleaseAccepted": false
+  },
+  "jobId": 142654406091,
+  "mcpCommit": "4c8764783cac45bd0319d6c265ad08cc8b6490ea",
+  "observations": [
+    {
+      "attempt": "attempt-01",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1587,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-02",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 4,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1584,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-03",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1585,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-04",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1585,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-05",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 4,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1586,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-06",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1584,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-07",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 4,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1587,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-08",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1586,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-09",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1587,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-10",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "continuityRestored": false,
+          "event": "source.snapshot.live-continuity",
+          "failureReason": "RELEVANT_EVENT",
+          "outcome": "watcher-retention-refused"
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "REFUSED",
+          "relevantEventCount": 1,
+          "retainedEventCount": 1,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "RETENTION",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1586,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "REFUSED",
+          "relevantEventCount": 1,
+          "retainedEventCount": 1,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "event": "workspace.input-rejected",
+          "failureReason": "SOURCE_CONTINUITY"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "attempt": "attempt-11",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 4,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1584,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "attempt": "attempt-12",
+      "guardEvents": [
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 4,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 5,
+          "event": "ci.fixture.watcher-retention",
+          "filterCalls": 1,
+          "guardPhase": "RETENTION",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 0,
+          "retainedEventCount": 0,
+          "truncated": false
+        },
+        {
+          "capture": "GUARD_FILTER_INPUT",
+          "deliveredEventCount": 1586,
+          "event": "ci.fixture.watcher-continuity",
+          "filterCalls": 1,
+          "guardPhase": "LIVE_CONTINUITY",
+          "originalResult": "ACCEPTED",
+          "relevantEventCount": 2,
+          "retainedEventCount": 2,
+          "truncated": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "LEGACY_DIRECTORY",
+          "canonicalPathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 0,
+          "excludedComponent": false,
+          "fixturePathId": "LEGACY_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 15,
+          "relativePathSha256": "f1384e862c6f02509034d8c37701f72d376eedc9e0998820b58285724f3d4cfb",
+          "shortNameShape": false
+        },
+        {
+          "actionCode": 3,
+          "canonicalExcludedComponent": false,
+          "canonicalFixturePathId": "APP_DIRECTORY",
+          "canonicalPathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "event": "ci.fixture.watcher-event",
+          "eventIndex": 1,
+          "excludedComponent": false,
+          "fixturePathId": "APP_DIRECTORY",
+          "guardPhase": "LIVE_CONTINUITY",
+          "kind": "DIRECTORY",
+          "pathLength": 12,
+          "relativePathSha256": "f5d9f195cce3dff50cd9d60fb2c00be6d87d4e79ccfb74151c34090c600b7ea4",
+          "shortNameShape": false
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "receiptMembersIndependentlyVerified": 35,
+  "runId": 46650876381,
+  "schema": 1
+}
