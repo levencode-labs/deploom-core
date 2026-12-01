@@ -1,0 +1,129 @@
+{
+  "coreDirectory": "accepted-core-source",
+  "expected": "fixed",
+  "loaded": {
+    "dependency_live_roadmap_generator": "accepted-core-source/dependency_live_roadmap_generator.py",
+    "migration_research": "accepted-core-source/migration_research.py",
+    "peer_solver_model": "accepted-core-source/peer_solver_model.py",
+    "peer_solver_transition": "accepted-core-source/peer_solver_transition.py"
+  },
+  "fileSha256": {
+    "dependency_live_roadmap_generator.py": "876cd0f6ecebbd9e2987384ec27fdfd1be0207dd4adbe1bfad245b6216b5035d",
+    "migration_research.py": "6c98f68a1fa77a3ce9186de638f5f7041981ca14ebab13b7cfd601d1730a4cce",
+    "peer_solver_model.py": "7653535756327a2c2e30f7971374e11b9a64e237546af79ea6cbb44a24408b7b",
+    "peer_solver_transition.py": "4e6d7c7cc0ff15ecaa906ee7f71d9445681679d1b8548531da4fa2181ab41df3"
+  },
+  "C01": [
+    {
+      "scope": "collect",
+      "environment": {
+        "DEPLOOM_DRAFT_PRIVATE_SCOPES": "@company"
+      },
+      "package": "@company/private",
+      "publicCallbackCalls": 0,
+      "unknown": [
+        "PRIVATE_SCOPE_EXCLUDED"
+      ],
+      "outboundPackage": null
+    },
+    {
+      "scope": "collect",
+      "environment": {
+        "DEPLOOM_MCP_PRIVATE_SCOPES": "@company"
+      },
+      "package": "@company/private",
+      "publicCallbackCalls": 0,
+      "unknown": [
+        "PRIVATE_SCOPE_EXCLUDED"
+      ],
+      "outboundPackage": null
+    },
+    {
+      "scope": "collect",
+      "environment": {
+        "DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE": "1"
+      },
+      "package": "public-name",
+      "publicCallbackCalls": 0,
+      "unknown": [
+        "EXTERNAL_EVIDENCE_DISABLED_BY_HOST_POLICY"
+      ],
+      "outboundPackage": null
+    },
+    {
+      "scope": "collect",
+      "environment": {
+        "DEPLOOM_MCP_LOCAL_CACHE_ONLY": "1"
+      },
+      "package": "public-name",
+      "publicCallbackCalls": 0,
+      "unknown": [
+        "EXTERNAL_EVIDENCE_DISABLED_BY_HOST_POLICY"
+      ],
+      "outboundPackage": null
+    },
+    {
+      "scope": "release-builder",
+      "status": "unavailable",
+      "jsonCalls": 0,
+      "textCalls": 0,
+      "summary": "External release lookups unavailable: EXTERNAL_EVIDENCE_DISABLED_BY_HOST_POLICY"
+    }
+  ],
+  "C02": [
+    {
+      "scope": "github-origin",
+      "method": "fetch_text",
+      "url": "https://evil.invalid/github/changelog",
+      "syntheticBearerPresent": false
+    },
+    {
+      "scope": "github-origin",
+      "method": "fetch_json_url",
+      "url": "https://api.github.com.evil.invalid/releases",
+      "syntheticBearerPresent": false
+    },
+    {
+      "scope": "github-origin",
+      "method": "fetch_json_url",
+      "url": "http://api.github.com/repos/example/project/releases",
+      "syntheticBearerPresent": false
+    },
+    {
+      "scope": "registry-session",
+      "basicAuth": false,
+      "customHeader": false,
+      "cookie": false,
+      "queryParameter": false,
+      "clientCertificate": false
+    }
+  ],
+  "C03": [
+    {
+      "reason": "USER_BASELINE_REQUIRED_UPDATE: router must change",
+      "modelRejectsTarget": "USER_BASELINE_REQUIRED_UPDATE: router must change",
+      "safe": false,
+      "groups": [],
+      "unresolved": [
+        "INVALID_TARGET_ENDPOINT: USER_BASELINE_REQUIRED_UPDATE: router must change"
+      ]
+    },
+    {
+      "reason": "USER_EXACT_TARGET: router must be 2.0.0",
+      "modelRejectsTarget": "USER_EXACT_TARGET: router must be 2.0.0",
+      "safe": false,
+      "groups": [],
+      "unresolved": [
+        "INVALID_TARGET_ENDPOINT: USER_EXACT_TARGET: router must be 2.0.0"
+      ]
+    }
+  ],
+  "network": "All transports intercepted; socket.connect/connect_ex forbidden",
+  "scenarioCount": 11,
+  "result": "PASS_EXPECTED_FIXED",
+  "harnessSha256": "cb3737b1f3e1480a0281c769899aafe3ae490bd10caafa6d2fe3d527629391b3",
+  "retainedReceipt": {
+    "locationRedaction": "Only local absolute source paths were replaced by role-relative paths. Scenario results, module hashes, release identity and harness hash are unchanged.",
+    "originalReceiptSha256": "07a6920560c45f31e835d3884a8bac71b86bc34c6a168740a2689fd59e911de3"
+  }
+}

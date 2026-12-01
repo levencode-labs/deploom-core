@@ -48,6 +48,12 @@ SECRETS = [
     ('url-credentials', re.compile(r'https?://[^\s/:]+:[^\s/@]+@')),
     ('npm-auth-token', re.compile(r'(?i)(?:_authToken|npmAuthToken)\s*[=:]\s*[^$\s{][^\s]{7,}')),
 ]
+# This intercepted proxy fixture contains no real credentials. Only the exact
+# quoted URL in its reviewed test is exempt from the URL-credentials rule;
+# other values, destinations, paths and secret rules remain blocking.
+REVIEWED_SYNTHETIC_URL_LITERALS = {
+    'tests/test_plan_registry_facts.py': ('"http://' 'fixture:fixture@proxy.invalid:8080"',),
+}
 FORBIDDEN_NAMES = {'.npmrc', '.netrc', '.yarnrc', 'id_rsa', 'id_ed25519'}
 FORBIDDEN_SUFFIX = {'.pem', '.key', '.p12', '.pfx', '.jks', '.keystore'}
 TOKEN_RE = re.compile(r'@[A-Za-z0-9._-]+/|[A-Za-z0-9_@.-]+(?:/[A-Za-z0-9_@.-]+)*')
@@ -128,7 +134,11 @@ def main() -> int:
         except UnicodeDecodeError:
             continue
         for label, pattern in SECRETS:
-            match = pattern.search(text)
+            scan_text = text
+            if label == 'url-credentials':
+                for literal in REVIEWED_SYNTHETIC_URL_LITERALS.get(rel, ()):
+                    scan_text = scan_text.replace(literal, '')
+            match = pattern.search(scan_text)
             if match:
                 errors.append(f'{label}: {rel}: {match.group(0)[:120]!r}')
         private_ip = PRIVATE_IP_RE.search(text)
