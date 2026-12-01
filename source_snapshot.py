@@ -164,6 +164,7 @@ _LIVE_SOURCE_WATCHERS: dict[
         _DirectoryWatcher,
         Optional[tuple[int, int]],
         Optional[tuple[int, int]],
+        int,  # Event prefix already covered by a complete matching manifest.
     ],
 ] = {}
 _LOCK = threading.RLock()
@@ -1573,30 +1574,71 @@ def _arm_live_source_watcher(live_root: Path, live_project: Path):
     return None
 
 
-def _retain_live_source_watcher(snapshot, candidate, live_root, live_project):
+def _live_source_watcher_failure(candidate, live_root, live_project, *, deadline=None, drain=True):
+    """Check a proven stream without recovering delivery or object-identity loss."""
+    watcher, root_identity, project_identity = candidate
+
+    def failure():
+        if watcher.errors:
+            return "OVERFLOW" if any("overflow" in error.lower() for error in watcher.errors) else "DELIVERY"
+        thread = watcher._thread
+        alive = thread is not None and thread.is_alive()
+        # A thread probe or asynchronous delivery may have reported an error.
+        if watcher.errors:
+            return "OVERFLOW" if any("overflow" in error.lower() for error in watcher.errors) else "DELIVERY"
+        if not alive:
+            return "THREAD"
+        if (root_identity is None or project_identity is None
+                or _tree_object_identity(live_root) != root_identity
+                or _tree_object_identity(live_project) != project_identity):
+            return "IDENTITY"
+        if deadline is not None and time.monotonic() >= deadline:
+            return "TIMEOUT"
+        if watcher.errors:
+            return "OVERFLOW" if any("overflow" in error.lower() for error in watcher.errors) else "DELIVERY"
+        return None
+
+    reason = failure()
+    if reason is not None or not drain:
+        return reason
+    remaining = 2.0 if deadline is None else min(2.0, deadline - time.monotonic())
+    # _drain_watcher has a 50 ms minimum. Never let it extend this caller's
+    # original budget, including the second capture's remaining budget.
+    if remaining < 0.05:
+        return "TIMEOUT"
+    drained = _drain_watcher(watcher, live_root, timeout_seconds=remaining)
+    return failure() or (None if drained else "DRAIN")
+
+
+def _retain_live_source_watcher(
+    snapshot, candidate, live_root, live_project, *, event_cursor=0, deadline=None, retention_facts=None,
+):
     # Only the complete manifest comparison can establish the first boundary.
     # Delivery and both identities must still match before publishing a watcher.
     watcher, root_identity, project_identity = candidate
-    drained = not watcher.errors and _drain_watcher(watcher, live_root)
-    thread_alive = drained and watcher._thread and watcher._thread.is_alive()
-    if watcher.errors:
-        reason = "OVERFLOW" if any("overflow" in error.lower() for error in watcher.errors) else "DELIVERY"
-    elif not drained:
-        reason = "DRAIN"
-    elif not thread_alive:
-        reason = "THREAD"
-    elif _content_relevant_events(list(watcher.events)):
-        reason = "RELEVANT_EVENT"
-    elif (_tree_object_identity(live_root) != root_identity
-          or _tree_object_identity(live_project) != project_identity):
-        reason = "IDENTITY"
-    else:
+    reason = _live_source_watcher_failure(candidate, live_root, live_project, deadline=deadline)
+    delivered = list(watcher.events)
+    if reason is None:
+        if type(event_cursor) is not int or not 0 <= event_cursor <= len(delivered):
+            reason = "EVENT_CURSOR"
+        else:
+            relevant = _content_relevant_events(delivered[event_cursor:])
+            # An event cannot hide a simultaneous identity/delivery failure.
+            reason = _live_source_watcher_failure(
+                candidate, live_root, live_project, deadline=deadline, drain=False,
+            ) or ("RELEVANT_EVENT" if relevant else None)
+    if reason is None:
         key = _active_key(snapshot.original_project_path)
         with _LOCK:
-            if key not in _LIVE_SOURCE_WATCHERS:
-                _LIVE_SOURCE_WATCHERS[key] = snapshot, watcher, root_identity, project_identity
+            if deadline is not None and time.monotonic() >= deadline:
+                reason = "TIMEOUT"
+            elif key in _LIVE_SOURCE_WATCHERS:
+                reason = "EXISTING_WATCHER"
+            else:
+                _LIVE_SOURCE_WATCHERS[key] = snapshot, watcher, root_identity, project_identity, len(delivered)
                 return True
-        reason = "EXISTING_WATCHER"
+    if retention_facts is not None:
+        retention_facts.update(failureReason=reason, eventCursor=len(delivered))
     emit_observability_event(
         "source.snapshot.live-continuity",
         outcome="watcher-retention-refused",
@@ -1617,6 +1659,7 @@ def source_snapshot_live_source_continuity(
     policy = snapshot.input_policy or SourceInputPolicy()
     if snapshot.policy_key != policy.key:
         return False
+    deadline = None if timeout_seconds == 0 else time.monotonic() + float(timeout_seconds)
 
     live_root = (
         Path(snapshot.git_root).expanduser().resolve()
@@ -1632,23 +1675,24 @@ def source_snapshot_live_source_continuity(
     with _LOCK:
         entry = _LIVE_SOURCE_WATCHERS.get(key)
 
+    required_identities = None
     if entry is not None and entry[0] is snapshot:
-        _snap, watcher, sealed_root_identity, sealed_project_identity = entry
+        _snap, watcher, sealed_root_identity, sealed_project_identity = entry[:4]
+        event_cursor = entry[4] if len(entry) > 4 else 0
+        required_identities = sealed_root_identity, sealed_project_identity
         thread = watcher._thread
-        delivery_and_identity_ok = bool(
-            sealed_root_identity is not None
-            and sealed_project_identity is not None
-            and _tree_object_identity(live_root) == sealed_root_identity
-            and _tree_object_identity(live_project) == sealed_project_identity
-            and thread is not None
-            and thread.is_alive()
-            and not watcher.errors
-            and _drain_watcher(watcher, live_root)
-            and not watcher.errors
-            and _tree_object_identity(live_root) == sealed_root_identity
-            and _tree_object_identity(live_project) == sealed_project_identity
+        failure_reason = _live_source_watcher_failure(
+            (watcher, sealed_root_identity, sealed_project_identity), live_root, live_project, deadline=deadline,
         )
-        if not delivery_and_identity_ok:
+        if failure_reason is None:
+            delivered = list(watcher.events)
+            if type(event_cursor) is not int or not 0 <= event_cursor <= len(delivered):
+                failure_reason = "EVENT_CURSOR"
+            else:
+                relevant_events = _content_relevant_events(delivered[event_cursor:])
+                if deadline is not None and time.monotonic() >= deadline:
+                    failure_reason = "TIMEOUT"
+        if failure_reason is not None:
             # Diagnostic facts only: never rescan/re-arm to recover this lost
             # interval. Invalidation must keep the existing fail-closed verdict.
             error_kinds = sorted({
@@ -1662,10 +1706,6 @@ def source_snapshot_live_source_continuity(
             project_matches = (sealed_project_identity is not None
                 and _tree_object_identity(live_project) == sealed_project_identity)
             thread_alive = bool(thread is not None and thread.is_alive())
-            reason = ("OVERFLOW" if "OVERFLOW" in error_kinds
-                else "IDENTITY" if not root_matches or not project_matches
-                else "THREAD" if not thread_alive
-                else "DELIVERY" if error_kinds else "DRAIN")
             delivered = list(watcher.events)
             emit_observability_event(
                 "source.snapshot.live-continuity",
@@ -1677,7 +1717,7 @@ def source_snapshot_live_source_continuity(
                 watchedRootsCount=1,
                 deliveredEventCount=len(delivered),
                 relevantEventCount=len(_content_relevant_events(delivered)),
-                failureReason=reason,
+                failureReason=failure_reason,
                 watcherErrorKinds=error_kinds,
                 rootIdentityMatches=root_matches,
                 projectIdentityMatches=project_matches,
@@ -1688,7 +1728,6 @@ def source_snapshot_live_source_continuity(
             _retire_live_source_watcher(snapshot)
             return False
 
-        relevant_events = _content_relevant_events(list(watcher.events))
         if not relevant_events:
             emit_observability_event(
                 "source.snapshot.live-continuity",
@@ -1706,6 +1745,12 @@ def source_snapshot_live_source_continuity(
             authority="SOURCE_TRUTH_GUARD",
         )
         _retire_live_source_watcher(snapshot)
+        # stop() can expose a queued overflow or a failed cancellation. Such an
+        # interval must never become a manifest-only or freshly armed success.
+        if (watcher.errors or (watcher._thread is not None and watcher._thread.is_alive())
+                or _tree_object_identity(live_root) != sealed_root_identity
+                or _tree_object_identity(live_project) != sealed_project_identity):
+            return False
         entry = None
 
     if entry is not None:
@@ -1715,50 +1760,78 @@ def source_snapshot_live_source_continuity(
             stale[1].stop()
 
     candidate_watcher = _arm_live_source_watcher(live_root, live_project)
-
-    try:
-        observed = build_source_tree_manifest(
-            live_root,
-            policy=policy,
-            timeout_seconds=timeout_seconds,
-            progress=progress,
-            progress_label="hot SourceSnapshot live-source continuity",
-        )
-    except BaseException:
+    if required_identities is not None and (
+            candidate_watcher is None or candidate_watcher[1:] != required_identities):
         if candidate_watcher is not None:
             candidate_watcher[0].stop()
-        raise
-
-    if observed.key != snapshot.manifest_key:
-        if candidate_watcher is not None:
-            candidate_watcher[0].stop()
-        emit_observability_event(
-            "source.snapshot.live-continuity",
-            snapshotKey=snapshot.key,
-            outcome="manifest-mismatch",
-            expectedDigest=snapshot.manifest_key,
-            observedDigest=observed.key,
-            authority="SOURCE_TRUTH_GUARD",
-        )
         return False
 
-    if candidate_watcher is not None:
-        if not _retain_live_source_watcher(snapshot, candidate_watcher, live_root, live_project):
+    retained = False
+    event_cursor = 0
+    try:
+        # At most one extra complete capture. Both captures use the SAME
+        # candidate watcher and original deadline; no event history is erased.
+        for capture_index in range(2):
+            remaining = 0 if deadline is None else deadline - time.monotonic()
+            if deadline is not None and remaining <= 0:
+                return False
+            if candidate_watcher is not None and _live_source_watcher_failure(
+                    candidate_watcher, live_root, live_project, deadline=deadline, drain=False) is not None:
+                return False
+            observed = build_source_tree_manifest(
+                live_root,
+                policy=policy,
+                timeout_seconds=remaining,
+                exact_timeout=deadline is not None,
+                progress=progress,
+                progress_label="hot SourceSnapshot live-source continuity",
+            )
+            if observed.key != snapshot.manifest_key:
+                emit_observability_event(
+                    "source.snapshot.live-continuity",
+                    snapshotKey=snapshot.key,
+                    outcome="manifest-mismatch",
+                    expectedDigest=snapshot.manifest_key,
+                    observedDigest=observed.key,
+                    authority="SOURCE_TRUTH_GUARD",
+                )
+                return False
+            if deadline is not None and time.monotonic() >= deadline:
+                return False
+            if candidate_watcher is not None:
+                facts = {}
+                if not _retain_live_source_watcher(
+                        snapshot, candidate_watcher, live_root, live_project,
+                        event_cursor=event_cursor, deadline=deadline, retention_facts=facts):
+                    if capture_index != 0 or facts.get("failureReason") != "RELEVANT_EVENT":
+                        return False
+                    # The prior full manifest matched and this complete,
+                    # healthy delivered prefix will be covered again. Only a
+                    # quiet suffix around the next full capture can authorize
+                    # retention. Unknown/late file and directory events are
+                    # treated alike; no post-event type inference is used.
+                    event_cursor = facts["eventCursor"]
+                    emit_observability_event(
+                        "source.snapshot.live-continuity", snapshotKey=snapshot.key,
+                        outcome="watcher-retention-strong-revalidation", captureIndex=2,
+                        authority="SOURCE_TRUTH_GUARD",
+                    )
+                    continue
+                retained = True
+                outcome = "manifest-match-watcher-armed"
+            else:
+                # This fallback is available only when no proven live stream
+                # was lost. Its next continuation again requires a full scan.
+                outcome = "manifest-match"
+            emit_observability_event(
+                "source.snapshot.live-continuity", snapshotKey=snapshot.key,
+                outcome=outcome, authority="SOURCE_TRUTH_GUARD",
+            )
+            return True
+        return False
+    finally:
+        if candidate_watcher is not None and not retained:
             candidate_watcher[0].stop()
-            return False
-        outcome = "manifest-match-watcher-armed"
-    else:
-        # No proven event stream => this one continuation is authorized only by
-        # the full manifest comparison; the next continuation repeats it.
-        outcome = "manifest-match"
-
-    emit_observability_event(
-        "source.snapshot.live-continuity",
-        snapshotKey=snapshot.key,
-        outcome=outcome,
-        authority="SOURCE_TRUTH_GUARD",
-    )
-    return True
 
 
 def validate_source_snapshot(
