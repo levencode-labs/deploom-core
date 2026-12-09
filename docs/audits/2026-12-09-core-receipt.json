@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "repository": "levencode-labs/deploom-core",
+  "baseline": "180cd9c89167a301a86617f8ca9285bcbe8d6d8b",
+  "scope": "SOURCE_AUDIT_AND_LOCAL_REGRESSIONS_ONLY",
+  "runtimeFile": "dependency_live_roadmap_generator.py",
+  "baselineRuntimeSha256": "876cd0f6ecebbd9e2987384ec27fdfd1be0207dd4adbe1bfad245b6216b5035d",
+  "candidateRuntimeSha256": "27f2c8be2d871721ee771e41cfa8ff0cbcd297ac18183b83f91733f1d34557be",
+  "regressionFile": "tests/test_registry_tarball_download.py",
+  "regressionFileSha256": "8cd93911c476adfa3bb99d75b70be9987c9ba1654aae80a42241b63ea068a653",
+  "environment": {
+    "python": "3.13.5",
+    "node": "v24.22.3",
+    "platform": "linux",
+    "dependencies": "Exact relevant versions and wheel hashes from deploom-npm/bin/posix-requirements.txt; no lock change or hash bypass",
+    "limitation": "Native Linux process ownership unavailable in this managed host; the original configured CI remains required."
+  },
+  "regressionBefore": {
+    "tests": 10,
+    "durationSeconds": 0.574,
+    "result": "FAILED (failures=12)",
+    "failureAndErrorIdentities": [
+      "FAIL: test_cached_bytes_respect_each_callers_size_bound (test_registry_tarball_download.RegistryTarballDownloadTests.test_cached_bytes_respect_each_callers_size_bound)",
+      "FAIL: test_changed_registry_principal_cannot_reuse_previous_archive_bytes (test_registry_tarball_download.RegistryTarballDownloadTests.test_changed_registry_principal_cannot_reuse_previous_archive_bytes)",
+      "FAIL: test_full_get_redirect_loop_is_bounded_like_probe (test_registry_tarball_download.RegistryTarballDownloadTests.test_full_get_redirect_loop_is_bounded_like_probe)",
+      "FAIL: test_full_get_rejects_foreign_redirect_after_successful_range_probe (test_registry_tarball_download.RegistryTarballDownloadTests.test_full_get_rejects_foreign_redirect_after_successful_range_probe)",
+      "FAIL: test_full_get_rejects_same_origin_path_escape_after_successful_range_probe (test_registry_tarball_download.RegistryTarballDownloadTests.test_full_get_rejects_same_origin_path_escape_after_successful_range_probe)",
+      "FAIL: test_size_refusal_closes_its_response (test_registry_tarball_download.RegistryTarballDownloadTests.test_size_refusal_closes_its_response)",
+      "FAIL: test_size_refusal_does_not_poison_a_later_larger_budget (test_registry_tarball_download.RegistryTarballDownloadTests.test_size_refusal_does_not_poison_a_later_larger_budget) (route='archive', deadline=False)",
+      "FAIL: test_size_refusal_does_not_poison_a_later_larger_budget (test_registry_tarball_download.RegistryTarballDownloadTests.test_size_refusal_does_not_poison_a_later_larger_budget) (route='archive', deadline=True)",
+      "FAIL: test_size_refusal_does_not_poison_a_later_larger_budget (test_registry_tarball_download.RegistryTarballDownloadTests.test_size_refusal_does_not_poison_a_later_larger_budget) (route='unannounced', deadline=False)",
+      "FAIL: test_size_refusal_does_not_poison_a_later_larger_budget (test_registry_tarball_download.RegistryTarballDownloadTests.test_size_refusal_does_not_poison_a_later_larger_budget) (route='unannounced', deadline=True)",
+      "FAIL: test_unrestricted_byte_cache_cannot_admit_foreign_archive (test_registry_tarball_download.RegistryTarballDownloadTests.test_unrestricted_byte_cache_cannot_admit_foreign_archive)",
+      "FAIL: test_unsuccessful_full_get_closes_its_response (test_registry_tarball_download.RegistryTarballDownloadTests.test_unsuccessful_full_get_closes_its_response)"
+    ],
+    "rawLogSha256": "592d4744ec683ff51c46fe534e699feb7a9dccfbde3260dff8fbccb488085d93"
+  },
+  "focusedAfter": {
+    "tests": 48,
+    "durationSeconds": 3.193,
+    "result": "OK",
+    "failureAndErrorIdentities": [],
+    "rawLogSha256": "f51b44933f6cb923ebeccfbdb240727c91dc629866577f44167540707b390aca"
+  },
+  "fullBaseline": {
+    "tests": 875,
+    "durationSeconds": 72.834,
+    "result": "FAILED (failures=6, errors=11, skipped=95)",
+    "failureAndErrorIdentities": [
+      "ERROR: test_materialization_uses_sealed_snapshot_not_mutated_live_repo (test_dependency_compatibility_evidence.CompatibilityEvidenceTests.test_materialization_uses_sealed_snapshot_not_mutated_live_repo)",
+      "ERROR: test_timeout_reaps_only_children_in_the_owned_group (test_linux_pid_namespace.LinuxSubreaperTests.test_timeout_reaps_only_children_in_the_owned_group)",
+      "ERROR: test_official_installed_npm_semver_crosscheck (test_npm_range_normalization.NpmRangeNormalizationTests.test_official_installed_npm_semver_crosscheck)",
+      "ERROR: test_live_output_root_appearing_during_copy_rejects (test_standalone_source_transport.TypedSourceTransportTests.test_live_output_root_appearing_during_copy_rejects)",
+      "ERROR: test_real_typed_copy_retains_authored_inputs_but_grants_no_proof (test_standalone_source_transport.TypedSourceTransportTests.test_real_typed_copy_retains_authored_inputs_but_grants_no_proof)",
+      "ERROR: test_owned_subreaper_cleans_independent_session_on_exit_and_callback_failure (test_verification_process_supervisor.ProgressFailureTests.test_owned_subreaper_cleans_independent_session_on_exit_and_callback_failure) (fail_callback=False)",
+      "ERROR: test_owned_subreaper_cleans_independent_session_on_exit_and_callback_failure (test_verification_process_supervisor.ProgressFailureTests.test_owned_subreaper_cleans_independent_session_on_exit_and_callback_failure) (fail_callback=True)",
+      "ERROR: test_owned_subreaper_preserves_target_environment (test_verification_process_supervisor.ProgressFailureTests.test_owned_subreaper_preserves_target_environment)",
+      "ERROR: test_progress_failure_reaps_child_and_closes_output (test_verification_process_supervisor.ProgressFailureTests.test_progress_failure_reaps_child_and_closes_output) (marker='process supervisor=')",
+      "ERROR: test_progress_failure_reaps_child_and_closes_output (test_verification_process_supervisor.ProgressFailureTests.test_progress_failure_reaps_child_and_closes_output) (marker='running; elapsed=')",
+      "ERROR: test_progress_failure_reaps_child_and_closes_output (test_verification_process_supervisor.ProgressFailureTests.test_progress_failure_reaps_child_and_closes_output) (marker='HARD_TIMEOUT')",
+      "FAIL: test_already_edited_candidate_publishes_after_frozen_install (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_already_edited_candidate_publishes_after_frozen_install)",
+      "FAIL: test_failed_frozen_install_cannot_publish_resolver_proof (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_failed_frozen_install_cannot_publish_resolver_proof)",
+      "FAIL: test_pre_applied_exact_pin_is_confirmed_in_npm_ci_tree (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_pre_applied_exact_pin_is_confirmed_in_npm_ci_tree)",
+      "FAIL: test_pre_applied_exact_pin_requires_installed_payload (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_pre_applied_exact_pin_requires_installed_payload)",
+      "FAIL: test_resolver_only_check_still_materializes (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_resolver_only_check_still_materializes)",
+      "FAIL: test_same_results_as_scalar_npm_semver_in_one_process (test_npm_semver_batch.NativeSemverTests.test_same_results_as_scalar_npm_semver_in_one_process)"
+    ],
+    "rawLogSha256": "98ae859f4f984b71a3783f2d4cdec146adfc5923f1c6b0e873265b6fb1f3734a"
+  },
+  "fullAfter": {
+    "tests": 885,
+    "durationSeconds": 74.904,
+    "result": "FAILED (failures=6, errors=11, skipped=95)",
+    "failureAndErrorIdentities": [
+      "ERROR: test_materialization_uses_sealed_snapshot_not_mutated_live_repo (test_dependency_compatibility_evidence.CompatibilityEvidenceTests.test_materialization_uses_sealed_snapshot_not_mutated_live_repo)",
+      "ERROR: test_timeout_reaps_only_children_in_the_owned_group (test_linux_pid_namespace.LinuxSubreaperTests.test_timeout_reaps_only_children_in_the_owned_group)",
+      "ERROR: test_official_installed_npm_semver_crosscheck (test_npm_range_normalization.NpmRangeNormalizationTests.test_official_installed_npm_semver_crosscheck)",
+      "ERROR: test_live_output_root_appearing_during_copy_rejects (test_standalone_source_transport.TypedSourceTransportTests.test_live_output_root_appearing_during_copy_rejects)",
+      "ERROR: test_real_typed_copy_retains_authored_inputs_but_grants_no_proof (test_standalone_source_transport.TypedSourceTransportTests.test_real_typed_copy_retains_authored_inputs_but_grants_no_proof)",
+      "ERROR: test_owned_subreaper_cleans_independent_session_on_exit_and_callback_failure (test_verification_process_supervisor.ProgressFailureTests.test_owned_subreaper_cleans_independent_session_on_exit_and_callback_failure) (fail_callback=False)",
+      "ERROR: test_owned_subreaper_cleans_independent_session_on_exit_and_callback_failure (test_verification_process_supervisor.ProgressFailureTests.test_owned_subreaper_cleans_independent_session_on_exit_and_callback_failure) (fail_callback=True)",
+      "ERROR: test_owned_subreaper_preserves_target_environment (test_verification_process_supervisor.ProgressFailureTests.test_owned_subreaper_preserves_target_environment)",
+      "ERROR: test_progress_failure_reaps_child_and_closes_output (test_verification_process_supervisor.ProgressFailureTests.test_progress_failure_reaps_child_and_closes_output) (marker='process supervisor=')",
+      "ERROR: test_progress_failure_reaps_child_and_closes_output (test_verification_process_supervisor.ProgressFailureTests.test_progress_failure_reaps_child_and_closes_output) (marker='running; elapsed=')",
+      "ERROR: test_progress_failure_reaps_child_and_closes_output (test_verification_process_supervisor.ProgressFailureTests.test_progress_failure_reaps_child_and_closes_output) (marker='HARD_TIMEOUT')",
+      "FAIL: test_already_edited_candidate_publishes_after_frozen_install (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_already_edited_candidate_publishes_after_frozen_install)",
+      "FAIL: test_failed_frozen_install_cannot_publish_resolver_proof (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_failed_frozen_install_cannot_publish_resolver_proof)",
+      "FAIL: test_pre_applied_exact_pin_is_confirmed_in_npm_ci_tree (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_pre_applied_exact_pin_is_confirmed_in_npm_ci_tree)",
+      "FAIL: test_pre_applied_exact_pin_requires_installed_payload (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_pre_applied_exact_pin_requires_installed_payload)",
+      "FAIL: test_resolver_only_check_still_materializes (test_npm_lock_only_preparation.NpmLockOnlyPreparationTests.test_resolver_only_check_still_materializes)",
+      "FAIL: test_same_results_as_scalar_npm_semver_in_one_process (test_npm_semver_batch.NativeSemverTests.test_same_results_as_scalar_npm_semver_in_one_process)"
+    ],
+    "rawLogSha256": "b82fb8658cf815adbaaaffa14f9ce0f2d3403f173455fb3433366a0b34695070"
+  },
+  "failureAndErrorIdentitiesUnchanged": true,
+  "verification": {
+    "diffCheck": "PASS",
+    "nativeCandidateCI": "REQUIRED_SEPARATELY",
+    "releaseAcceptance": "NOT_ESTABLISHED_BY_THIS_RECEIPT"
+  },
+  "limits": [
+    "Synthetic loopback HTTP only; no real user credentials or private identities transmitted.",
+    "Draft planning does not fetch physical artifacts. The reproduced defect affects non-Draft artifact inspection.",
+    "A successful source fix is separate from MCP pinning, npm bundling and installed-release acceptance."
+  ],
+  "baselineCI": {
+    "runId": 46673904744,
+    "headSha": "180cd9c89167a301a86617f8ca9285bcbe8d6d8b",
+    "originalAttempt": {
+      "attempt": 1,
+      "conclusion": "failure",
+      "successfulJobs": 8,
+      "cancelledJobs": 1,
+      "cancelledJob": "macOS arm64 Core process (py3.12)",
+      "cancelledJobSteps": 0
+    },
+    "recovery": {
+      "attempt": 2,
+      "conclusion": "success",
+      "action": "Rerun the cancelled macOS job with unchanged source and matrix"
+    }
+  }
+}
