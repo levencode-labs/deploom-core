@@ -704,6 +704,10 @@ class RegistryInfrastructureError(RuntimeError):
     """Registry/network uncertainty must never become dependency policy."""
 
 
+class _ResponseSizeExceeded(ValueError):
+    """A caller's byte budget is not reusable evidence of artifact absence."""
+
+
 class RegistryMetadataError(RegistryInfrastructureError):
     """A fixed, publishable UNKNOWN reason without untrusted registry values."""
 
@@ -3077,8 +3081,8 @@ class LiveDataClient:
         if not self.registry_artifact_url_allowed(url):
             return None
         if isinstance(meta, _PlanningRegistryPackument):
-            return self.fetch_bytes(url, allow_redirects=False, reusable=False)
-        return self.fetch_bytes(url, allow_redirects=False) if _private_package(pkg) else self.fetch_bytes(url)
+            return self.fetch_bytes(url, allow_redirects=False, reusable=False, registry_only=True)
+        return self.fetch_bytes(url, allow_redirects=not _private_package(pkg), registry_only=True)
 
     def registry_version_type_declarations_ok(self, pkg: str, meta: Dict[str, Any], version: str) -> Optional[str]:
         """Return a blocker when promised declarations are absent from tarball."""
@@ -3899,23 +3903,51 @@ class LiveDataClient:
 
 
     def fetch_bytes(self, url: str, quiet: bool = True, max_bytes: int = 8 * 1024 * 1024, *,
-                    allow_redirects: bool = True, reusable: bool = True) -> Optional[bytes]:
+                    allow_redirects: bool = True, reusable: bool = True,
+                    registry_only: bool = False) -> Optional[bytes]:
         cache_key = url if allow_redirects else (url, "no-redirect")
+        if registry_only:
+            if not self.registry_artifact_url_allowed(url):
+                return None
+            context, _ = self.metadata_request_context()
+            reusable = reusable and context is not None
+            # A previous unrestricted fetch or another registry principal
+            # cannot establish the provenance of these artifact bytes.
+            cache_key = (url, "registry-only", self.registry, allow_redirects, context)
         if reusable and cache_key in self.bytes_cache:
-            return self.bytes_cache[cache_key]
+            cached = self.bytes_cache[cache_key]
+            return cached if cached is None or len(cached) <= max_bytes else None
         self.progress(operation="fetch data", step="scan")
+        response = None
         try:
-            response = self._supervised(
-                lambda url=url: self.session.get(url, timeout=self._budgeted_timeout(), stream=True,
-                                                 **({} if allow_redirects else {"allow_redirects": False}))
-            )
-            if not allow_redirects and 300 <= response.status_code < 400:
+            next_url = url
+            for _ in range(6):
+                if registry_only and not self.registry_artifact_url_allowed(next_url):
+                    raise ValueError("artifact download left the configured registry")
+                response = self._supervised(
+                    lambda target=next_url: self.session.get(
+                        target, timeout=self._budgeted_timeout(), stream=True,
+                        **({} if allow_redirects and not registry_only else {"allow_redirects": False}),
+                    )
+                )
+                if not registry_only:
+                    break
+                if not self.registry_artifact_url_allowed(response.url):
+                    raise ValueError("artifact download response left the configured registry")
+                if response.status_code not in {301, 302, 303, 307, 308} or not allow_redirects:
+                    break
+                location = response.headers.get("Location")
+                next_url = urljoin(next_url, location) if location else ""
                 response.close()
+                response = None
+            else:
+                raise ValueError("artifact download exceeded registry redirect limit")
+            if not allow_redirects and 300 <= response.status_code < 400:
                 return None
             response.raise_for_status()
             content_length = int(response.headers.get("Content-Length") or 0)
             if content_length and content_length > max_bytes:
-                raise ValueError(f"response too large: {content_length} bytes")
+                raise _ResponseSizeExceeded(f"response too large: {content_length} bytes")
             # F3: binary bodies (registry tarballs/type evidence) must respect
             # the same absolute deadline as JSON/text: read byte-by-byte with a
             # budget check on every socket read, so a slow trickle cannot hold
@@ -3927,12 +3959,19 @@ class LiveDataClient:
             return data
         except DraftBudgetExceeded:
             raise
+        except _ResponseSizeExceeded:
+            # A different caller may allow this body. Retain neither a
+            # truncated response nor a timeless negative in the shared cache.
+            return None
         except Exception as exc:
             if not quiet:
                 eprint(f"[warn] bytes unavailable {url}: {exc}")
             if reusable:
                 self.bytes_cache[cache_key] = None
             return None
+        finally:
+            if response is not None:
+                response.close()
 
     def _bounded_read_max(self, response, max_bytes: int) -> bytes:
         """Read a binary body byte-by-byte under the run deadline, enforcing
@@ -3945,7 +3984,7 @@ class LiveDataClient:
                     continue
                 total += len(chunk)
                 if total > max_bytes:
-                    raise ValueError(f"response exceeded {max_bytes} bytes")
+                    raise _ResponseSizeExceeded(f"response exceeded {max_bytes} bytes")
                 chunks.append(chunk)
             return b"".join(chunks)
         chunks: List[bytes] = []
@@ -3956,7 +3995,7 @@ class LiveDataClient:
                 continue
             total += len(chunk)
             if total > max_bytes:
-                raise ValueError(f"response exceeded {max_bytes} bytes")
+                raise _ResponseSizeExceeded(f"response exceeded {max_bytes} bytes")
             chunks.append(chunk)
         self.deadline.check_with_reserve("network-read")
         return b"".join(chunks)
