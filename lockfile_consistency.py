@@ -32,7 +32,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tupl
 from urllib.parse import urlparse
 
 from semantic_version import NpmSpec, Version
-from registry_candidate_diagnostics import safe_registry_artifact_url
+from registry_transport_policy import safe_registry_artifact_url
 
 DIRECT_SECTIONS = ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies")
 INSTALL_SECTIONS = ("dependencies", "devDependencies", "optionalDependencies")
