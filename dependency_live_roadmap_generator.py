@@ -100,10 +100,20 @@ import draft_npm_preflight
 from storybook_release_policy import is_storybook_release_package
 from registry_candidate_diagnostics import (
     summarize_structural_candidates, with_observed_physical_probes,
-    no_target_diagnostic_code, safe_registry_artifact_url, valid_registry_packument_shape,
+    no_target_diagnostic_code, valid_registry_packument_shape,
     registry_packument_error,
     _identity as safe_registry_identity,
 )
+
+from registry_transport_policy import (
+    REGISTRY_REDIRECT_REQUEST_LIMIT, REGISTRY_REDIRECT_STATUS_CODES,
+    github_authorization as _github_authorization, redirect_destination,
+    safe_registry_artifact_url,
+)
+from transport_response import (
+    _ResponseSizeExceeded, read_bounded_max, read_deadline_bounded,
+)
+from transport_download import fetch_bytes as fetch_transport_bytes
 
 from deploom_failure import build_failure, write_diagnostic_artifact
 from cli_io import configure_utf8_stdio
@@ -702,10 +712,6 @@ class _PlanningRegistryPackument(ValidatedRegistryPackument):
 
 class RegistryInfrastructureError(RuntimeError):
     """Registry/network uncertainty must never become dependency policy."""
-
-
-class _ResponseSizeExceeded(ValueError):
-    """A caller's byte budget is not reusable evidence of artifact absence."""
 
 
 class RegistryMetadataError(RegistryInfrastructureError):
@@ -2448,20 +2454,6 @@ def _public_evidence_block_reason(package=None):
     return public_evidence_block_reason(os.environ, package)
 
 
-def _github_authorization(url, hosts):
-    """A GitHub token belongs only to an exact HTTPS GitHub origin."""
-    try:
-        parsed = urlparse(url)
-        if (parsed.scheme != "https" or parsed.hostname not in hosts
-                or parsed.port not in (None, 443) or parsed.username is not None
-                or parsed.password is not None or any(ord(char) < 33 or ord(char) == 127 for char in url)):
-            return {}
-    except (TypeError, ValueError):
-        return {}
-    token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
-    return {"Authorization": f"Bearer {token}"} if token else {}
-
-
 def _corporate_advisory_fallback(registry):
     return (os.environ.get("DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE") == "1"
             and corporate_advisory_source_matches(
@@ -2718,53 +2710,10 @@ class LiveDataClient:
         self.deadline.check("network-retry")
 
     def _deadline_bounded_read(self, response) -> bytes:
-        """Read a response body fully, aborting as soon as the remaining budget
-        is exhausted (T4). requests' read timeout is not an absolute bound on
-        total transfer time (a slow trickle can extend a request), and
-        iter_content with a large chunk buffers partial reads until the chunk
-        fills or EOF — so the whole body read runs under the supervisor, which
-        is the absolute cutoff for both slow-dripping bodies and headers. The
-        body itself is read in fast multi-KiB chunks: a per-byte loop was the
-        measured CPU cost (~0.46s per MiB even without the network) on the
-        multi-MB registry JSONs of real projects (R11).
-        """
-        if self.deadline is None:
-            return response.content
-
-        def _read_all() -> bytes:
-            chunks: List[bytes] = []
-            for chunk in response.iter_content(chunk_size=65536):
-                if chunk:
-                    chunks.append(chunk)
-            return b"".join(chunks)
-
-        try:
-            return run_supervised("network-read", self.deadline, _read_all)
-        except DraftBudgetExceeded:
-            # The daemon read-worker may still be slurping the body after the
-            # supervisor aborted. Abort the underlying socket NOW so the peer's
-            # dribbling handler unblocks immediately. The BufferedReader
-            # (raw._fp.fp) must NOT be closed directly: the worker's blocked
-            # read() holds its lock for the whole natural transfer, so
-            # .close() would block here for the same duration. Closing the
-            # SocketIO (fp.raw) drops the socket without waiting on the reader.
-            raw = getattr(response, "raw", None)
-            if raw is not None:
-                try:
-                    fp = getattr(raw, "_fp", None)
-                    if fp is not None:
-                        nested = getattr(fp, "fp", None)
-                        if nested is not None:
-                            socketio = getattr(nested, "raw", None)
-                            if socketio is not None and hasattr(socketio, "close"):
-                                socketio.close()
-                            else:
-                                nested.close()
-                        else:
-                            fp.close()
-                except Exception:  # noqa: BLE001 - best effort teardown
-                    pass
-            raise
+        return read_deadline_bounded(
+            response, self.deadline, supervise=run_supervised,
+            deadline_error=DraftBudgetExceeded,
+        )
 
     def _bounded_json(self, response) -> Any:
         return json.loads(self._deadline_bounded_read(response).decode("utf-8-sig", errors="replace"))
@@ -2872,7 +2821,7 @@ class LiveDataClient:
             # final URL. Never send a request to an unapproved destination.
             # Also bound the number of allowed same-registry redirects.
             next_url = tarball_url
-            for redirect_count in range(6):
+            for redirect_count in range(REGISTRY_REDIRECT_REQUEST_LIMIT):
                 response = self._supervised(
                     lambda target=next_url: self.session.get(
                         target,
@@ -2883,10 +2832,10 @@ class LiveDataClient:
                     )
                 )
                 evidence["httpStatus"] = int(response.status_code)
-                if response.status_code not in {301, 302, 303, 307, 308}:
+                if response.status_code not in REGISTRY_REDIRECT_STATUS_CODES:
                     break
                 location = response.headers.get("Location")
-                destination = urljoin(next_url, location) if location else ""
+                destination = redirect_destination(next_url, location)
                 response.close()
                 response = None
                 if not destination or not self.registry_artifact_url_allowed(destination):
@@ -3905,100 +3854,14 @@ class LiveDataClient:
     def fetch_bytes(self, url: str, quiet: bool = True, max_bytes: int = 8 * 1024 * 1024, *,
                     allow_redirects: bool = True, reusable: bool = True,
                     registry_only: bool = False) -> Optional[bytes]:
-        cache_key = url if allow_redirects else (url, "no-redirect")
-        if registry_only:
-            if not self.registry_artifact_url_allowed(url):
-                return None
-            context, _ = self.metadata_request_context()
-            reusable = reusable and context is not None
-            # A previous unrestricted fetch or another registry principal
-            # cannot establish the provenance of these artifact bytes.
-            cache_key = (url, "registry-only", self.registry, allow_redirects, context)
-        if reusable and cache_key in self.bytes_cache:
-            cached = self.bytes_cache[cache_key]
-            return cached if cached is None or len(cached) <= max_bytes else None
-        self.progress(operation="fetch data", step="scan")
-        response = None
-        try:
-            next_url = url
-            for _ in range(6):
-                if registry_only and not self.registry_artifact_url_allowed(next_url):
-                    raise ValueError("artifact download left the configured registry")
-                response = self._supervised(
-                    lambda target=next_url: self.session.get(
-                        target, timeout=self._budgeted_timeout(), stream=True,
-                        **({} if allow_redirects and not registry_only else {"allow_redirects": False}),
-                    )
-                )
-                if not registry_only:
-                    break
-                if not self.registry_artifact_url_allowed(response.url):
-                    raise ValueError("artifact download response left the configured registry")
-                if response.status_code not in {301, 302, 303, 307, 308} or not allow_redirects:
-                    break
-                location = response.headers.get("Location")
-                next_url = urljoin(next_url, location) if location else ""
-                response.close()
-                response = None
-            else:
-                raise ValueError("artifact download exceeded registry redirect limit")
-            if not allow_redirects and 300 <= response.status_code < 400:
-                return None
-            response.raise_for_status()
-            content_length = int(response.headers.get("Content-Length") or 0)
-            if content_length and content_length > max_bytes:
-                raise _ResponseSizeExceeded(f"response too large: {content_length} bytes")
-            # F3: binary bodies (registry tarballs/type evidence) must respect
-            # the same absolute deadline as JSON/text: read byte-by-byte with a
-            # budget check on every socket read, so a slow trickle cannot hold
-            # a full 64KiB chunk open past the deadline.
-            data = self._bounded_read_max(response, max_bytes)
-            if reusable:
-                self.bytes_cache[cache_key] = data
-            self._bounded_sleep(self.sleep_sec)
-            return data
-        except DraftBudgetExceeded:
-            raise
-        except _ResponseSizeExceeded:
-            # A different caller may allow this body. Retain neither a
-            # truncated response nor a timeless negative in the shared cache.
-            return None
-        except Exception as exc:
-            if not quiet:
-                eprint(f"[warn] bytes unavailable {url}: {exc}")
-            if reusable:
-                self.bytes_cache[cache_key] = None
-            return None
-        finally:
-            if response is not None:
-                response.close()
+        return fetch_transport_bytes(
+            self, url, quiet, max_bytes, allow_redirects=allow_redirects,
+            reusable=reusable, registry_only=registry_only,
+            deadline_error=DraftBudgetExceeded, warn=eprint,
+        )
 
     def _bounded_read_max(self, response, max_bytes: int) -> bytes:
-        """Read a binary body byte-by-byte under the run deadline, enforcing
-        the caller's size limit incrementally."""
-        if self.deadline is None:
-            chunks: List[bytes] = []
-            total = 0
-            for chunk in response.iter_content(chunk_size=64 * 1024):
-                if not chunk:
-                    continue
-                total += len(chunk)
-                if total > max_bytes:
-                    raise _ResponseSizeExceeded(f"response exceeded {max_bytes} bytes")
-                chunks.append(chunk)
-            return b"".join(chunks)
-        chunks: List[bytes] = []
-        total = 0
-        for chunk in response.iter_content(chunk_size=1):
-            self.deadline.check_with_reserve("network-read")
-            if not chunk:
-                continue
-            total += len(chunk)
-            if total > max_bytes:
-                raise _ResponseSizeExceeded(f"response exceeded {max_bytes} bytes")
-            chunks.append(chunk)
-        self.deadline.check_with_reserve("network-read")
-        return b"".join(chunks)
+        return read_bounded_max(response, max_bytes, self.deadline)
 
     def fetch_release_intelligence(self, package: str, meta: Dict[str, Any], current: str, target: str) -> ReleaseIntelligence:
         if _public_evidence_block_reason(package):

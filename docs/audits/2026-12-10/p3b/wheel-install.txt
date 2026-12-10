@@ -1,0 +1,3 @@
+Processing /workspace/scratch/a9bdcd046eda/work/core-evidence/wheel/deploom_core-0.1.23-py3-none-any.whl
+Installing collected packages: deploom-core
+Successfully installed deploom-core-0.1.23

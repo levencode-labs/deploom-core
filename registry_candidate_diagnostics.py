@@ -1,7 +1,7 @@
 """Conservative, bounded registry candidate rejection evidence (Core issue #3).
 
-The existing LiveDataClient.registry_artifact_url_allowed remains the only
-source of an admission verdict. This module CLASSIFIES already-rejected URLs;
+The shared registry_transport_policy owns URL admission; this module retains
+its historical import aliases. This module CLASSIFIES already-rejected URLs;
 it never normalizes a foreign URL into an allowed one, fetches from the network,
 or claims that a structurally accepted package can be installed.
 """
@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from collections import Counter
 from typing import Any, Callable, Iterable, Mapping
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
 import re
+
+# Keep historical imports compatible; admission is owned by transport policy.
+from registry_transport_policy import _decoded_segments, safe_registry_artifact_url
 
 
 MAX_SAMPLES = 4
@@ -39,84 +42,6 @@ _KNOWN_PROBE_STATUSES = frozenset({
     "planning-only", "current-installed", "missing-tarball-url", "foreign-registry-url",
     "redirect-limit-exceeded", "unknown",
 })
-
-
-def _decoded_segments(path: str) -> list[str] | None:
-    """Reject URL paths whose HTTP normalization can escape a registry prefix.
-
-    Reject dot-segments at *any* finite percent-decoding depth, encoded path
-    separators, invalid percent escapes, backslashes, controls and double
-    slashes. The exact raw URL remains the URL used by the unchanged requests
-    client; this only rules out unsafe aliases before the allowlist comparison.
-    """
-    if not isinstance(path, str) or not path.startswith("/") or "\\" in path:
-        return None
-    if path == "/":
-        return []
-    if any(ord(ch) < 32 or ord(ch) == 127 for ch in path):
-        return None
-    if "//" in path:
-        return None
-    result: list[str] = []
-    for segment in path[1:].split("/"):
-        if not segment:
-            return None
-        decoded = segment
-        for _ in range(8):
-            # A percent sequence that is not a full escape is ambiguous.
-            if re.search(r"%(?![0-9A-Fa-f]{2})", decoded):
-                return None
-            updated = unquote(decoded, encoding="utf-8", errors="strict")
-            if updated == decoded:
-                break
-            decoded = updated
-        if any(ch in decoded for ch in ("/", "\\", "%")):
-            return None
-        if decoded in (".", "..") or any(ord(ch) < 32 or ord(ch) == 127 for ch in decoded):
-            return None
-        result.append(decoded)
-    return result
-
-
-def safe_registry_artifact_url(registry: str, artifact: str) -> bool:
-    """Strict same-origin, same-path policy; no redirect or network I/O.
-
-    Signed/query-bearing tarballs require an explicit future policy rather than
-    leaking bearer credentials or silently following redirects. Invalid URLs
-    and malformed ports fail closed instead of throwing during a Draft run.
-    """
-    if not isinstance(artifact, str) or not isinstance(registry, str):
-        return False
-    if (not artifact or not registry or artifact != artifact.strip()
-        or registry != registry.strip() or any(ord(c) < 32 or ord(c) == 127 for c in artifact + registry)):
-        return False
-    try:
-        base, url = urlsplit(registry), urlsplit(artifact)
-        if base.scheme.lower() not in ("http", "https") or url.scheme.lower() not in ("http", "https"):
-            return False
-        # urlsplit removes userinfo when reporting hostname; reject it outright
-        # on artifact URLs. Configured registry may carry auth separately.
-        if "@" in url.netloc or not base.hostname or not url.hostname:
-            return False
-        if not (1 <= (base.port if base.port is not None else (443 if base.scheme == "https" else 80)) <= 65535):
-            return False
-        if not (1 <= (url.port if url.port is not None else (443 if url.scheme == "https" else 80)) <= 65535):
-            return False
-        if "?" in artifact or "#" in artifact or "?" in registry or "#" in registry:
-            return False
-        origin = lambda p: (p.scheme.lower(), p.hostname.lower(),
-                            p.port if p.port is not None else (443 if p.scheme.lower() == "https" else 80))
-        if origin(base) != origin(url):
-            return False
-        # A trailing slash is common for the configured Nexus endpoint.
-        base_path = base.path.rstrip("/") or "/"
-        artifact_path = url.path or "/"
-        if _decoded_segments(base_path) is None or _decoded_segments(artifact_path) is None:
-            return False
-        return (artifact_path == base_path or base_path == "/" or
-                artifact_path.startswith(base_path + "/"))
-    except (ValueError, UnicodeError):
-        return False
 
 
 def _identity(url: str) -> dict[str, Any]:

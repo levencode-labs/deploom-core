@@ -49,3 +49,15 @@ def request_context(session, url: str, tool_version: str = "", *, allow_redirect
                    or parts.username or parts.password or session.trust_env or session.params
                    or settings.get("proxies") or set(headers) - {key.lower() for key in requests.utils.default_headers()})
     return key, durable
+
+
+def byte_download_cache_key(url, *, allow_redirects, registry=None, context=None):
+    """Preserve byte provenance across redirect policies and registry principals.
+
+    A missing context disables registry reuse in the caller. The size limit is
+    checked on every cache hit, allowing larger callers to reuse complete
+    bytes without giving a smaller caller more data than its budget permits.
+    """
+    if registry is not None:
+        return (url, "registry-only", registry, allow_redirects, context)
+    return url if allow_redirects else (url, "no-redirect")

@@ -1,0 +1,617 @@
+test_completed_error_at_cutoff_is_deadline_not_network_failure (dependency_roadmap_test_test_draft_supervisor_deadline_0.DraftSupervisorDeadlineTests.test_completed_error_at_cutoff_is_deadline_not_network_failure) ... [info] planning timing: stage=test; state=start
+ok
+test_completed_late_prefetch_cannot_publish_worker_cache (dependency_roadmap_test_test_draft_supervisor_deadline_0.DraftSupervisorDeadlineTests.test_completed_late_prefetch_cannot_publish_worker_cache) ... ok
+test_completed_success_at_cutoff_is_not_published (dependency_roadmap_test_test_draft_supervisor_deadline_0.DraftSupervisorDeadlineTests.test_completed_success_at_cutoff_is_not_published) ... [info] planning timing: stage=test; state=start
+ok
+test_on_time_errors_keep_the_original_exception (dependency_roadmap_test_test_draft_supervisor_deadline_0.DraftSupervisorDeadlineTests.test_on_time_errors_keep_the_original_exception) ... [info] planning timing: stage=test; state=start
+ok
+test_on_time_success_is_preserved (dependency_roadmap_test_test_draft_supervisor_deadline_0.DraftSupervisorDeadlineTests.test_on_time_success_is_preserved) ... [info] planning timing: stage=test; state=start
+[info] planning timing: stage=test; state=done; elapsedMs=1000
+ok
+test_windows_coarse_clock_cannot_hide_elapsed_deadline (dependency_roadmap_test_test_draft_supervisor_deadline_0.DraftSupervisorDeadlineTests.test_windows_coarse_clock_cannot_hide_elapsed_deadline) ... [info] planning timing: stage=test; state=start
+ok
+test_approved_private_planning_facts_do_not_confirm_empty_advisory (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_approved_private_planning_facts_do_not_confirm_empty_advisory) ... [info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "@fixture/private", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99879179499999, "pct": 99}
+[info] [dependency 1/1] @fixture/private: resolving declared and locked versions
+[info] [dependency 1/1] @fixture/private: current=1.0.0 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "@fixture/private", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99796038599993, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "@fixture/private", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.997927707000144, "pct": null}
+[info] [dependency 1/1] @fixture/private: registry metadata ready; latest=1.1.0; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] @fixture/private: done in 0.0s; current=1.0.0; latest=1.1.0; vulnerabilities=0; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_changed_context_and_project_scope_make_planning_facts_unavailable (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_changed_context_and_project_scope_make_planning_facts_unavailable) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999503033999872, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998921579999887, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998890332999963, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_complete_cap8_plan_uses_fresh_nonretained_facts (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_complete_cap8_plan_uses_fresh_nonretained_facts) ... [info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99945113600006, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998443901999963, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998427106999998, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] peer timing: stage=domains; elapsedMs=0
+[info] peer timing: stage=graph; elapsedMs=0
+[info] fixture: peer solver default; packages=1, fixedInputs=0, direct=1, components=1, candidates=5, fixedPeerChecks=0, fixedPeerExcluded=0, fixedPeerUnknown=0
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=5; elapsedMs=0
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=28944
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=27
+[info] peer timing: stage=component-end; packages=1; elapsedMs=28
+[info] fixture: exact z3 default; packages=1, changed=1, constraints=0, refinements=0, elapsedMs=27
+[info] fixture: exact z3 default SUMMARY; components=1/1, changed=1, constraints=0, refinements=0, elapsedMs=27
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999298976999853, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998481428999867, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99846568499993, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] peer timing: stage=domains; elapsedMs=0
+[info] peer timing: stage=graph; elapsedMs=2
+[info] fixture: peer solver default; packages=1, fixedInputs=0, direct=1, components=1, candidates=5, fixedPeerChecks=0, fixedPeerExcluded=0, fixedPeerUnknown=0
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=5; elapsedMs=2
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=28939
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=2
+[info] peer timing: stage=component-end; packages=1; elapsedMs=6
+[info] fixture: exact z3 default; packages=1, changed=1, constraints=0, refinements=0, elapsedMs=2
+[info] fixture: exact z3 default SUMMARY; components=1/1, changed=1, constraints=0, refinements=0, elapsedMs=2
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.978918924000027, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.97889546800002, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.977068503999817, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.97705193899992, "pct": null}
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999425226000085, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998624933999963, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998608489000162, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] peer timing: stage=domains; elapsedMs=0
+[info] peer timing: stage=graph; elapsedMs=2
+[info] fixture: peer solver default; packages=1, fixedInputs=0, direct=1, components=1, candidates=5, fixedPeerChecks=0, fixedPeerExcluded=0, fixedPeerUnknown=0
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=5; elapsedMs=2
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=28940
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=2
+[info] peer timing: stage=component-end; packages=1; elapsedMs=5
+[info] fixture: exact z3 default; packages=1, changed=1, constraints=0, refinements=0, elapsedMs=2
+[info] fixture: exact z3 default SUMMARY; components=1/1, changed=1, constraints=0, refinements=0, elapsedMs=2
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.980655538000065, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.98062827700005, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.97901806799996, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.97899920000009, "pct": null}
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999439076999806, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998716511999874, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99870324199992, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] peer timing: stage=domains; elapsedMs=0
+[info] peer timing: stage=graph; elapsedMs=3
+[info] fixture: peer solver default; packages=1, fixedInputs=0, direct=1, components=1, candidates=5, fixedPeerChecks=0, fixedPeerExcluded=0, fixedPeerUnknown=0
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=5; elapsedMs=2
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=28938
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=3
+[info] peer timing: stage=component-end; packages=1; elapsedMs=6
+[info] fixture: exact z3 default; packages=1, changed=1, constraints=0, refinements=0, elapsedMs=3
+[info] fixture: exact z3 default SUMMARY; components=1/1, changed=1, constraints=0, refinements=0, elapsedMs=3
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.978989804999856, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.97896845299988, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.977324933999853, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.977305905999856, "pct": null}
+ok
+test_exact_absence_requires_unchanged_lookup_context (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_exact_absence_requires_unchanged_lookup_context) ... [info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999469824000016, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998942051000085, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99892199100009, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999556554000037, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999098525999898, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999081169999954, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99955110499991, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998110751000013, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99809313500009, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999578896999992, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999189011, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99914548599986, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999472448000006, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999041360000092, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99902878099988, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999558265999895, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99917355799994, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99916109999981, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_exact_refresh_stays_scoped_to_unchanged_credentials (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_exact_refresh_stays_scoped_to_unchanged_credentials) ... [info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999563954999985, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998987379000027, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99895967700013, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999405156999956, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998828409999987, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998799356000063, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999552476999952, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99884101900011, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998812616000123, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_exact_supplement_from_cacheable_original_is_never_reused (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_exact_supplement_from_cacheable_original_is_never_reused) ... [info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99953878700012, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99900320300003, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998972396, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99933183600001, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998732825999923, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998704452999846, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99956055000007, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998893828000064, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998864123999965, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99947671400014, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998914650000188, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998886868, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_offline_lock_record_does_not_elevate_restricted_metadata_to_osv_proof (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_offline_lock_record_does_not_elevate_restricted_metadata_to_osv_proof) ... [info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999519687999964, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99890091899988, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998873727999808, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=5 (search space=5)
+[warn] [dependency 1/1] lodash: OSV evidence unavailable; Draft records vulnerability state as unknown -- safe targets are NOT invented from an empty finding list
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=unknown; group=2
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_path_scoped_credentials_block_exact_lookup_before_dispatch (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_path_scoped_credentials_block_exact_lookup_before_dispatch) ... [info] fixture: dependency analysis started; direct=1; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99944308399995, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998996111999986, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99898363300008, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=2 (search space=2)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_restricted_304_rejects_stale_redirected_subject (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_restricted_304_rejects_stale_redirected_subject) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999196683000037, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99866662699992, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998604714000066, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_revalidated_restricted_response_has_only_in_plan_proof (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_revalidated_restricted_response_has_only_in_plan_proof) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99913874599997, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998671553999884, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998545293999996, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_same_plan_reads_the_peer_constraints_from_the_restricted_versions (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_same_plan_reads_the_peer_constraints_from_the_restricted_versions) ... [info] fixture: dependency analysis started; direct=2; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "fixture-peer", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 2, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999503814000036, "pct": 50}
+[info] [dependency 1/2] fixture-peer: resolving declared and locked versions
+[info] [dependency 1/2] fixture-peer: current=1.0.0 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "fixture-peer", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998412775000133, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "fixture-peer", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99839007100013, "pct": null}
+[info] [dependency 1/2] fixture-peer: registry metadata ready; latest=1.0.0; OSV candidates=1 (search space=1)
+[info] [dependency 1/2] fixture-peer: done in 0.0s; current=1.0.0; latest=1.0.0; vulnerabilities=0; group=2
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 2, "total": 2, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.995541861999982, "pct": 99}
+[info] [dependency 2/2] lodash: resolving declared and locked versions
+[info] [dependency 2/2] lodash: current=4.17.20 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.994808740000053, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.994793197000035, "pct": null}
+[info] [dependency 2/2] lodash: registry metadata ready; latest=4.18.1; OSV candidates=5 (search space=5)
+[info] [dependency 2/2] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=2; elapsed=0.0s
+[info] peer timing: stage=domains; elapsedMs=0
+[info] peer timing: stage=graph; elapsedMs=2
+[info] fixture: peer solver default; packages=2, fixedInputs=0, direct=2, components=1, candidates=6, fixedPeerChecks=0, fixedPeerExcluded=0, fixedPeerUnknown=0
+[info] peer timing: stage=component-start; packages=2
+[info] peer timing: stage=model; packages=2; candidates=6; elapsedMs=3
+[info] peer timing: stage=z3-start; packages=2; timeoutMs=28932
+[info] peer timing: stage=z3-end; packages=2; elapsedMs=3
+[info] peer timing: stage=component-end; packages=2; elapsedMs=7
+[info] fixture: exact z3 default; packages=2, changed=1, constraints=2, refinements=0, elapsedMs=3
+[info] fixture: exact z3 default SUMMARY; components=1/1, changed=1, constraints=2, refinements=0, elapsedMs=3
+[info] fixture: peer compatibility solver adjusted 1 target(s) for default
+ok
+test_same_plan_rejects_changed_typed_peer_obligations (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_same_plan_rejects_changed_typed_peer_obligations) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999498887000073, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99898628699998, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998958595999966, "pct": null}
+[info] [dependency 1/1] lodash: registry metadata ready; latest=4.18.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/1] lodash: done in 0.0s; current=4.17.20; latest=4.18.1; vulnerabilities=H:1; group=1
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99604483799999, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.995618938999996, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99559233900004, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_transport_change_while_streaming_cannot_label_the_response_for_a_new_route (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_transport_change_while_streaming_cannot_label_the_response_for_a_new_route) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99961494199988, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999128401000007, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99910006799996, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99964332499985, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99899828599996, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99896737899985, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_unknown_or_authenticated_cookie_context_and_redirect_fail_closed (dependency_roadmap_test_test_plan_registry_facts_1.PlanRegistryFactsTests.test_unknown_or_authenticated_cookie_context_and_redirect_fail_closed) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999649854000154, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999319638000088, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999307570000155, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99956479599996, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999130714000103, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999115460999974, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99963946799994, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99917711399985, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999159927999926, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99959448100003, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999311386000045, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99929473100019, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999519608000128, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99943191600005, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999419878000026, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.999579879000066, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998936393000122, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998906468000087, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+[info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99932868099995, "pct": 99}
+[info] [dependency 1/1] lodash: resolving declared and locked versions
+[info] [dependency 1/1] lodash: current=4.17.20 (package.json; canonical lockfile unavailable); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.998764013000027, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "lodash", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 29.99873537999997, "pct": null}
+[info] [dependency 1/1] lodash: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_public_response_cookie_stays_in_its_actual_tls_request (dependency_roadmap_test_test_plan_registry_proxy_transport_2.PlanRegistryNativeProxyTests.test_public_response_cookie_stays_in_its_actual_tls_request) ... [info] fixture: dependency analysis started; direct=2; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "chalk", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 2, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.99910439500013, "pct": 50}
+[info] [dependency 1/2] chalk: resolving declared and locked versions
+[info] [dependency 1/2] chalk: current=4.1.2 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "chalk", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.99822727700007, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "chalk", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.998211453000067, "pct": null}
+[info] [dependency 1/2] chalk: registry metadata ready; latest=6.0.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/2] chalk: done in 0.1s; current=4.1.2; latest=6.0.1; vulnerabilities=0; group=2
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "is-number", "operation": "analyze dependency", "retry": null, "completed": 2, "total": 2, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.941559218000066, "pct": 99}
+[info] [dependency 2/2] is-number: resolving declared and locked versions
+[info] [dependency 2/2] is-number: current=7.0.0 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "is-number", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.940796793000118, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "is-number", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.94077955700004, "pct": null}
+[info] [dependency 2/2] is-number: registry metadata ready; latest=7.0.0; OSV candidates=1 (search space=1)
+[info] [dependency 2/2] is-number: done in 0.0s; current=7.0.0; latest=7.0.0; vulnerabilities=0; group=2
+[info] fixture: dependency analysis completed; rows=2; elapsed=0.1s
+[info] peer timing: stage=domains; elapsedMs=0
+[info] peer timing: stage=graph; elapsedMs=0
+[info] fixture: peer solver default; packages=2, fixedInputs=0, direct=2, components=2, candidates=3, fixedPeerChecks=0, fixedPeerExcluded=0, fixedPeerUnknown=0
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=2; elapsedMs=0
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=18846
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=4
+[info] peer timing: stage=component-end; packages=1; elapsedMs=5
+[info] fixture: exact z3 default; packages=1, changed=1, constraints=1, refinements=0, elapsedMs=4
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=1; elapsedMs=0
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=18840
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=0
+[info] peer timing: stage=component-end; packages=1; elapsedMs=1
+[info] fixture: exact z3 default; packages=1, changed=0, constraints=0, refinements=0, elapsedMs=0
+[info] fixture: exact z3 default SUMMARY; components=2/2, changed=1, constraints=1, refinements=0, elapsedMs=4
+[info] fixture: dependency analysis started; direct=2; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "chalk", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 2, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.999200439000106, "pct": 50}
+[info] [dependency 1/2] chalk: resolving declared and locked versions
+[info] [dependency 1/2] chalk: current=4.1.2 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "chalk", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.99766786700002, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "chalk", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.997640706000084, "pct": null}
+[info] [dependency 1/2] chalk: registry metadata ready; latest=6.0.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/2] chalk: done in 0.1s; current=4.1.2; latest=6.0.1; vulnerabilities=0; group=2
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "is-number", "operation": "analyze dependency", "retry": null, "completed": 2, "total": 2, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.94771463999996, "pct": 99}
+[info] [dependency 2/2] is-number: resolving declared and locked versions
+[info] [dependency 2/2] is-number: current=7.0.0 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "is-number", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.946924082000123, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "is-number", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.946903370999962, "pct": null}
+[info] [dependency 2/2] is-number: registry metadata ready; latest=7.0.0; OSV candidates=1 (search space=1)
+[info] [dependency 2/2] is-number: done in 0.1s; current=7.0.0; latest=7.0.0; vulnerabilities=0; group=2
+[info] fixture: dependency analysis completed; rows=2; elapsed=0.1s
+[info] peer timing: stage=domains; elapsedMs=0
+[info] peer timing: stage=graph; elapsedMs=0
+[info] fixture: peer solver default; packages=2, fixedInputs=0, direct=2, components=2, candidates=3, fixedPeerChecks=0, fixedPeerExcluded=0, fixedPeerUnknown=0
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=2; elapsedMs=1
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=18827
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=1
+[info] peer timing: stage=component-end; packages=1; elapsedMs=3
+[info] fixture: exact z3 default; packages=1, changed=1, constraints=1, refinements=0, elapsedMs=1
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=1; elapsedMs=0
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=18824
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=0
+[info] peer timing: stage=component-end; packages=1; elapsedMs=1
+[info] fixture: exact z3 default; packages=1, changed=0, constraints=0, refinements=0, elapsedMs=0
+[info] fixture: exact z3 default SUMMARY; components=2/2, changed=1, constraints=1, refinements=0, elapsedMs=1
+[info] fixture: dependency analysis started; direct=2; manager=npm; lockfile=package-lock.json
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "chalk", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 2, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.998871734999966, "pct": 50}
+[info] [dependency 1/2] chalk: resolving declared and locked versions
+[info] [dependency 1/2] chalk: current=4.1.2 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "chalk", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.99782294900001, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "chalk", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.997775447999857, "pct": null}
+[info] [dependency 1/2] chalk: registry metadata ready; latest=6.0.1; OSV candidates=5 (search space=5)
+[info] [dependency 1/2] chalk: done in 0.1s; current=4.1.2; latest=6.0.1; vulnerabilities=0; group=2
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "is-number", "operation": "analyze dependency", "retry": null, "completed": 2, "total": 2, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.946219935000045, "pct": 99}
+[info] [dependency 2/2] is-number: resolving declared and locked versions
+[info] [dependency 2/2] is-number: current=7.0.0 (package-lock.json); loading registry metadata
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "is-number", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.945519191999892, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "is-number", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": 19.945502977999922, "pct": null}
+[info] [dependency 2/2] is-number: registry metadata ready; latest=7.0.0; OSV candidates=1 (search space=1)
+[info] [dependency 2/2] is-number: done in 0.0s; current=7.0.0; latest=7.0.0; vulnerabilities=0; group=2
+[info] fixture: dependency analysis completed; rows=2; elapsed=0.1s
+[info] peer timing: stage=domains; elapsedMs=0
+[info] peer timing: stage=graph; elapsedMs=0
+[info] fixture: peer solver default; packages=2, fixedInputs=0, direct=2, components=2, candidates=3, fixedPeerChecks=0, fixedPeerExcluded=0, fixedPeerUnknown=0
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=2; elapsedMs=0
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=18846
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=1
+[info] peer timing: stage=component-end; packages=1; elapsedMs=3
+[info] fixture: exact z3 default; packages=1, changed=1, constraints=1, refinements=0, elapsedMs=1
+[info] peer timing: stage=component-start; packages=1
+[info] peer timing: stage=model; packages=1; candidates=1; elapsedMs=0
+[info] peer timing: stage=z3-start; packages=1; timeoutMs=18844
+[info] peer timing: stage=z3-end; packages=1; elapsedMs=0
+[info] peer timing: stage=component-end; packages=1; elapsedMs=1
+[info] fixture: exact z3 default; packages=1, changed=0, constraints=0, refinements=0, elapsedMs=0
+[info] fixture: exact z3 default SUMMARY; components=2/2, changed=1, constraints=1, refinements=0, elapsedMs=1
+ok
+test_github_token_is_attached_only_to_exact_https_github_hosts (dependency_roadmap_test_test_public_evidence_policy_3.PublicEvidenceCredentialsTests.test_github_token_is_attached_only_to_exact_https_github_hosts) ... ok
+test_public_evidence_does_not_inherit_registry_credentials_or_parameters (dependency_roadmap_test_test_public_evidence_policy_3.PublicEvidenceCredentialsTests.test_public_evidence_does_not_inherit_registry_credentials_or_parameters) ... ok
+test_real_loopback_receiver_cannot_receive_tokens_from_a_github_named_path (dependency_roadmap_test_test_public_evidence_policy_3.PublicEvidenceCredentialsTests.test_real_loopback_receiver_cannot_receive_tokens_from_a_github_named_path) ... ok
+test_generic_public_helpers_refuse_restricted_host_before_transport (dependency_roadmap_test_test_public_evidence_policy_3.PublicEvidencePolicyTests.test_generic_public_helpers_refuse_restricted_host_before_transport) ... ok
+test_release_builder_refuses_host_policy_even_for_a_public_package (dependency_roadmap_test_test_public_evidence_policy_3.PublicEvidencePolicyTests.test_release_builder_refuses_host_policy_even_for_a_public_package) ... ok
+test_release_cache_cannot_bypass_a_new_private_scope_policy (dependency_roadmap_test_test_public_evidence_policy_3.PublicEvidencePolicyTests.test_release_cache_cannot_bypass_a_new_private_scope_policy) ... ok
+test_research_refuses_private_or_restricted_public_queries (dependency_roadmap_test_test_public_evidence_policy_3.PublicEvidencePolicyTests.test_research_refuses_private_or_restricted_public_queries) ... ok
+test_unrestricted_explicit_public_research_remains_available (dependency_roadmap_test_test_public_evidence_policy_3.PublicEvidencePolicyTests.test_unrestricted_explicit_public_research_remains_available) ... ok
+test_batch_preserves_findings_coverage_and_global_budget (dependency_roadmap_test_test_registry_advisory_evidence_4.RegistryAdvisoryEvidenceTests.test_batch_preserves_findings_coverage_and_global_budget) ... ok
+test_batch_protocol_failure_or_unknown_never_certifies_clean (dependency_roadmap_test_test_registry_advisory_evidence_4.RegistryAdvisoryEvidenceTests.test_batch_protocol_failure_or_unknown_never_certifies_clean) ... ok
+test_duplicate_fields_never_become_empty_evidence (dependency_roadmap_test_test_registry_advisory_evidence_4.RegistryAdvisoryEvidenceTests.test_duplicate_fields_never_become_empty_evidence) ... ok
+test_exact_pair_and_omission_semantics (dependency_roadmap_test_test_registry_advisory_evidence_4.RegistryAdvisoryEvidenceTests.test_exact_pair_and_omission_semantics) ... ok
+test_match_budget_never_publishes_partially_evaluated_pairs_as_clean (dependency_roadmap_test_test_registry_advisory_evidence_4.RegistryAdvisoryEvidenceTests.test_match_budget_never_publishes_partially_evaluated_pairs_as_clean) ... ok
+test_untrusted_transport_and_invalid_ranges_fail_closed (dependency_roadmap_test_test_registry_advisory_evidence_4.RegistryAdvisoryEvidenceTests.test_untrusted_transport_and_invalid_ranges_fail_closed) ... ok
+test_404_and_foreign_redirect_are_not_available (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryArtifactHttpFixtureTests.test_404_and_foreign_redirect_are_not_available) ... ok
+test_valid_path_reads_real_tarball_with_matching_sri (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryArtifactHttpFixtureTests.test_valid_path_reads_real_tarball_with_matching_sri) ... ok
+test_bounded_diagnostics_never_disclose_credentials_or_urls (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryCandidateDiagnosticsTests.test_bounded_diagnostics_never_disclose_credentials_or_urls) ... ok
+test_conservative_when_some_candidate_remains (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryCandidateDiagnosticsTests.test_conservative_when_some_candidate_remains) ... ok
+test_matching_registry_does_not_change_existing_admission (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryCandidateDiagnosticsTests.test_matching_registry_does_not_change_existing_admission) ... ok
+test_physical_evidence_does_not_create_false_success (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryCandidateDiagnosticsTests.test_physical_evidence_does_not_create_false_success) ... ok
+test_public_packument_pointed_at_local_registry_explains_no_target (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryCandidateDiagnosticsTests.test_public_packument_pointed_at_local_registry_explains_no_target) ... ok
+test_publication_carries_bounded_codes_with_no_solver_reclassification (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryCandidateDiagnosticsTests.test_publication_carries_bounded_codes_with_no_solver_reclassification) ... ok
+test_registry_path_prefix_missing_tarball_and_malformed (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryCandidateDiagnosticsTests.test_registry_path_prefix_missing_tarball_and_malformed) ... ok
+test_unassessed_registry_does_not_create_false_diagnostic (dependency_roadmap_test_test_registry_candidate_diagnostics_5.RegistryCandidateDiagnosticsTests.test_unassessed_registry_does_not_create_false_diagnostic) ... ok
+test_no_installable_artifact_requires_all_newer_candidates_rejected (dependency_roadmap_test_test_registry_candidate_diagnostics_5.SecurityReviewIdentityTests.test_no_installable_artifact_requires_all_newer_candidates_rejected) ... ok
+test_registry_identity_redacts_encoded_secrets_and_controls (dependency_roadmap_test_test_registry_candidate_diagnostics_5.SecurityReviewIdentityTests.test_registry_identity_redacts_encoded_secrets_and_controls) ... ok
+test_authenticated_fetch_and_prefetch_keep_the_callers_view (dependency_roadmap_test_test_registry_context_boundaries_6.RegistryContextBoundaryTests.test_authenticated_fetch_and_prefetch_keep_the_callers_view) ... ok
+test_context_keys_and_transport_changes_do_not_mix (dependency_roadmap_test_test_registry_context_boundaries_6.RegistryContextBoundaryTests.test_context_keys_and_transport_changes_do_not_mix) ... ok
+test_draft_prefetch_expiry_does_not_publish_unobserved_metadata (dependency_roadmap_test_test_registry_context_boundaries_6.RegistryContextBoundaryTests.test_draft_prefetch_expiry_does_not_publish_unobserved_metadata) ... ok
+test_draft_prefetch_overlaps_requests_and_preserves_redirect_policy (dependency_roadmap_test_test_registry_context_boundaries_6.RegistryContextBoundaryTests.test_draft_prefetch_overlaps_requests_and_preserves_redirect_policy) ... ok
+test_future_nonfinite_and_boolean_timestamps_are_misses (dependency_roadmap_test_test_registry_context_boundaries_6.RegistryContextBoundaryTests.test_future_nonfinite_and_boolean_timestamps_are_misses) ... ok
+test_prefetch_preserves_response_cache_policy_and_404_reusability (dependency_roadmap_test_test_registry_context_boundaries_6.RegistryContextBoundaryTests.test_prefetch_preserves_response_cache_policy_and_404_reusability) ... [info] : registry metadata prefetch completed; packages=2; parallelism=2; elapsed=0.0s
+[info] : registry metadata prefetch completed; packages=2; parallelism=2; elapsed=0.0s
+ok
+test_four_oh_four_is_not_cached_as_absence (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_four_oh_four_is_not_cached_as_absence) ... ok
+test_measurement_before_after (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_measurement_before_after) ... ok
+test_no_redirect_context_bypasses_durable_cache_for_credential_or_proxy_views (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_no_redirect_context_bypasses_durable_cache_for_credential_or_proxy_views) ... ok
+test_no_redirect_mode_uses_one_cache_and_revalidates_expired_entries (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_no_redirect_mode_uses_one_cache_and_revalidates_expired_entries) ... ok
+test_prefetch_seeds_from_planning_cache (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_prefetch_seeds_from_planning_cache) ... [info] resume-test: registry metadata served entirely from the planning cache
+ok
+test_private_or_stateful_responses_do_not_persist_in_no_redirect_mode (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_private_or_stateful_responses_do_not_persist_in_no_redirect_mode) ... ok
+test_registry_isolation_between_live_clients (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_registry_isolation_between_live_clients) ... ok
+test_second_invocation_is_network_free (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_second_invocation_is_network_free) ... ok
+test_successful_fetch_with_unwritable_cache_is_still_success (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_successful_fetch_with_unwritable_cache_is_still_success) ... ok
+test_ttl_expiry_refetches (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheClientTests.test_ttl_expiry_refetches) ... ok
+test_cache_module_never_serves_install_or_audit (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheDirectTests.test_cache_module_never_serves_install_or_audit) ... ok
+test_concurrent_stores_are_atomic (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheDirectTests.test_concurrent_stores_are_atomic) ... ok
+test_corrupt_and_mismatched_entries_are_misses (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheDirectTests.test_corrupt_and_mismatched_entries_are_misses) ... ok
+test_non_dict_payloads_never_persisted (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheDirectTests.test_non_dict_payloads_never_persisted) ... ok
+test_registry_isolation (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheDirectTests.test_registry_isolation) ... ok
+test_roundtrip_and_provenance (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheDirectTests.test_roundtrip_and_provenance) ... ok
+test_store_never_raises_when_cache_dir_cannot_be_created (dependency_roadmap_test_test_registry_metadata_cache_7.RegistryMetadataCacheDirectTests.test_store_never_raises_when_cache_dir_cannot_be_created) ... ok
+test_absent_optional_identity_fields_remain_supported (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_absent_optional_identity_fields_remain_supported) ... ok
+test_draft_publishes_typed_unknown_without_a_target (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_draft_publishes_typed_unknown_without_a_target) ... [info] fixture: dependency analysis started; direct=1; manager=unknown; lockfile=none
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "requested-package", "operation": "registry metadata", "retry": null, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": null, "pct": null}
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "requested-package", "operation": "registry metadata", "retry": 0, "completed": null, "total": null, "status": null, "elapsedSec": null, "budgetRemainingSec": null, "pct": null}
+[warn] fixture: registry metadata unavailable for requested-package; Draft records the package as unknown instead of failing
+[draft-progress] {"runId": "", "project": null, "step": "scan", "package": "requested-package", "operation": "analyze dependency", "retry": null, "completed": 1, "total": 1, "status": null, "elapsedSec": null, "budgetRemainingSec": null, "pct": 99}
+[info] [dependency 1/1] requested-package: resolving declared and locked versions
+[info] [dependency 1/1] requested-package: current=1.0.0 (package.json; canonical lockfile unavailable); loading registry metadata
+[warn] [dependency 1/1] requested-package: registry metadata unavailable; Draft records the package as unknown instead of failing
+[info] [dependency 1/1] requested-package: done in 0.0s; registry metadata unavailable
+[info] fixture: dependency analysis completed; rows=1; elapsed=0.0s
+ok
+test_foreign_mapping_and_a_validated_value_from_another_context_are_not_reused (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_foreign_mapping_and_a_validated_value_from_another_context_are_not_reused) ... ok
+test_internal_packument_is_owned_immutable_and_public_copy_keeps_json_shape (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_internal_packument_is_owned_immutable_and_public_copy_keeps_json_shape) ... ok
+test_invalid_stale_subject_cannot_be_renewed_by_304 (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_invalid_stale_subject_cannot_be_renewed_by_304) ... ok
+test_live_manifest_name_mismatch_is_typed_and_not_cached (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_live_manifest_name_mismatch_is_typed_and_not_cached) ... ok
+test_live_manifest_version_mismatch_is_typed_and_not_cached (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_live_manifest_version_mismatch_is_typed_and_not_cached) ... ok
+test_live_root_name_mismatch_is_typed_and_not_cached (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_live_root_name_mismatch_is_typed_and_not_cached) ... ok
+test_matching_identity_retains_latest_and_cross_client_cache (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_matching_identity_retains_latest_and_cross_client_cache) ... ok
+test_matching_stale_subject_still_revalidates_with_304 (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_matching_stale_subject_still_revalidates_with_304) ... ok
+test_mutation_of_a_legacy_nested_entry_still_triggers_validation_and_recovery (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_mutation_of_a_legacy_nested_entry_still_triggers_validation_and_recovery) ... ok
+test_old_invalid_disk_entry_is_a_miss_and_can_recover (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_old_invalid_disk_entry_is_a_miss_and_can_recover) ... ok
+test_old_invalid_memory_entry_is_evicted_before_live_recovery (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_old_invalid_memory_entry_is_evicted_before_live_recovery) ... ok
+test_prefetch_rejects_old_invalid_disk_subject_before_planning (dependency_roadmap_test_test_registry_packument_identity_8.RegistryPackumentIdentityTests.test_prefetch_rejects_old_invalid_disk_subject_before_planning) ... ok
+test_ambiguous_or_incomplete_tokens_fail_closed (dependency_roadmap_test_test_registry_privacy_9.PrivateScopeGrammarTests.test_ambiguous_or_incomplete_tokens_fail_closed) ... ok
+test_supported_delimiters_preserve_case_and_scope_semantics (dependency_roadmap_test_test_registry_privacy_9.PrivateScopeGrammarTests.test_supported_delimiters_preserve_case_and_scope_semantics) ... ok
+test_bad_registry_port_is_fail_closed (dependency_roadmap_test_test_registry_security_review_10.ArtifactUrlFailClosedTests.test_bad_registry_port_is_fail_closed) ... ok
+test_benign_registry_paths_and_ports_are_kept (dependency_roadmap_test_test_registry_security_review_10.ArtifactUrlFailClosedTests.test_benign_registry_paths_and_ports_are_kept) ... ok
+test_known_structural_failure_but_compatible_target_stays_visible (dependency_roadmap_test_test_registry_security_review_10.ArtifactUrlFailClosedTests.test_known_structural_failure_but_compatible_target_stays_visible) ... ok
+test_malformed_and_deceptive_artifacts_are_rejected_not_raised (dependency_roadmap_test_test_registry_security_review_10.ArtifactUrlFailClosedTests.test_malformed_and_deceptive_artifacts_are_rejected_not_raised) ... ok
+test_sensitive_and_encoded_path_segments_not_exported (dependency_roadmap_test_test_registry_security_review_10.ArtifactUrlFailClosedTests.test_sensitive_and_encoded_path_segments_not_exported) ... ok
+test_vcs_and_local_file_lock_resolutions_use_separate_safe_policy (dependency_roadmap_test_test_registry_security_review_10.ArtifactUrlFailClosedTests.test_vcs_and_local_file_lock_resolutions_use_separate_safe_policy) ... ok
+test_no_installable_requires_complete_consistent_structural_counts (dependency_roadmap_test_test_registry_security_review_10.FailClosedDiagnosticPublicationTests.test_no_installable_requires_complete_consistent_structural_counts) ... ok
+test_no_upgrade_and_accepted_upgrade_remain_distinct (dependency_roadmap_test_test_registry_security_review_10.FailClosedDiagnosticPublicationTests.test_no_upgrade_and_accepted_upgrade_remain_distinct) ... ok
+test_untrusted_version_and_probe_status_never_leak_in_core_plan (dependency_roadmap_test_test_registry_security_review_10.FailClosedDiagnosticPublicationTests.test_untrusted_version_and_probe_status_never_leak_in_core_plan) ... ok
+test_invalid_nested_metadata_is_rejected_before_plan_or_cache (dependency_roadmap_test_test_registry_security_review_10.MalformedPackumentIsUnknownNotClean.test_invalid_nested_metadata_is_rejected_before_plan_or_cache) ... ok
+test_real_local_http_invalid_packument_cannot_be_known_clean (dependency_roadmap_test_test_registry_security_review_10.MalformedPackumentIsUnknownNotClean.test_real_local_http_invalid_packument_cannot_be_known_clean) ... ok
+test_bad_redirect_port_fails_closed_without_exception (dependency_roadmap_test_test_registry_security_review_10.RedirectDoesNotContactForbiddenHost.test_bad_redirect_port_fails_closed_without_exception) ... ok
+test_foreign_redirect_refused_before_request (dependency_roadmap_test_test_registry_security_review_10.RedirectDoesNotContactForbiddenHost.test_foreign_redirect_refused_before_request) ... ok
+test_http_404_preserves_missing_artifact_status (dependency_roadmap_test_test_registry_security_review_10.RedirectDoesNotContactForbiddenHost.test_http_404_preserves_missing_artifact_status) ... ok
+test_redirect_loop_is_bounded (dependency_roadmap_test_test_registry_security_review_10.RedirectDoesNotContactForbiddenHost.test_redirect_loop_is_bounded) ... ok
+test_same_origin_outside_prefix_refused_before_request (dependency_roadmap_test_test_registry_security_review_10.RedirectDoesNotContactForbiddenHost.test_same_origin_outside_prefix_refused_before_request) ... ok
+test_same_prefix_redirect_can_be_verified (dependency_roadmap_test_test_registry_security_review_10.RedirectDoesNotContactForbiddenHost.test_same_prefix_redirect_can_be_verified) ... ok
+test_prompt_never_renders_secret_userinfo_or_private_path (dependency_roadmap_test_test_registry_security_review_10.RegistryPromptSanitizationTests.test_prompt_never_renders_secret_userinfo_or_private_path) ... ok
+test_public_registry_prompt_retains_origin (dependency_roadmap_test_test_registry_security_review_10.RegistryPromptSanitizationTests.test_public_registry_prompt_retains_origin) ... ok
+test_cached_bytes_respect_each_callers_size_bound (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_cached_bytes_respect_each_callers_size_bound) ... ok
+test_changed_registry_principal_cannot_reuse_previous_archive_bytes (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_changed_registry_principal_cannot_reuse_previous_archive_bytes) ... ok
+test_full_get_redirect_loop_is_bounded_like_probe (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_full_get_redirect_loop_is_bounded_like_probe) ... ok
+test_full_get_rejects_foreign_redirect_after_successful_range_probe (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_full_get_rejects_foreign_redirect_after_successful_range_probe) ... ok
+test_full_get_rejects_same_origin_path_escape_after_successful_range_probe (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_full_get_rejects_same_origin_path_escape_after_successful_range_probe) ... ok
+test_same_registry_redirect_remains_usable (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_same_registry_redirect_remains_usable) ... ok
+test_size_refusal_closes_its_response (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_size_refusal_closes_its_response) ... ok
+test_size_refusal_does_not_poison_a_later_larger_budget (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_size_refusal_does_not_poison_a_later_larger_budget) ... ok
+test_unrestricted_byte_cache_cannot_admit_foreign_archive (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_unrestricted_byte_cache_cannot_admit_foreign_archive) ... ok
+test_unsuccessful_full_get_closes_its_response (dependency_roadmap_test_test_registry_tarball_download_11.RegistryTarballDownloadTests.test_unsuccessful_full_get_closes_its_response) ... ok
+test_all_local_slots_are_validated_before_network (dependency_roadmap_test_test_workspace_registry_metadata_12.WorkspaceMetadataTests.test_all_local_slots_are_validated_before_network) ... ok
+test_deadline_returns_without_publishing_late_results (dependency_roadmap_test_test_workspace_registry_metadata_12.WorkspaceMetadataTests.test_deadline_returns_without_publishing_late_results) ... ok
+test_four_concurrent_reads_deduplicated_no_shared_cache_or_late_progress (dependency_roadmap_test_test_workspace_registry_metadata_12.WorkspaceMetadataTests.test_four_concurrent_reads_deduplicated_no_shared_cache_or_late_progress) ... ok
+test_private_session_is_sequential (dependency_roadmap_test_test_workspace_registry_metadata_12.WorkspaceMetadataTests.test_private_session_is_sequential) ... ok
+test_stateful_response_discards_every_speculative_result (dependency_roadmap_test_test_workspace_registry_metadata_12.WorkspaceMetadataTests.test_stateful_response_discards_every_speculative_result) ... ok
+test_cookie_and_no_store_replay_match_sequential_across_five_names (dependency_roadmap_test_test_workspace_registry_metadata_http_13.MetadataHTTPTests.test_cookie_and_no_store_replay_match_sequential_across_five_names) ... ok
+test_keeps_four_http_connections_for_multiple_stateless_windows (dependency_roadmap_test_test_workspace_registry_metadata_http_13.MetadataHTTPTests.test_keeps_four_http_connections_for_multiple_stateless_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 122 tests in 18.764s
+
+OK

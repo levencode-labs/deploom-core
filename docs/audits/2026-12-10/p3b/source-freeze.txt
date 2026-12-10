@@ -1,0 +1,21 @@
+attrs==26.1.0
+certifi==2026.10.23
+charset-normalizer==3.5.2
+cvss==3.6
+deploom-core @ file:///workspace/scratch/a9bdcd046eda/work/core-evidence/wheel/deploom_core-0.1.23-py3-none-any.whl#sha256=ecfdd4027de7068cea27696bc33dcd0a439aebe44a79ec8d15ce5860c11fee6d
+idna==3.20
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+python-dateutil==3.0.0
+PyYAML==6.0.3
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.9.1
+semantic-version==2.10.0
+setuptools==80.9.0
+six==1.17.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+wheel==0.45.1
+z3-solver==4.13.0.0

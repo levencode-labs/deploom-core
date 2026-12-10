@@ -1,0 +1,8 @@
+Collecting tzdata==2026.6
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Saved ./work/core-evidence/source-wheelhouse/tzdata-2026.6-py2.py3-none-any.whl
+Successfully downloaded tzdata
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /workspace/scratch/a9bdcd046eda/work/core-env/bin/python -m pip install --upgrade pip
