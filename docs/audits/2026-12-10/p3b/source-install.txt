@@ -1,0 +1,21 @@
+Looking in links: /workspace/scratch/a9bdcd046eda/work/core-evidence/source-wheelhouse
+Processing ./work/core-evidence/source-wheelhouse/attrs-26.1.0-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 1))
+Processing ./work/core-evidence/source-wheelhouse/certifi-2026.10.23-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 2))
+Processing ./work/core-evidence/source-wheelhouse/charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 3))
+Processing ./work/core-evidence/source-wheelhouse/cvss-3.6-py2.py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 4))
+Processing ./work/core-evidence/source-wheelhouse/idna-3.20-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 5))
+Processing ./work/core-evidence/source-wheelhouse/jsonschema-4.26.0-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 6))
+Processing ./work/core-evidence/source-wheelhouse/jsonschema_specifications-2025.9.1-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 7))
+Processing ./work/core-evidence/source-wheelhouse/python_dateutil-3.0.0-py2.py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 8))
+Processing ./work/core-evidence/source-wheelhouse/pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 9))
+Processing ./work/core-evidence/source-wheelhouse/referencing-0.37.0-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 10))
+Processing ./work/core-evidence/source-wheelhouse/requests-2.34.2-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 11))
+Processing ./work/core-evidence/source-wheelhouse/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 12))
+Processing ./work/core-evidence/source-wheelhouse/semantic_version-2.10.0-py2.py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 13))
+Processing ./work/core-evidence/source-wheelhouse/six-1.17.0-py2.py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 14))
+Processing ./work/core-evidence/source-wheelhouse/typing_extensions-4.16.0-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 15))
+Processing ./work/core-evidence/source-wheelhouse/urllib3-2.8.0-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 16))
+Processing ./work/core-evidence/source-wheelhouse/z3_solver-4.13.0.0-py2.py3-none-manylinux2014_x86_64.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-test-requirements.lock (line 17))
+INFO: pip is looking at multiple versions of python-dateutil to determine which version is compatible with other requirements. This could take a while.
+ERROR: Could not find a version that satisfies the requirement tzdata (from python-dateutil) (from versions: none)
+ERROR: No matching distribution found for tzdata

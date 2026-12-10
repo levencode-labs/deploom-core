@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "scope": "P3B_LOCAL_SOURCE_AND_NONPUBLISHING_WHEEL",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 4870,
+      "sha256": "ea1252911103d434eb2dfead08c7e519c9f2e52045b3861ceeb958549637e3a6"
+    },
+    {
+      "path": "accepted-source.json",
+      "size": 17439,
+      "sha256": "afdd4b37da62ca8a9975253473a675b10a4d2e41383f6ce83ecbbb41ea9f4db6"
+    },
+    {
+      "path": "accepted-source.txt",
+      "size": 92510,
+      "sha256": "509f5f3dbfc535d9ae50743b7a551af914bfc6d6691bf7ecf5c861d33109bdc8"
+    },
+    {
+      "path": "baseline.json",
+      "size": 1007,
+      "sha256": "6d9bb193cd95a81c7ac34631c30b0294ed818cc28b26b83a5df5360fe836ca41"
+    },
+    {
+      "path": "baseline.txt",
+      "size": 91412,
+      "sha256": "28778283d3748a248d227097981b8a3c3a204b551991312ffd14dba8ee28fdb4"
+    },
+    {
+      "path": "build-download.txt",
+      "size": 810,
+      "sha256": "416c809bf367669f8dc4e4a1717954c0baed0e265596eee1190203cd6e335eb6"
+    },
+    {
+      "path": "build-install.txt",
+      "size": 601,
+      "sha256": "6b4b83bf9b3aee8af113b4990e3f35d2c7481a407027dab82f957a321047abac"
+    },
+    {
+      "path": "build-requirements.lock",
+      "size": 191,
+      "sha256": "83f111e093bad00e18d8ee645a55359e4a3b9ea26a1b2d8b91776712a0db30fb"
+    },
+    {
+      "path": "build-wheels.json",
+      "size": 318,
+      "sha256": "113cd63c7a151af4bfae354a94cb8e7bcef18eddc1144f11a87800160f8b47a3"
+    },
+    {
+      "path": "extraction.json",
+      "size": 1007,
+      "sha256": "4daa630229908431787c1e88add34fe239caa651b127c4a45a39ab3e3115f8c3"
+    },
+    {
+      "path": "extraction.txt",
+      "size": 91434,
+      "sha256": "7c0ffac30a2b8a827d41db69a2211dc8812f6898a58690159cd7fc4f72b9a51d"
+    },
+    {
+      "path": "install.json",
+      "size": 1882,
+      "sha256": "49225d42194517bead2e952c92e702ba101f75e444176777e82324052dfbb2e1"
+    },
+    {
+      "path": "mechanical-extraction.json",
+      "size": 34206,
+      "sha256": "585c5193d713ca408b8a45d015f849b88b7713f4f78e55adb6fe8b7413d31dd6"
+    },
+    {
+      "path": "source-download-tzdata.txt",
+      "size": 433,
+      "sha256": "c806a9c236142418ee9964cbe6fe07ab1d5686bee49076769343b129cd71ee52"
+    },
+    {
+      "path": "source-download.txt",
+      "size": 6677,
+      "sha256": "c1aee857c480902305b70ba2b49b5bd4af26331502c1395205179becd9e35419"
+    },
+    {
+      "path": "source-freeze.txt",
+      "size": 562,
+      "sha256": "224b0cfa3174d7c8d62b61460dd7053489c25186e3a881d307964f9438f3ba97"
+    },
+    {
+      "path": "source-install-attempt2.txt",
+      "size": 4227,
+      "sha256": "4fff2fa39a7d31692213e074e2abb698d30a72b97836e4559f7da9e357293578"
+    },
+    {
+      "path": "source-install.txt",
+      "size": 3766,
+      "sha256": "811f6b12fd04b2c6d4f583557e3998a0d40f3a15f894294560aa924e5a5c62f0"
+    },
+    {
+      "path": "source-test-requirements.lock",
+      "size": 1763,
+      "sha256": "544d238977f176d9a508a166e67623860b6790b4c4e762ba8c71b9b46f660f7f"
+    },
+    {
+      "path": "source-wheels.json",
+      "size": 3084,
+      "sha256": "6d24b478cc2191fb4d736e498e99eaaf5e227dd3c78698ac68f020b7d23f3a2e"
+    },
+    {
+      "path": "verify_wheel.py",
+      "size": 1694,
+      "sha256": "496836a01a05cb8407f5b41f48415a6631f98202873e090118be742008fec3fb"
+    },
+    {
+      "path": "wheel-build.txt",
+      "size": 818,
+      "sha256": "9b2e3cf8926838c4b975e30f90221590ef8e127c057dab736e2bebd563c63a2c"
+    },
+    {
+      "path": "wheel-install.txt",
+      "size": 192,
+      "sha256": "6ed571a8f8055b66ae9d6ec09b19c958a39d6069dbf763b449588996544c0fa5"
+    },
+    {
+      "path": "wheel-readback.json",
+      "size": 1645,
+      "sha256": "65417930ab5f90c06249352acc9806aabbaa4e3c35de9dfe5fda8dca923431d8"
+    },
+    {
+      "path": "wheel-readback.txt",
+      "size": 1645,
+      "sha256": "65417930ab5f90c06249352acc9806aabbaa4e3c35de9dfe5fda8dca923431d8"
+    }
+  ]
+}

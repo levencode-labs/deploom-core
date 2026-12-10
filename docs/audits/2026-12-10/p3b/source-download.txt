@@ -1,0 +1,73 @@
+Collecting attrs==26.1.0 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 1))
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting certifi==2026.10.23 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 2))
+  Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+Collecting charset-normalizer==3.5.2 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 3))
+  Downloading charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+Collecting cvss==3.6 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 4))
+  Using cached cvss-3.6-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting idna==3.20 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 5))
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting jsonschema==4.26.0 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 6))
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting jsonschema-specifications==2025.9.1 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 7))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting python-dateutil==3.0.0 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 8))
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting PyYAML==6.0.3 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 9))
+  Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting referencing==0.37.0 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 10))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting requests==2.34.2 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 11))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting rpds-py==2026.9.1 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 12))
+  Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting semantic-version==2.10.0 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 13))
+  Using cached semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting six==1.17.0 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 14))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting typing_extensions==4.16.0 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 15))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting urllib3==2.8.0 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 16))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting z3-solver==4.13.0.0 (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/source-versions.txt (line 17))
+  Using cached z3_solver-4.13.0.0-py2.py3-none-manylinux2014_x86_64.whl.metadata (757 bytes)
+Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+Using cached certifi-2026.10.23-py3-none-any.whl (135 kB)
+Using cached charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (257 kB)
+Using cached cvss-3.6-py2.py3-none-any.whl (31 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 10.8 MB/s  0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+Using cached semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Using cached z3_solver-4.13.0.0-py2.py3-none-manylinux2014_x86_64.whl (57.3 MB)
+Saved ./work/core-evidence/source-wheelhouse/attrs-26.1.0-py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/certifi-2026.10.23-py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./work/core-evidence/source-wheelhouse/cvss-3.6-py2.py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/idna-3.20-py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/jsonschema-4.26.0-py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/jsonschema_specifications-2025.9.1-py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/python_dateutil-3.0.0-py2.py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Saved ./work/core-evidence/source-wheelhouse/referencing-0.37.0-py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/requests-2.34.2-py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+Saved ./work/core-evidence/source-wheelhouse/semantic_version-2.10.0-py2.py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/six-1.17.0-py2.py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/typing_extensions-4.16.0-py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/urllib3-2.8.0-py3-none-any.whl
+Saved ./work/core-evidence/source-wheelhouse/z3_solver-4.13.0.0-py2.py3-none-manylinux2014_x86_64.whl
+Successfully downloaded attrs certifi charset-normalizer cvss idna jsonschema jsonschema-specifications python-dateutil PyYAML referencing requests rpds-py semantic-version six typing_extensions urllib3 z3-solver
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /workspace/scratch/a9bdcd046eda/work/core-env/bin/python -m pip install --upgrade pip

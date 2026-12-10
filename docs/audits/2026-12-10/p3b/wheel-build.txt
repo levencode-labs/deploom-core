@@ -1,0 +1,12 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: deploom-core
+  Building wheel for deploom-core (pyproject.toml): started
+  Building wheel for deploom-core (pyproject.toml): finished with status 'done'
+  Created wheel for deploom-core: filename=deploom_core-0.1.23-py3-none-any.whl size=1107031 sha256=ecfdd4027de7068cea27696bc33dcd0a439aebe44a79ec8d15ce5860c11fee6d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-hl8eqdw7/wheels/89/c7/6f/fb70fd9f6828098bbeebc536372979dfb9a530ad1193cbf695
+Successfully built deploom-core
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /workspace/scratch/a9bdcd046eda/work/core-env/bin/python -m pip install --upgrade pip

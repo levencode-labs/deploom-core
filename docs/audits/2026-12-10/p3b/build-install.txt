@@ -1,0 +1,6 @@
+Looking in links: /workspace/scratch/a9bdcd046eda/work/core-evidence/build-wheelhouse
+Processing /workspace/scratch/a9bdcd046eda/work/core-evidence/build-wheelhouse/setuptools-80.9.0-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/build-requirements.lock (line 1))
+Processing /workspace/scratch/a9bdcd046eda/work/core-evidence/build-wheelhouse/wheel-0.45.1-py3-none-any.whl (from -r /workspace/scratch/a9bdcd046eda/work/core-evidence/build-requirements.lock (line 2))
+Installing collected packages: wheel, setuptools
+
+Successfully installed setuptools-80.9.0 wheel-0.45.1
