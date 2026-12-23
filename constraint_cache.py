@@ -715,7 +715,17 @@ def persist_verified_nogood(
                 with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
                     json.dump(payload, handle, ensure_ascii=False, indent=2, sort_keys=True)
                     handle.write("\n")
-                os.replace(temp_name, path)
+                # A Windows reader can briefly block replacement. Keep the
+                # writer guard and the old cache intact throughout the retry.
+                deadline = time.monotonic() + _WINDOWS_PERMISSION_GRACE_SECONDS
+                while True:
+                    try:
+                        os.replace(temp_name, path)
+                        break
+                    except PermissionError as exc:
+                        if getattr(exc, "winerror", None) not in (5, 32, 33) or time.monotonic() >= deadline:
+                            raise
+                        time.sleep(0.01)
             finally:
                 try:
                     if os.path.exists(temp_name):

@@ -1139,6 +1139,7 @@ class DependencyRow:
     # Pending/interrupted rows are derived from draft_scan_state instead.
     draft_unknown: str = ""
     current_security_evidence: Dict[str, Any] = dataclasses.field(default_factory=dict)
+    malware_by_version: Dict[str, List[str]] = dataclasses.field(default_factory=dict)
     # Publication-only uncertainty; registry/OSV observations stay unchanged.
     draft_planning_unknown: str = ""
     # R12: an explicitly bounded candidate search (draft-max-candidates / max-candidates)
@@ -2468,6 +2469,10 @@ def _stateless_npm_session():
     return session
 
 
+def _malware_ids(identifiers):
+    return sorted({key for key in identifiers if isinstance(key, str) and re.fullmatch(r"MAL-[0-9]{4}-[0-9]{1,12}", key)})
+
+
 class LiveDataClient:
     def __init__(
         self,
@@ -3561,12 +3566,14 @@ class LiveDataClient:
         if ((direct or isinstance(meta, AdvisoryOnlyPackument)) and self.registry == PUBLIC_NPM_REGISTRY
                 and self.metadata_request_context() == (self._metadata_request_context, True)):
             for version, assessment in assessments.items():
-                if (assessment.reason in osv_offline.NO_REGISTRY_FALLBACK or _private_package(pkg)
+                if ((assessment.reason in osv_offline.NO_REGISTRY_FALLBACK and not assessment.findings) or _private_package(pkg)
                         or not osv_offline.is_exact_version(version)
                         or published_version(meta, pkg, version) is None):
                     continue
                 if version == excluded_public_version:
                     assessment.reason = "LOCKED_PUBLIC_ARTIFACT_UNCONFIRMED"
+                elif not assessment.reason:
+                    continue
                 elif assessment.reason == "PUBLIC_PACKAGE_UNCONFIRMED" and direct:
                     assessments[version] = osv_offline.PairAssessment()
                     public_versions.add(version)
@@ -3605,6 +3612,8 @@ class LiveDataClient:
             else:
                 results[version] = assessment.entries()
                 evidence.update(status="ASSESSED", source=source, findingCount=len(results[version]))
+            if ids := _malware_ids(assessment.findings):
+                evidence["malwareIds"] = ids
             diagnostics[version] = evidence
         if assessments and not results:
             reasons = sorted({diagnostics[version]["reason"] for version in assessments})
@@ -3694,6 +3703,8 @@ class LiveDataClient:
             result[v] = self.osv_cache[key]
             if diagnostics is not None:
                 diagnostics[v] = severity_evidence_diagnostic(result[v], package=pkg, source="ONLINE_OSV")
+                if ids := _malware_ids(item.get("id") for item in result[v]):
+                    diagnostics[v]["malwareIds"] = ids
         return result
 
     def _prefetch_osv_details(self, references: Sequence[str]) -> None:
@@ -5881,7 +5892,7 @@ def analyze_project(
             if not matches_lock(advisory_metadata, name, current, public_lock_records.get((name, spec)),
                                 yarn=lock.name == "yarn.lock"):
                 excluded_public_version = current
-        if offline_query and _unresolved_current_range(current_source, spec, current):
+        if isinstance(client, LiveDataClient) and _unresolved_current_range(current_source, spec, current):
             # A range lower bound is a planning hint; it does not identify the installed package.
             diagnostics[current] = {"status": "UNKNOWN", "reason": "CURRENT_VERSION_UNRESOLVED"}
             osv_candidates = [version for version in osv_candidates if version != current]
@@ -5983,6 +5994,7 @@ def analyze_project(
             draft_unknown="osv-unavailable" if vulns is None or current not in vulns
                 or diagnostics.get(current, {}).get("status") == "UNKNOWN" else "",
             current_security_evidence=diagnostics.get(current, {}),
+            malware_by_version={v: item["malwareIds"] for v, item in diagnostics.items() if item.get("malwareIds")},
             candidate_search_truncated=candidate_search_truncated,
             candidate_search_truncated_note=candidate_search_truncated_note,
         )
@@ -25021,9 +25033,9 @@ def enrich_final_registry_security(
                 # for this pair. An independent registry omission must not
                 # overwrite them with a clean result. Enrich only missing pairs.
                 continue
-            if (os.environ.get("DEPLOOM_DRAFT_OSV_DIR") and version == row.current_version
-                    and (row.current_security_evidence.get("osvReason")
-                         or _unresolved_current_range(row.current_source, row.requested_spec, version))):
+            if (version == row.current_version and (
+                    _unresolved_current_range(row.current_source, row.requested_spec, version)
+                    or (os.environ.get("DEPLOOM_DRAFT_OSV_DIR") and row.current_security_evidence.get("osvReason")))):
                 # This run already queried this exact pair, or lacks an exact current version.
                 continue
             missing[row.name, version].append(row)
@@ -25043,6 +25055,8 @@ def enrich_final_registry_security(
             if version in diagnostics:
                 diagnostics_by_pair[pkg, version] = diagnostics[version]
             for row in missing[pkg, version]:
+                if ids := diagnostics.get(version, {}).get("malwareIds"):
+                    row.malware_by_version[version] = ids
                 if row.current_version == version and version in diagnostics:
                     row.current_security_evidence = diagnostics[version]
     else:
@@ -25303,6 +25317,9 @@ def build_draft_plan(
             }
             if row.current_security_evidence:
                 entry["currentSecurityEvidence"] = dict(row.current_security_evidence)
+            # Only publish matches for versions actually present in this decision.
+            if target != row.current_version and target in row.malware_by_version:
+                entry["targetMalwareIds"] = row.malware_by_version[target]
             if row.registry_candidate_diagnostics:
                 entry["registryCandidateDiagnostics"] = row.registry_candidate_diagnostics
             if registry_no_target_code:

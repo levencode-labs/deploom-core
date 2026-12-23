@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import tempfile
 import unittest
@@ -126,6 +127,35 @@ class ConstraintCacheTests(unittest.TestCase):
                 [{"b1": "2.0.0"}],
                 load_verified_nogoods(cache, project_path=project_b, environment_fingerprint="e" * 64),
             )
+
+    def test_windows_replace_retries_only_transient_denials_and_preserves_old_cache(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            cache = root / "cache.json"
+            proof = LearnedConstraintProof(
+                project_path=str(root.resolve()), environment_fingerprint="e" * 64,
+                literals={"a": "2"}, failure_signature="sig", verified_count=2,
+            )
+            denied = PermissionError("locked")
+            denied.winerror = 5
+            replace = os.replace
+            with mock.patch("constraint_cache.os.replace", wraps=replace,
+                            side_effect=[denied, mock.DEFAULT]) as attempt:
+                self.assertTrue(persist_verified_nogood(cache, proof))
+                self.assertEqual(2, attempt.call_count)
+            original = cache.read_bytes()
+            other = LearnedConstraintProof(
+                project_path=str(root.resolve()), environment_fingerprint="e" * 64,
+                literals={"b": "3"}, failure_signature="other", verified_count=2,
+            )
+            for error, grace in [(PermissionError("ACL"), 1), (denied, 0)]:
+                with mock.patch("constraint_cache._WINDOWS_PERMISSION_GRACE_SECONDS", grace), \
+                        mock.patch("constraint_cache.os.replace", side_effect=error) as attempt:
+                    with self.assertRaises(PermissionError):
+                        persist_verified_nogood(cache, other)
+                    self.assertEqual(1, attempt.call_count)
+                self.assertEqual(original, cache.read_bytes())
+                self.assertFalse(list(root.glob("*.tmp")))
 
     def test_parallel_cache_writers_do_not_lose_proofs(self):
         with tempfile.TemporaryDirectory() as temp:
