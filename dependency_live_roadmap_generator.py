@@ -3566,12 +3566,14 @@ class LiveDataClient:
         if ((direct or isinstance(meta, AdvisoryOnlyPackument)) and self.registry == PUBLIC_NPM_REGISTRY
                 and self.metadata_request_context() == (self._metadata_request_context, True)):
             for version, assessment in assessments.items():
-                if (assessment.reason in osv_offline.NO_REGISTRY_FALLBACK or _private_package(pkg)
+                if ((assessment.reason in osv_offline.NO_REGISTRY_FALLBACK and not assessment.findings) or _private_package(pkg)
                         or not osv_offline.is_exact_version(version)
                         or published_version(meta, pkg, version) is None):
                     continue
                 if version == excluded_public_version:
                     assessment.reason = "LOCKED_PUBLIC_ARTIFACT_UNCONFIRMED"
+                elif not assessment.reason:
+                    continue
                 elif assessment.reason == "PUBLIC_PACKAGE_UNCONFIRMED" and direct:
                     assessments[version] = osv_offline.PairAssessment()
                     public_versions.add(version)
@@ -5890,7 +5892,7 @@ def analyze_project(
             if not matches_lock(advisory_metadata, name, current, public_lock_records.get((name, spec)),
                                 yarn=lock.name == "yarn.lock"):
                 excluded_public_version = current
-        if offline_query and _unresolved_current_range(current_source, spec, current):
+        if isinstance(client, LiveDataClient) and _unresolved_current_range(current_source, spec, current):
             # A range lower bound is a planning hint; it does not identify the installed package.
             diagnostics[current] = {"status": "UNKNOWN", "reason": "CURRENT_VERSION_UNRESOLVED"}
             osv_candidates = [version for version in osv_candidates if version != current]
@@ -25031,9 +25033,9 @@ def enrich_final_registry_security(
                 # for this pair. An independent registry omission must not
                 # overwrite them with a clean result. Enrich only missing pairs.
                 continue
-            if (os.environ.get("DEPLOOM_DRAFT_OSV_DIR") and version == row.current_version
-                    and (row.current_security_evidence.get("osvReason")
-                         or _unresolved_current_range(row.current_source, row.requested_spec, version))):
+            if (version == row.current_version and (
+                    _unresolved_current_range(row.current_source, row.requested_spec, version)
+                    or (os.environ.get("DEPLOOM_DRAFT_OSV_DIR") and row.current_security_evidence.get("osvReason")))):
                 # This run already queried this exact pair, or lacks an exact current version.
                 continue
             missing[row.name, version].append(row)

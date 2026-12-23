@@ -539,6 +539,27 @@ class OfflineEvidenceTests(unittest.TestCase):
         self.assertEqual(entry["targetMalwareIds"], ["MAL-2026-2"])
         self.assertNotIn("MAL-2026-3", json.dumps(entry))
 
+    def test_online_range_floor_is_not_an_installed_version(self):
+        import dependency_live_roadmap_generator as core
+        registry = "https://example.test/npm"
+        project = core.ProjectSpec("synthetic", self.root)
+        (self.root / "package.json").write_text(json.dumps({"name": "synthetic", "dependencies": {"ranged": "^1.0.0"}}))
+        client = core.LiveDataClient(registry, timeout=2, batch_size=10, sleep_sec=0)
+        self.addCleanup(client.session.close)
+        client.set_deadline(core.DeadlineClock(None))
+        client._metadata_request_context = client.metadata_request_context()[0]
+        client.npm_cache["ranged"] = {"name": "ranged", "dist-tags": {"latest": "1.1.0"},
+            "time": {"1.0.0": "2021-01-01T00:00:00Z", "1.1.0": "2026-01-01T00:00:00Z"}, "versions": {
+            v: {"dist": {"tarball": f"{registry}/ranged/-/ranged-{v}.tgz"}} for v in ("1.0.0", "1.1.0")}}
+        client.osv_cache["ranged", "1.1.0"] = [{"id": "MAL-2026-2", "database_specific": {"severity": "high"}}]
+        with patch.dict(os.environ, {"DEPLOOM_DRAFT_OSV_DIR": "", "DEPLOOM_DRAFT_DISABLE_EXTERNAL_EVIDENCE": ""}), patch.object(
+                client.session, "request", side_effect=AssertionError("unexpected network")), patch.object(
+                client, "registry_version_artifact", return_value={"status": "available"}):
+            rows = core.analyze_project(project, client, {}, False, 8, tolerate_registry_failure=True)
+            core.enrich_final_registry_security({"synthetic": rows}, client, "")
+        self.assertEqual(rows[0].current_security_evidence, {"status": "UNKNOWN", "reason": "CURRENT_VERSION_UNRESOLVED"})
+        self.assertEqual(rows[0].malware_by_version, {"1.1.0": ["MAL-2026-2"]})
+
     def test_published_rows_explain_exact_zero_unresolved_range_and_fixed_source(self):
         import dependency_live_roadmap_generator as core
         registry = "https://example.test/npm"
