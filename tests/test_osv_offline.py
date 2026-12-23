@@ -506,6 +506,39 @@ class OfflineEvidenceTests(unittest.TestCase):
         self.assertFalse(merged.reason)
         self.assertEqual(merged.findings, {"MAL-2026-1": "high", "TEST-OTHER": "critical"})
 
+    def test_unrated_malware_survives_unknown_and_only_selected_versions_are_published(self):
+        import dependency_live_roadmap_generator as core
+        db = self.root / (self.digest + ".sqlite")
+        with closing(sqlite3.connect(db)) as conn:
+            for identifier, version in (("MAL-2025-21003", "1.0.0"), ("MAL-2026-2", "2.0.0"),
+                                        ("MAL-2026-3", "3.0.0"), ("MAL-2026-2\\nsecret", "1.0.0")):
+                conn.execute("INSERT INTO advisory VALUES (?,?,?,?,?)",
+                             ("test-mal", identifier, "", json.dumps([version]), "[]"))
+            conn.commit()
+        self._publish_fixture_digest()
+        registry = "https://example.test/npm"
+        project = core.ProjectSpec("synthetic", self.root)
+        (self.root / "package.json").write_text(json.dumps({"name": "synthetic", "dependencies": {"test-mal": "1.0.0"}}))
+        client = core.LiveDataClient(registry, timeout=2, batch_size=10, sleep_sec=0)
+        self.addCleanup(client.session.close)
+        client.set_deadline(core.DeadlineClock(None))
+        client._metadata_request_context = client.metadata_request_context()[0]
+        client.npm_cache["test-mal"] = {"name": "test-mal", "dist-tags": {"latest": "3.0.0"}, "versions": {
+            v: {"dist": {"tarball": f"{registry}/test-mal/-/test-mal-{v}.tgz"}} for v in ("1.0.0", "2.0.0", "3.0.0")}}
+        with patch.dict(os.environ, {"DEPLOOM_DRAFT_OSV_DIR": str(self.root)}), patch.object(
+                client.session, "request", side_effect=AssertionError("unexpected network")):
+            with patch.object(client, "registry_version_artifact", return_value={"status": "available"}):
+                rows = core.analyze_project(project, client, {}, False, 8, tolerate_registry_failure=True)
+            health = core.compute_project_health(rows, "synthetic", None)
+            with patch.object(core, "_draft_target_for_major", return_value="2.0.0"):
+                plan = core.build_draft_plan({"synthetic": rows}, {"synthetic": project}, {"synthetic": health})
+        entry = plan["proposals"][0]["rows"][0]
+        evidence = entry["currentSecurityEvidence"]
+        self.assertEqual((evidence["status"], evidence["reason"]), ("UNKNOWN", "MISSING_SEVERITY"))
+        self.assertEqual(evidence["malwareIds"], ["MAL-2025-21003"])
+        self.assertEqual(entry["targetMalwareIds"], ["MAL-2026-2"])
+        self.assertNotIn("MAL-2026-3", json.dumps(entry))
+
     def test_published_rows_explain_exact_zero_unresolved_range_and_fixed_source(self):
         import dependency_live_roadmap_generator as core
         registry = "https://example.test/npm"

@@ -1139,6 +1139,7 @@ class DependencyRow:
     # Pending/interrupted rows are derived from draft_scan_state instead.
     draft_unknown: str = ""
     current_security_evidence: Dict[str, Any] = dataclasses.field(default_factory=dict)
+    malware_by_version: Dict[str, List[str]] = dataclasses.field(default_factory=dict)
     # Publication-only uncertainty; registry/OSV observations stay unchanged.
     draft_planning_unknown: str = ""
     # R12: an explicitly bounded candidate search (draft-max-candidates / max-candidates)
@@ -2468,6 +2469,10 @@ def _stateless_npm_session():
     return session
 
 
+def _malware_ids(identifiers):
+    return sorted({key for key in identifiers if isinstance(key, str) and re.fullmatch(r"MAL-[0-9]{4}-[0-9]{1,12}", key)})
+
+
 class LiveDataClient:
     def __init__(
         self,
@@ -3605,6 +3610,8 @@ class LiveDataClient:
             else:
                 results[version] = assessment.entries()
                 evidence.update(status="ASSESSED", source=source, findingCount=len(results[version]))
+            if ids := _malware_ids(assessment.findings):
+                evidence["malwareIds"] = ids
             diagnostics[version] = evidence
         if assessments and not results:
             reasons = sorted({diagnostics[version]["reason"] for version in assessments})
@@ -3694,6 +3701,8 @@ class LiveDataClient:
             result[v] = self.osv_cache[key]
             if diagnostics is not None:
                 diagnostics[v] = severity_evidence_diagnostic(result[v], package=pkg, source="ONLINE_OSV")
+                if ids := _malware_ids(item.get("id") for item in result[v]):
+                    diagnostics[v]["malwareIds"] = ids
         return result
 
     def _prefetch_osv_details(self, references: Sequence[str]) -> None:
@@ -5983,6 +5992,7 @@ def analyze_project(
             draft_unknown="osv-unavailable" if vulns is None or current not in vulns
                 or diagnostics.get(current, {}).get("status") == "UNKNOWN" else "",
             current_security_evidence=diagnostics.get(current, {}),
+            malware_by_version={v: item["malwareIds"] for v, item in diagnostics.items() if item.get("malwareIds")},
             candidate_search_truncated=candidate_search_truncated,
             candidate_search_truncated_note=candidate_search_truncated_note,
         )
@@ -25043,6 +25053,8 @@ def enrich_final_registry_security(
             if version in diagnostics:
                 diagnostics_by_pair[pkg, version] = diagnostics[version]
             for row in missing[pkg, version]:
+                if ids := diagnostics.get(version, {}).get("malwareIds"):
+                    row.malware_by_version[version] = ids
                 if row.current_version == version and version in diagnostics:
                     row.current_security_evidence = diagnostics[version]
     else:
@@ -25303,6 +25315,9 @@ def build_draft_plan(
             }
             if row.current_security_evidence:
                 entry["currentSecurityEvidence"] = dict(row.current_security_evidence)
+            # Only publish matches for versions actually present in this decision.
+            if target != row.current_version and target in row.malware_by_version:
+                entry["targetMalwareIds"] = row.malware_by_version[target]
             if row.registry_candidate_diagnostics:
                 entry["registryCandidateDiagnostics"] = row.registry_candidate_diagnostics
             if registry_no_target_code:
