@@ -2095,6 +2095,23 @@ def build_report(
         policies,
         (audit_workspace / "npm-metadata-cache.json") if audit_workspace else None,
     )
+    return finish_audit_report(
+        project, project_name, registry, manager, deps, audit, lag,
+        dependency_input_hash, dependency_input_files, project_dir_display=project_dir_display,
+        target_level=target_level, min_lag_ok_pct=min_lag_ok_pct, lag_months=lag_months,
+        max_known_high=max_known_high, max_known_moderate=max_known_moderate, max_known_low=max_known_low,
+    )
+
+
+def finish_audit_report(
+    project: Path, project_name: str, registry: str, manager: str,
+    deps: list, audit: dict, lag: list, dependency_input_hash: str, dependency_input_files: list,
+    *, project_dir_display: Optional[str] = None, target_level: str = "yellow",
+    min_lag_ok_pct: int = 80, lag_months: int = 12, max_known_high: int = 1,
+    max_known_moderate: Optional[int] = None, max_known_low: Optional[int] = None,
+    generated_at: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Evaluate collected evidence without launching commands or refreshing its timestamp."""
     from yarn_berry import is_berry_lock, owning_yarn_lock
     assess_classic = (audit.get("engine") == "yarn-inventory" and target_level == "yellow"
                       and not is_berry_lock(owning_yarn_lock(project)))
@@ -2121,7 +2138,7 @@ def build_report(
     audit["lagTotal"] = lag_total
     report = {
         "schemaVersion": 2,
-        "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "generatedAt": generated_at or dt.datetime.now(dt.timezone.utc).isoformat(),
         "dependencyInputHash": dependency_input_hash,
         "dependencyInputFiles": dependency_input_files,
         "projectName": project_name,
