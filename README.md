@@ -43,6 +43,33 @@ Use the interpreter from your virtual environment if `python` resolves elsewhere
 
 A Draft proposal is **`PLANNING_ONLY` / `NOT_VERIFIED`**. An accepted lockfile, a clean install, effective dependency providers, project checks, and runtime acceptance are separate results.
 
+### Check YELLOW after a Yarn Classic update
+
+After refreshing the lockfile, run the independent audit on a single project.
+Replace the example URL with your approved registry. The inventory audit
+runs outside the project, so it cannot rely on a project-only `.npmrc`.
+The command sends package and version metadata to the registry. The host
+restrictions below still apply.
+
+```sh
+python manual_dependency_audit.py --project-dir ./app --registry https://registry.example.invalid/ --yarn-audit-engine yarn-inventory --target-level yellow --json-out audit.json --md-out audit.md
+```
+
+Read `postUpgradeAssessment.status` in the JSON report. The command's exit code
+describes evidence collection. Only `PASS` confirms the configured YELLOW
+thresholds for that snapshot. Recheck after changing inputs. `FAIL` gives the
+excess package counts in `overLimit` and the minimum freshness gap in
+`freshness.shortfall`. With `UNKNOWN` or an absent assessment, keep verification open.
+
+Security counts each reachable registry package name once at its highest
+severity. For each affected version of a policy-relevant package,
+`findings[].versions[].paths` shows up to four direct declarations and
+one lockfile path per declaration, including optional edges. A path is a
+starting point for replanning. Freshness uses the declared version or range
+floor for simple inclusive ranges, including peers. Ambiguous ranges and
+aliases have unknown freshness. Installation, runtime checks, workspaces and GREEN
+are outside this assessment.
+
 ### Manual audit under a host policy
 
 The standalone `manual_dependency_audit.py` helper runs native package-manager

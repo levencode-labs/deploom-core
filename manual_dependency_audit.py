@@ -450,6 +450,8 @@ def yarn_classic_finding_roots(
                     return {"complete": False, "findings": findings}
                 entry = entries[index]
                 version = str(entry.get("version") or "")
+                if not version:
+                    complete = False
                 path = (*prefix, (name, version)) if depth < 20 else prefix
                 identity = registry_identity(entry, name)
                 pair = (identity, version)
@@ -1011,6 +1013,46 @@ def _canonical_package_version_totals(details: Dict[str, Any]) -> Dict[str, int]
     return {level: totals[level] for level in SEVERITIES}
 
 
+def _inventory_response_verified(stdout: str, code: int, path_map: dict) -> bool:
+    """Check npm v2 evidence against the exact synthetic inventory sent for audit."""
+    try:
+        data = json.loads(stdout)
+        records = data["vulnerabilities"]
+        counts = data["metadata"]["vulnerabilities"]
+        total = data["metadata"]["dependencies"]["total"]
+        if (data.get("error") or data.get("advisories") or data["auditReportVersion"] != 2
+                or not isinstance(records, dict) or not isinstance(counts, dict)
+                or set(counts) - {*SEVERITIES, "info", "total"}
+                or type(counts.get("unknown", 0)) is not int or counts.get("unknown", 0) != 0
+                or type(total) is not int or total != len(path_map)
+                or code not in (0, 1) or (code == 1 and not records)):
+            return False
+        observed = Counter()
+        for name, row in records.items():
+            level = row["severity"]
+            nodes = row["nodes"]
+            if (row["name"] != name or level not in SEVERITIES or not isinstance(nodes, list)
+                    or not nodes or any(path_map[node]["name"] != name for node in nodes)):
+                return False
+            via = row["via"]
+            if not isinstance(via, list) or not via or not isinstance(row.get("effects", []), list):
+                return False
+            for source in via:
+                if isinstance(source, str) and source in records:
+                    continue
+                if (not isinstance(source, dict) or source.get("severity") not in SEVERITIES
+                        or not isinstance(source.get("cwe", []), list)):
+                    return False
+                if SEVERITIES.index(source["severity"]) < SEVERITIES.index(level):
+                    return False
+            observed[level] += 1
+        return all(type(counts[key]) is int and counts[key] == expected
+                   for key, expected in {"total": len(records), "info": 0,
+                                         **{s: observed[s] for s in SEVERITIES if s != "unknown"}}.items())
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
 def _yarn_inventory_audit(
     project: Path,
     registry: str,
@@ -1066,8 +1108,13 @@ def _yarn_inventory_audit(
         _write_text(workspace / "yarn-inventory-npm-audit.json", stdout)
         _write_text(workspace / "yarn-inventory-npm-audit.stderr.txt", stderr)
 
-        packages, totals, notes = parse_audit("npm", stdout)
-        details = parse_npm_audit_details(stdout)
+        verified = _inventory_response_verified(stdout, code, path_map)
+        if verified:
+            packages, totals, notes = parse_audit("npm", stdout)
+            details = parse_npm_audit_details(stdout)
+        else:
+            packages, totals, notes = {}, Counter(), ["YARN_INVENTORY_RESPONSE_UNVERIFIED"]
+            details = {}
         _replace_synthetic_node_paths(
             details,
             path_map,
@@ -1096,10 +1143,11 @@ def _yarn_inventory_audit(
             note.startswith(("audit returned no JSON", "cannot parse audit JSON", "audit error:", "cannot execute "))
             for note in notes
         )
-        raw_audit_complete = bool(stdout.strip()) and not parser_failed and not transport_failed and not registry_mismatch
+        raw_audit_complete = verified and probe_code == 0 and not parser_failed and not transport_failed and not registry_mismatch
         complete = raw_audit_complete and bool(inventory.get("complete"))
         result = {
             "engine": "yarn-inventory",
+            "inventoryResponseVerified": verified,
             "sourcePackageManager": "yarn",
             "lockSource": "yarn.lock",
             "requestedRegistry": registry,
@@ -1941,6 +1989,75 @@ def markdown(report: Dict[str, Any], language="en") -> str:
     return audit_document(report, language)
 
 
+def _yellow_inventory_assessment(project: Path, report: Dict[str, Any]) -> Dict[str, Any]:
+    """Explain one Yarn Classic lock snapshot. Never infer installation or runtime success."""
+    from iterative_audit_policy import audit_policy_status
+
+    audit = report["audit"]
+    policy = report["policy"]
+    total, fresh, unknown = audit["lagTotal"], audit["lagOk"], audit["lagUnknown"]
+    required = (total * policy["minLagOkPct"] + 99) // 100
+    result = {
+        "status": "UNKNOWN", "targetLevel": "yellow",
+        "securityScope": "REACHABLE_YARN_CLASSIC_REGISTRY_PACKAGES",
+        "freshnessScope": "DIRECT_DECLARED_VERSIONS", "runtimeVerified": False,
+        "freshness": {"total": total, "confirmed": fresh, "unknown": unknown, "required": required,
+                      "shortfall": max(0, required - fresh - unknown)},
+        "limits": {level: policy["maxKnown" + level.title()] for level in SEVERITIES
+                   if "maxKnown" + level.title() in policy},
+        "packageTotals": None, "overLimit": {}, "findings": [],
+        "nextAction": "REPEAT_AUDIT",
+    }
+    if not audit.get("complete") or not audit.get("inventoryResponseVerified"):
+        result["reason"] = "INVENTORY_EVIDENCE_INCOMPLETE"
+        return result
+    from package_manager_profile import PackageManagerProfileError, resolve_package_manager_profile
+    manifest = read_json(project / "package.json")
+    try:
+        profile = resolve_package_manager_profile(project, package_json=manifest, lockfile=project / "yarn.lock")
+    except PackageManagerProfileError:
+        profile = None
+    if (profile is None or profile.family != "yarn-classic"
+            or "workspaces" in manifest or not (project / "yarn.lock").is_file()
+            or any(name in report["dependencyInputFiles"] for name in
+                   ("package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml"))):
+        result["reason"] = "SINGLE_YARN_PROJECT_REQUIRED"
+        return result
+
+    # Severity is per package name. Each npm node identifies an affected
+    # version, but does not attribute every advisory to every such version.
+    limits = result["limits"]
+    details = audit["packageDetails"]
+    affected = {(name, node["version"]) for name, record in details.items()
+                if record["severity"] in limits for node in record["nodeVersions"]}
+    roots = yarn_classic_finding_roots(project, affected)
+    if not roots["complete"] or any(not item["rootCount"] for item in roots["findings"].values()):
+        result["reason"] = "LOCK_REACHABILITY_INCOMPLETE"
+        return result
+    totals = audit["packageTotals"]
+    result["packageTotals"] = totals
+    result["overLimit"] = {s: totals[s] - cap for s, cap in limits.items() if totals[s] > cap}
+    versions = defaultdict(list)
+    for name, version in sorted(affected):
+        versions[name].append({"version": version, **roots["findings"][name, version]})
+    for name in sorted(versions, key=lambda n: (SEVERITIES.index(details[n]["severity"]), n)):
+        result["findings"].append({"package": name, "severity": details[name]["severity"],
+                                   "versions": versions[name]})
+
+    if not total or total != report["directDeclarations"]:
+        result["reason"] = "DIRECT_DECLARATIONS_INCOMPLETE"
+        return result
+    status = audit_policy_status(report)
+    result["status"] = status
+    if status == "PASS":
+        result["nextAction"] = "VERIFY_INSTALL_AND_PROJECT_CHECKS"
+    elif status == "FAIL":
+        result["nextAction"] = "REPLAN_DEPENDENCIES"
+    else:
+        result["reason"] = "POLICY_EVIDENCE_INCOMPLETE"
+    return result
+
+
 def build_report(
     project: Path,
     project_name: str,
@@ -1958,10 +2075,10 @@ def build_report(
     runtime_env: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     _require_standalone_audit_policy(runtime_env)
+    dependency_input_hash, dependency_input_files = dependency_input_identity(project)
     manager = package_manager(project)
     deps = direct_dependencies(project)
     policies = load_lag_policies(dashboard_state, project_name)
-    dependency_input_hash, dependency_input_files = dependency_input_identity(project)
     audit = run_audit(
         project,
         manager,
@@ -1978,6 +2095,16 @@ def build_report(
         policies,
         (audit_workspace / "npm-metadata-cache.json") if audit_workspace else None,
     )
+    from yarn_berry import is_berry_lock, owning_yarn_lock
+    assess_classic = (audit.get("engine") == "yarn-inventory" and target_level == "yellow"
+                      and not is_berry_lock(owning_yarn_lock(project)))
+    if assess_classic:
+        # check_lag's first embedded version need not be a valid range floor.
+        # Only accept a direct registry pin or a simple inclusive lower bound.
+        for row in lag:
+            spec = re.sub(r"^(?:\^|~|>=|=)\s*", "", row["spec"].strip())
+            if not exact_semver_spec(spec) or version_text(spec) != row["current"]:
+                row.update(status="unknown", error="UNSUPPORTED_DECLARED_VERSION_FLOOR")
     # F1: the lag-policy compliance share is part of the acceptance evidence.
     # Unknown rows are never compliant and never drop out of the denominator,
     # so a report saying "1 of 1 lag-ok" over a scope of 10 packages carries
@@ -2023,6 +2150,24 @@ def build_report(
     report["auditComplete"] = bool(report["audit"].get("complete"))
     report["lagComplete"] = lag_unknown == 0
     report["complete"] = report["auditComplete"] and report["lagComplete"]
+    if assess_classic:
+        assessment = _yellow_inventory_assessment(project, report)
+        report["postUpgradeAssessment"] = assessment
+        # A checkpoint must not accept inventory that failed strict path or scope checks.
+        if assessment.get("reason") in {"SINGLE_YARN_PROJECT_REQUIRED", "LOCK_REACHABILITY_INCOMPLETE",
+                                         "DIRECT_DECLARATIONS_INCOMPLETE"}:
+            audit["complete"] = report["auditComplete"] = report["complete"] = False
+            audit["trusted"] = False
+            audit["notes"].append(assessment["reason"])
+    if dependency_input_identity(project)[0] != dependency_input_hash:
+        audit["complete"] = report["auditComplete"] = report["complete"] = False
+        audit["trusted"] = False
+        audit.setdefault("notes", []).append("DEPENDENCY_INPUTS_CHANGED_DURING_AUDIT")
+        if "postUpgradeAssessment" in report:
+            report["postUpgradeAssessment"] = {
+                "status": "UNKNOWN", "targetLevel": "yellow", "reason": "DEPENDENCY_INPUTS_CHANGED",
+                "nextAction": "REPEAT_AUDIT", "runtimeVerified": False,
+            }
     return report
 
 
