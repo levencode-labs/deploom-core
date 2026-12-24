@@ -33,7 +33,8 @@ def audit_policy_status(report):
         return "UNKNOWN"
     engine = audit.get("engine")
     if engine == "yarn-inventory":
-        authoritative = audit.get("trusted") is True and (audit.get("canonicalInventory") or {}).get("complete") is True
+        authoritative = (audit.get("trusted") is True and (audit.get("canonicalInventory") or {}).get("complete") is True
+                         and audit.get("inventoryResponseVerified", True) is True)
     elif engine == "npm-lock-bridge":
         authoritative = audit.get("trusted") is True and audit.get("accuracy") == "canonical-yarn-match" and (audit.get("bridgeReconciliation") or {}).get("faithful") is True
     else:
@@ -71,6 +72,9 @@ def audit_policy_status(report):
     lag_complete = report.get("lagComplete") is True
     if lag_complete:
         failed = failed or audit["lagOkPct"] < lag_target
+        # A rounded 80.0% can still be below 80%. Also check the exact fraction.
+        if _number(audit.get("lagTotal"), 1) and _number(audit.get("lagOk"), 0, audit["lagTotal"]):
+            failed = failed or 100 * audit["lagOk"] < lag_target * audit["lagTotal"]
     elif _number(audit.get("lagTotal"), 1) and _number(audit.get("lagOk")) and _number(audit.get("lagUnknown")):
         # Even the best possible value of unknown publication dates cannot
         # rescue this goal. Negative evidence is useful; acceptance still

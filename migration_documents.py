@@ -230,6 +230,27 @@ def audit_document(report,language='en',*,phase='manual',facts=None,context=None
     if not report:d.value('audit.'+phase,None,'get_audit')
     if report and audit.get('complete') is not True:d.value('audit.completeEvidence',None,'get_audit')
     d.lines.append(d.t('completeness',status='COMPLETE' if (report or {}).get('complete') is True else 'INCOMPLETE'))
+    assessment = (report or {}).get('postUpgradeAssessment')
+    if assessment:
+        d.section('audit_goal')
+        if assessment['status'] == 'UNKNOWN':
+            d.lines.append(d.t('audit_goal_unknown', reason=assessment['reason']))
+        else:
+            totals, limits = assessment['packageTotals'], assessment['limits']
+            counts = ' · '.join(f'{key.title()} **{totals[key]}/{cap}**' for key, cap in limits.items())
+            d.lines.append(d.t('audit_goal_counts', status=assessment['status'], counts=counts,
+                               **assessment['freshness']))
+            if assessment['overLimit']:
+                excess = ', '.join(f'{key.title()} +{value}' for key, value in assessment['overLimit'].items())
+                d.lines.append(d.t('audit_goal_excess', excess=excess))
+            d.lines.append(d.t('audit_goal_scope'))
+            d.lines.append(d.t('audit_goal_pass' if assessment['status'] == 'PASS' else 'audit_goal_replan'))
+            if assessment['findings']:
+                d.table(['package', 'audit_goal_severity', 'audit_goal_paths'], [
+                    [d.literal('finding', finding['package'] + '@' + version['version']), finding['severity'],
+                     ', '.join(d.literal('root', path['directPackage']) for path in version['paths'])]
+                    for finding in assessment['findings'] for version in finding['versions']
+                ])
     d.section('vulnerabilities');d.lines.append(d.t('audit_scope'))
     if audit.get('complete') is not True:d.lines.append(d.t('audit_unknown'))
     d.table(['package','status','value'],[[name,str(severity),d.value('audit.packageDetails.'+name,(audit.get('packageDetails') or {}).get(name),'get_audit')]
