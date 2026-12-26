@@ -15,6 +15,32 @@ def variable(key, versions=("1.0.0",)):
 
 
 class WorkspaceHealthTests(unittest.TestCase):
+    def test_policy_evidence_table_does_not_claim_a_final_audit(self):
+        names = {f"root{i}": f"package{i}" for i in range(5)}
+        model = PeerOptimizationModel(tuple(variable(key) for key in names), objective_width=1)
+        sat, unsat = "SAT_IN_MODELED_DOMAIN", "UNSAT_IN_MODELED_DOMAIN"
+        for last, yellow, green in (
+            (WorkspaceHealthFact(None, frozenset()), sat, "UNKNOWN"),
+            (WorkspaceHealthFact(True, None), "UNKNOWN", "UNKNOWN"),
+            (WorkspaceHealthFact(True, frozenset("H")), sat, unsat),
+            (WorkspaceHealthFact(True, frozenset("C")), unsat, unsat),
+            (CLEAN, sat, sat),
+        ):
+            facts = {(name, "1.0.0"): CLEAN for name in names.values()}
+            facts["package4", "1.0.0"] = last
+            for target, expected in (("yellow", yellow), ("green", green)):
+                with self.subTest(target=target, last=last):
+                    policy = WorkspaceHealthPolicy(target, 80, max_combined_moderate_low=0)
+                    result = solve_workspace_health(model, names, facts, policy, timeout_ms=3000)
+                    self.assertEqual(result["status"], expected)
+                    proof = result["policy"]
+                    self.assertEqual((proof["lagDenominator"], proof["securityUnit"]),
+                                     (5, "UNIQUE_PACKAGE_NAMES_PER_SEVERITY"))
+                    self.assertEqual((proof["authority"], proof["finalAudit"]),
+                                     ("DECLARED_DOMAIN_PLANNING_ONLY", "NOT_RUN"))
+                    if expected == sat:
+                        self.assertEqual(proof["lagUnknown"], int(last.lag_ok is None))
+
     def test_lag_scope_includes_held_and_requires_ceiling(self):
         model = PeerOptimizationModel(tuple(variable(key) for key in ("a", "b", "c")), objective_width=1)
         active = {key: key for key in ("a", "b", "c")}

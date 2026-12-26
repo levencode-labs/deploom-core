@@ -497,8 +497,8 @@ def observe_npm_dependency_obligations(project_dir, plan, *, source_origin_diges
     Only empty unlocked unscoped dot directories are auxiliary non-packages;
     scoped slots, nonempty entries and reparse paths remain unproven. Optional
     auxiliary diagnostics are separate from the package graph and denominator.
-    Missing optional instances remain UNKNOWN until explicit omission semantics
-    are supported; they never disappear from the expected denominator.
+    Proven platform absences remain in the expected denominator. Other
+    missing optional instances leave the physical result unproven.
     """
     import re
     from semantic_version import NpmSpec, Version
@@ -585,7 +585,25 @@ def observe_npm_dependency_obligations(project_dir, plan, *, source_origin_diges
         _npm_obligation_name(slot, {"version": row["version"]})
     expected = {row['path']: row for row in plan['instances']}
     omission_proof={}
-    if plan.get('optionalAbsenceRules'):
+    if workspace and (plan.get('optionalAbsenceRules') or 'platformAbsenceProof' in plan):
+        from npm_platform_obligations import NpmPlatformEvidenceError, workspace_archive_root, workspace_platform_absence
+        requested = plan.get('platformAbsenceProof')
+        if (plan.get('optionalAbsenceRules') or not isinstance(requested, dict) or not requested
+                or not isinstance(plan.get('workspacePlatformArchiveDir'), str)
+                or owner_manifests[""].get("overrides")
+                or any(path not in expected or expected[path].get('held') is not True
+                       or not isinstance(proof, dict) or proof.get('lockRecordDigest') != expected[path]['lockRecordDigest']
+                       for path, proof in requested.items())):
+            raise MaterializedDependencyObligationError('DEPENDENCY_OBLIGATION_PLATFORM_PROOF_UNBOUND')
+        try:
+            archive_root = workspace_archive_root(plan['workspacePlatformArchiveDir'])
+            omission_proof = workspace_platform_absence(locked, requested, plan["resolverToolchain"]["nodeSha256"],
+                                                       plan["registrySha256"], archive_root)
+        except (NpmPlatformEvidenceError, OSError) as exc:
+            raise MaterializedDependencyObligationError('DEPENDENCY_OBLIGATION_PLATFORM_UNPROVEN') from exc
+        if omission_proof != requested:
+            raise MaterializedDependencyObligationError('DEPENDENCY_OBLIGATION_PLATFORM_PROOF_DRIFT')
+    elif plan.get('optionalAbsenceRules'):
         from npm_platform_obligations import verify_platform_absence,NpmPlatformEvidenceError
         try:omission_proof=verify_platform_absence(locked,plan['optionalAbsenceRules'])
         except (NpmPlatformEvidenceError,OSError) as exc:
@@ -693,10 +711,15 @@ def observe_npm_dependency_obligations(project_dir, plan, *, source_origin_diges
         scan_modules(project / owner / 'node_modules')
     if set(observed_links) != set(workspace_links):
         raise MaterializedDependencyObligationError('DEPENDENCY_OBLIGATION_WORKSPACE_LINK_MISMATCH')
-    if set(actual) != set(expected)-set(omission_proof):
+    required_paths = set(expected) - omission_proof.keys()
+    if actual.keys() != required_paths:
+        comparison_paths = required_paths if workspace else expected.keys()
         raise MaterializedDependencyObligationError('DEPENDENCY_OBLIGATION_INSTANCE_SET_MISMATCH: '
-            + json.dumps({'missing': sorted(set(expected)-set(actual))[:20], 'extra': sorted(set(actual)-set(expected))[:20]}))
+            + json.dumps({'missing': sorted(comparison_paths - actual.keys())[:20],
+                          'extra': sorted(actual.keys() - comparison_paths)[:20]}))
     rows = []; edges = []
+    omitted_edges = {(row['owner'], row['name'], row['specifier']): path
+                     for path, proof in omission_proof.items() for row in proof['incoming']}
     def parent_instance(location):
         return location.rpartition('/node_modules/')[0] if '/node_modules/' in location else ''
     def resolve(location, name, peer=False):
@@ -722,13 +745,15 @@ def observe_npm_dependency_obligations(project_dir, plan, *, source_origin_diges
         if not isinstance(spec, str):
             raise MaterializedDependencyObligationError('DEPENDENCY_OBLIGATION_EDGE_UNPROVEN')
         destination = resolve(source, name, peer)
+        omitted = omitted_edges.get((source, name, spec)) if optional else None
+        if omitted is not None:
+            if destination is None:
+                edges.append({'source': source, 'name': name, 'destination': omitted, 'peer': peer, 'specifier': spec,
+                              'outcome': 'VERIFIED_PLATFORM_INAPPLICABLE'})
+                return
+            if workspace:
+                raise MaterializedDependencyObligationError('DEPENDENCY_OBLIGATION_PLATFORM_EDGE_SHADOWED')
         if destination is None:
-            if optional and omission_proof:
-                matches=[path for path,proof in omission_proof.items() if any(
-                    r['owner']==source and r['name']==name and r['specifier']==spec for r in proof['incoming'])]
-                if len(matches)==1:
-                    edges.append({'source':source,'name':name,'destination':matches[0],'peer':peer,'specifier':spec,
-                        'outcome':'VERIFIED_PLATFORM_INAPPLICABLE'});return
             if optional_peer and (workspace or plan.get('optionalAbsenceRules')):
                 try:parse_range(spec)
                 except (ValueError,TypeError) as exc:

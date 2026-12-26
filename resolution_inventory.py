@@ -16,14 +16,9 @@ resolved through the linked package's own record. Under a legacy
 ``dependencies`` map (no ``packages``) a member cannot prove its own
 resolution from the root map, so it abstains (None) rather than guessing.
 
-Semantics mirror the reference helpers in ``iterative_migration``
-(``_npm_lock_installed_version``, ``_yarn_lock_installed_version`` —
-including yarn v1 direct-selector selection and Berry selector mapping — and
-``_pnpm_lock_installed_version``); the lockfile is just parsed once up front,
-and the small pure selector helpers are imported lazily from that module so
-there is exactly one implementation. No registry, git or tool subprocess is
-spawned here; a lockfile that fails to parse yields an effectively empty
-inventory, i.e. whole-phase abstention — never an invented version.
+The inventory parses pnpm v9 direct resolutions from the owning importer.
+Yarn selector helpers are shared with ``iterative_migration``. An unreadable
+lockfile yields no resolutions.
 """
 from __future__ import annotations
 
@@ -44,6 +39,7 @@ _LOCAL_LOCKFILE_NAMES = (
     "yarn.lock",
     "pnpm-lock.yaml",
 )
+_PNPM_INSTALL_SECTIONS = ("dependencies", "devDependencies", "optionalDependencies")
 
 
 def _normalize_path(project_dir: object) -> Optional[Path]:
@@ -284,6 +280,61 @@ def npm_lock_resolved_version(
     return None
 
 
+def _pnpm_unique_mapping(pairs: Sequence[Tuple[str, Any]]) -> Dict[str, Any]:
+    result: Dict[str, Any] = {}
+    for key, value in pairs:
+        if not isinstance(key, str) or key == "<<":
+            raise ValueError("unsupported mapping key")
+        if key in result:
+            raise ValueError("duplicate key")
+        result[key] = value
+    return result
+
+
+def _parse_pnpm_v9(text: str) -> Dict[str, Any]:
+    import yaml
+
+    base_loader = getattr(yaml, "CBaseLoader", yaml.BaseLoader)
+
+    class StrictLoader(base_loader):
+        pass
+
+    StrictLoader.add_constructor(
+        yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
+        lambda loader, node: _pnpm_unique_mapping(loader.construct_pairs(node)),
+    )
+    try:
+        # pnpm emits shallow mappings. Reject aliases, tags and deep nesting
+        # before constructing objects from the lockfile.
+        depth = 0
+        for event in yaml.parse(text, Loader=base_loader):
+            if getattr(event, "anchor", None) or getattr(event, "tag", None):
+                raise ValueError("YAML anchors, aliases or tags are unsupported")
+            if isinstance(event, yaml.events.CollectionStartEvent):
+                depth += 1
+                if depth > 16:
+                    raise ValueError("YAML nesting is too deep")
+            elif isinstance(event, yaml.events.CollectionEndEvent):
+                depth -= 1
+        data = yaml.load(text, Loader=StrictLoader)
+    except yaml.YAMLError as exc:
+        raise ValueError("invalid YAML") from exc
+    if not isinstance(data, dict) or data.get("lockfileVersion") != "9.0":
+        raise ValueError("unsupported lockfile version (expected 9.0)")
+    return data
+
+
+def _pnpm_install_records(scope: Dict[str, Any], package_name: str) -> Optional[Dict[str, Any]]:
+    records = {}
+    for section in _PNPM_INSTALL_SECTIONS:
+        dependencies = scope.get(section, {})
+        if not isinstance(dependencies, dict):
+            return None
+        if package_name in dependencies:
+            records[section] = dependencies[package_name]
+    return records
+
+
 class ResolutionInventory:
     """Read-only resolution facts for one canonical lockfile, parsed once.
 
@@ -302,7 +353,9 @@ class ResolutionInventory:
         "_dependencies",
         "_berry_mapping",
         "_yarn_blocks",
-        "_pnpm_lines",
+        "_pnpm_data",
+        "_pnpm_manifest",
+        "_pnpm_error",
     )
 
     def __init__(self, project_dir: Path, lock_path: Path, package_relative: str = "") -> None:
@@ -316,7 +369,9 @@ class ResolutionInventory:
         self._dependencies = None
         self._berry_mapping = {}
         self._yarn_blocks = []
-        self._pnpm_lines = lines if family == "pnpm" else None
+        self._pnpm_data = None
+        self._pnpm_manifest = None
+        self._pnpm_error = ""
         # Hash the EXACT raw bytes (a UTF-8 BOM included), so the phase identity
         # matches what Modern Yarn / the verifier hash from disk: a file that was
         # re-encoded with a different BOM is a different input, never the same
@@ -370,20 +425,26 @@ class ResolutionInventory:
     ) -> Optional[str]:
         """The exact resolved version of a direct dependency, or ``None``
         (abstention) when it cannot be proven from this lockfile."""
+        return self.installed_resolution(package_name, declared_spec)[0]
+
+    def installed_resolution(
+        self, package_name: object, declared_spec: Optional[str] = None
+    ) -> Tuple[Optional[str], str]:
+        """Return the version and any evidence-specific reason for abstention."""
         try:
             if self._family == "npm":
                 return npm_lock_resolved_version(
                     self._packages, self._dependencies, package_name, self._package_relative
-                )
+                ), ""
             if self._family == "berry":
-                return self._berry_installed_version(package_name, declared_spec)
+                return self._berry_installed_version(package_name, declared_spec), ""
             if self._family == "yarn":
-                return self._yarn_v1_installed_version(package_name, declared_spec)
+                return self._yarn_v1_installed_version(package_name, declared_spec), ""
             if self._family == "pnpm":
-                return self._pnpm_installed_version(package_name)
+                return self._pnpm_installed_resolution(str(package_name), declared_spec)
         except Exception:  # noqa: BLE001 - any lookup failure is abstention
-            return None
-        return None
+            pass
+        return None, ""
 
     # -- per-family lookups --------------------------------------------------
 
@@ -415,21 +476,80 @@ class ResolutionInventory:
         }
         return versions.pop() if len(versions) == 1 else None
 
-    def _pnpm_installed_version(self, package_name: object) -> Optional[str]:
-        from iterative_migration import _pnpm_importer_direct_version
+    def _pnpm_installed_resolution(
+        self, package_name: str, declared_spec: Optional[str]
+    ) -> Tuple[Optional[str], str]:
+        from semantic_version import NpmSpec, Version
 
-        name = str(package_name)
-        lines = self._pnpm_lines or []
-        importer_version = _pnpm_importer_direct_version(lines, name)
-        if importer_version is not None:
-            return importer_version
-        pattern = re.compile(rf"^\s*/?({re.escape(name)})@([^:()]+)")
-        versions = set()
-        for line in lines:
-            match = pattern.match(line.rstrip())
-            if match:
-                versions.add(match.group(2))
-        return versions.pop() if len(versions) == 1 else None
+        from project_runtime import normalize_npm_range
+
+        if self._pnpm_error:
+            return None, self._pnpm_error
+        path = self._package_relative or "."
+        importers = self._pnpm_data.get("importers")
+        importer = importers.get(path) if isinstance(importers, dict) else None
+        if not isinstance(importer, dict):
+            return None, f"pnpm importer {path!r} is missing or invalid"
+        manifest_records = _pnpm_install_records(self._pnpm_manifest, package_name)
+        if not manifest_records or len(manifest_records) != 1:
+            return None, "pnpm manifest dependency section is missing or ambiguous"
+        section, manifest_spec = next(iter(manifest_records.items()))
+        if not isinstance(manifest_spec, str) or not manifest_spec.strip():
+            return None, "pnpm owner manifest has no dependency specifier"
+        if declared_spec is not None and declared_spec != manifest_spec:
+            return None, "pnpm dependency specifier does not match the owner manifest"
+        importer_records = _pnpm_install_records(importer, package_name)
+        if importer_records is None or set(importer_records) != {section}:
+            return None, f"pnpm importer {path!r} has no unique dependency in section {section!r}"
+        entry = importer_records[section]
+        if not isinstance(entry, dict) or entry.get("specifier") != manifest_spec:
+            return None, f"pnpm importer {path!r} specifier does not match the owner manifest"
+        version = entry.get("version")
+        try:
+            resolved = Version(version) if isinstance(version, str) else None
+        except ValueError:
+            resolved = None
+        if resolved is None:
+            return None, f"pnpm importer {path!r} version reference must be a bare semantic version"
+        try:
+            spec = NpmSpec(normalize_npm_range(manifest_spec))
+        except ValueError:
+            return None, f"pnpm importer {path!r} specifier is not a supported registry range"
+        if not spec.match(resolved):
+            return None, f"pnpm importer {path!r} version does not satisfy its specifier"
+        key = f"{package_name}@{version}"
+        for index in ("packages", "snapshots"):
+            records = self._pnpm_data.get(index)
+            if not isinstance(records, dict) or not isinstance(records.get(key), dict):
+                return None, f"pnpm {index} does not contain the importer version of {package_name}"
+        return version, ""
+
+    def _parse_pnpm(self, text: Optional[str]) -> None:
+        if text is None:
+            self._pnpm_error = "pnpm lockfile is unreadable or exceeds the supported size"
+            return
+        try:
+            actual = self._project_dir.relative_to(self._lock_path.parent.resolve()).as_posix()
+        except ValueError:
+            actual = None
+        if actual != (self._package_relative or "."):
+            self._pnpm_error = "pnpm package owner does not match the lockfile importer path"
+            return
+        try:
+            self._pnpm_data = _parse_pnpm_v9(text)
+        except ValueError as exc:
+            self._pnpm_error = f"pnpm lockfile: {exc}"
+            return
+        try:
+            self._pnpm_manifest = json.loads(
+                (self._project_dir / "package.json").read_text(encoding="utf-8-sig"),
+                object_pairs_hook=_pnpm_unique_mapping,
+            )
+        except (OSError, ValueError, RecursionError):
+            self._pnpm_error = "pnpm owner manifest is unreadable or ambiguous"
+            return
+        if not isinstance(self._pnpm_manifest, dict):
+            self._pnpm_error = "pnpm owner manifest is not a JSON object"
 
     # -- parsing (called exactly once from __init__) -------------------------
 
@@ -449,14 +569,16 @@ class ResolutionInventory:
             self._berry_mapping = lock_mapping(self._lock_path)
         elif family == "yarn":
             self._yarn_blocks = _scan_yarn_v1_blocks(list(lines or []))
+        elif family == "pnpm":
+            self._parse_pnpm(data)
 
 
 def _read_and_classify(lock_path: Path) -> Tuple[str, Optional[Any], Optional[List[str]], str, bytes]:
     """Read the lockfile bytes once, classify it, and pre-parse structured data.
 
     Returns ``(family, data-or-text, lines, text, raw)`` where ``lines`` is the
-    split text for the textual families (yarn v1 / pnpm), ``data`` is the
-    parsed JSON for npm, and ``raw`` the exact original bytes (BOM preserved,
+    split text for Yarn v1, ``data`` is the parsed JSON or lockfile text,
+    and ``raw`` the exact original bytes (BOM preserved,
     used for the phase lock_hash). Family is ``unparsable`` when the
     classification or structure is unusable.
     """
@@ -464,8 +586,18 @@ def _read_and_classify(lock_path: Path) -> Tuple[str, Optional[Any], Optional[Li
         raw = lock_path.read_bytes()
     except OSError:
         return ("unparsable", None, None, "", b"")
-    text = raw.decode("utf-8-sig", errors="replace")
     name = lock_path.name
+    if name == "pnpm-lock.yaml":
+        # shortcut: the YAML reader covers pnpm lockfiles up to 32 MiB,
+        # switch to a streaming reader if larger inventories need support.
+        if len(raw) > 32 * 1024 * 1024:
+            return ("pnpm", None, None, "", raw)
+        try:
+            text = raw.decode("utf-8-sig")
+        except UnicodeError:
+            return ("pnpm", None, None, "", raw)
+        return ("pnpm", text, None, text, raw)
+    text = raw.decode("utf-8-sig", errors="replace")
     if name in ("package-lock.json", "npm-shrinkwrap.json"):
         try:
             data = json.loads(text)
@@ -476,6 +608,4 @@ def _read_and_classify(lock_path: Path) -> Tuple[str, Optional[Any], Optional[Li
         if _looks_like_berry_lock(text):
             return ("berry", text, None, text, raw)
         return ("yarn", None, text.splitlines(), text, raw)
-    if name == "pnpm-lock.yaml":
-        return ("pnpm", None, text.splitlines(), text, raw)
     return ("unparsable", None, None, text, raw)

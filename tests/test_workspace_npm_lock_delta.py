@@ -1,7 +1,7 @@
 from copy import deepcopy
 import unittest
 
-from workspace_npm_lock_delta import check_workspace_lock_delta
+from workspace_npm_lock_delta import check_workspace_lock_delta, forced_root_peer_domain_conflicts
 
 
 class WorkspaceLockDeltaTests(unittest.TestCase):
@@ -31,6 +31,29 @@ class WorkspaceLockDeltaTests(unittest.TestCase):
             self.before, self.after, {"": {"dependencies": {"target": "2.0.0"}}},
             self.assignment, {self.target}, reauthored, pins,
         )
+
+    def test_held_root_range_evidence_distinguishes_candidate_versions(self):
+        packages = self.before["packages"]
+        packages[""]["dependencies"].update({"compatible": "3.0.0", "opaque": "4.0.0", "invalid": "5.0.0"})
+        for consumer, version, peer_range in (
+            ("compatible", "3.0.0", ">= 1.0 <3"),
+            ("opaque", "4.0.0", "git+https://internal.invalid/secret"),
+            ("invalid", "5.0.0", "1.0 2.0 - 3.0.0"),
+        ):
+            packages[f"node_modules/{consumer}"] = {"version": version, "peerDependencies": {"target": peer_range}}
+        rows = forced_root_peer_domain_conflicts(packages, {"target": ("2.0.0", "3.0.0")})
+        self.assertEqual(len(rows), 3)
+        supported, malformed, opaque = rows
+        self.assertEqual(supported["consumerVersion"], "3.0.0")
+        self.assertEqual(supported["beforeVersion"], "1.0.0")
+        self.assertEqual(supported["peerRange"], ">= 1.0 <3")
+        self.assertEqual(supported["candidateCompatibility"], [
+            {"version": "2.0.0", "status": "RANGE_COMPATIBLE_BUT_HELD"},
+            {"version": "3.0.0", "status": "RANGE_INCOMPATIBLE"},
+        ])
+        for unknown in (malformed, opaque):
+            self.assertIsNone(unknown["peerRange"])
+            self.assertEqual([row["status"] for row in unknown["candidateCompatibility"]], ["RANGE_UNKNOWN"] * 2)
 
     def test_related_transitive_delta_has_changed_dependency_edge(self):
         self.assertEqual(self.check(), {
@@ -146,6 +169,8 @@ class WorkspaceLockDeltaTests(unittest.TestCase):
         self.assertEqual(result["heldConflict"], {
             "status": "RESOLUTION_FAILED", "code": "HELD_LOCK_PROVIDER_CHANGED",
             "path": "node_modules/held", "dependency": "target", "section": "peerDependencies",
+            "beforeVersion": "1.0.0", "consumerVersion": "1.0.0", "peerRange": "^1 || ^2",
+            "candidateCompatibility": [{"version": "2.0.0", "status": "RANGE_COMPATIBLE_BUT_HELD"}],
         })
 
     def test_all_independent_held_conflicts_are_reported_in_one_receipt(self):

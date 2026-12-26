@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 from collections import defaultdict, deque
+import re
 
+from semantic_version import NpmSpec, Version
+
+from project_runtime import normalize_npm_range
 from resolution_inventory import npm_lock_resolved_instance
 
 INSTALL_SECTIONS = ("dependencies", "devDependencies", "optionalDependencies")
@@ -27,6 +31,44 @@ def _edges(packages: dict, consumer: str) -> dict:
             provider = npm_lock_resolved_instance(packages, name, context)
             edges[section, name] = (spec, provider)
     return edges
+
+
+def _peer_version(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9A-Za-z.+-]{1,64}", value):
+        return None
+    try:
+        return Version(value)
+    except ValueError:
+        return None
+
+
+def _peer_range_evidence(spec, consumer_version, versions):
+    matcher = None
+    if isinstance(spec, str) and re.fullmatch(r"[0-9xXv*~^<>=|. \t-]{0,256}", spec):
+        normalized = normalize_npm_range(" ".join(spec.split()))
+        # Diagnose stable semver only. NpmSpec and npm can disagree on prerelease comparators.
+        if "-" not in normalized.replace(" - ", "") and not re.search(r"\d{16}", normalized):
+            try:
+                matcher = NpmSpec(normalized)
+            except (AttributeError, ValueError):
+                pass
+    compatibility = []
+    for version in versions:
+        parsed = _peer_version(version)
+        status = "RANGE_UNKNOWN"
+        if (matcher is not None and parsed is not None and not parsed.prerelease and not parsed.build
+                and not re.search(r"\d{16}", version)):
+            status = "RANGE_COMPATIBLE_BUT_HELD" if matcher.match(parsed) else "RANGE_INCOMPATIBLE"
+        compatibility.append({"version": version if parsed is not None else None, "status": status})
+    return {"peerRange": spec if matcher is not None else None,
+            "consumerVersion": consumer_version if _peer_version(consumer_version) is not None else None,
+            "candidateCompatibility": compatibility}
+
+
+def _root_peer_conflict(packages, row, versions):
+    consumer = packages[row["path"]]
+    return {**row, "requestedVersion": versions[0],
+            **_peer_range_evidence(consumer["peerDependencies"][row["dependency"]], consumer.get("version"), versions)}
 
 
 def _held_root_peer_bindings(packages, root_targets, *, reauthored=None):
@@ -54,7 +96,7 @@ def _held_root_peer_bindings(packages, root_targets, *, reauthored=None):
 
 def forced_root_peer_conflicts(packages, root_targets, *, reauthored=None):
     """An unchanged direct root consumer and a direct root peer have fixed slots."""
-    return [{**row, "requestedVersion": root_targets[row["dependency"]]}
+    return [_root_peer_conflict(packages, row, (root_targets[row["dependency"]],))
             for row in _held_root_peer_bindings(packages, root_targets, reauthored=reauthored)
             if row["beforeVersion"] != root_targets[row["dependency"]]]
 
@@ -69,7 +111,7 @@ def forced_root_peer_domain_conflicts(packages, root_domains):
     for row in _held_root_peer_bindings(packages, root_domains):
         versions = root_domains[row["dependency"]]
         if versions and row["beforeVersion"] not in versions:
-            conflicts.append({**row, "requestedVersion": versions[0], "requestedVersions": list(versions)})
+            conflicts.append({**_root_peer_conflict(packages, row, versions), "requestedVersions": list(versions)})
     return conflicts
 
 
@@ -183,8 +225,21 @@ def _check_held_graph(before, after, before_edges, after_edges, owners, authoriz
             if failure is not None:
                 conflict_count += 1
                 if len(conflicts) < 8:
-                    conflicts.append({"status": "RESOLUTION_FAILED", "code": failure,
-                                      "path": consumer, "dependency": name, "section": section})
+                    conflict = {"status": "RESOLUTION_FAILED", "code": failure,
+                                "path": consumer, "dependency": name, "section": section}
+                    if failure == "HELD_LOCK_PROVIDER_CHANGED" and section == "peerDependencies":
+                        baseline_version = old_provider[1] if old_provider else None
+                        candidate_version = new_provider[1] if new_provider else None
+                        record = before[consumer]
+                        consumer_name = record.get("name")
+                        if (isinstance(consumer_name, str) and len(consumer_name) <= 214
+                                and re.fullmatch(r"(?:@[a-zA-Z0-9._-]+/)?[a-zA-Z0-9._-]+", consumer_name)):
+                            conflict["consumerName"] = consumer_name
+                        conflict.update(
+                            beforeVersion=baseline_version if _peer_version(baseline_version) is not None else None,
+                            **_peer_range_evidence(old_spec, record.get("version"), (candidate_version,)),
+                        )
+                    conflicts.append(conflict)
                 continue
             if old_entry is None:
                 continue

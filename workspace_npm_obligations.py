@@ -66,7 +66,8 @@ def guard_workspace_npmrc(project, plan):
         _fail("INSTALL_NPMRC_DRIFT")
 
 
-def compile_npm_workspace_obligations(baseline_lock, candidate_lock, candidate_manifests, resolver_record):
+def compile_npm_workspace_obligations(baseline_lock, candidate_lock, candidate_manifests, resolver_record, *,
+                                      platform_archive_dir=None):
     """Use locally owned M3 evidence. A supplied digest alone grants no authority."""
     identity = resolver_record["identity"]
     receipt = resolver_record["receipt"]
@@ -92,11 +93,13 @@ def compile_npm_workspace_obligations(baseline_lock, candidate_lock, candidate_m
             or len({key.casefold() for key in packages}) != len(packages)
             or any(not isinstance(row, dict) for row in packages.values())):
         _fail("LOCK_GRAPH_UNPROVEN")
+    old_packages = before["packages"]
     owners = _owners(packages, identity.get("candidateManifestSha256"))
     if set(candidate_manifests) != set(identity["candidateManifestSha256"]):
         _fail("MANIFEST_SET_MISMATCH")
     owner_records = {}
     links = {}
+    has_overrides = False
     for owner, digest in sorted(owners.items()):
         raw = candidate_manifests[owner or "."]
         if _sha256_bytes(raw) != digest:
@@ -109,6 +112,7 @@ def compile_npm_workspace_obligations(baseline_lock, candidate_lock, candidate_m
             _fail("MANIFEST_LOCK_MISMATCH")
         owner_records[owner] = {"manifestSha256": digest, "declarations": declared}
         if not owner:
+            has_overrides = bool(manifest.get("overrides"))
             continue
         name = manifest.get("name")
         version = manifest.get("version")
@@ -132,7 +136,7 @@ def compile_npm_workspace_obligations(baseline_lock, candidate_lock, candidate_m
         installed, canonical = _npm_obligation_name("node_modules/" + rest, record)
         instances.append({
             "path": location, "installName": installed, "name": canonical, "version": record["version"],
-            "lockRecordDigest": _canonical_hash(record), "held": before["packages"].get(location) == record,
+            "lockRecordDigest": _canonical_hash(record), "held": old_packages.get(location) == record,
             "metadata": {key: record.get(key, {}) for key in INSTANCE_METADATA},
         })
     plan = {
@@ -144,8 +148,8 @@ def compile_npm_workspace_obligations(baseline_lock, candidate_lock, candidate_m
         "rootDeclarations": owner_records[""]["declarations"],
         "workspaceOwners": owner_records, "workspaceLinks": links,
         "instances": instances,
-        "changedInstanceCount": sum(before["packages"].get(path) != packages.get(path)
-                                    for path in before["packages"].keys() | packages.keys()
+        "changedInstanceCount": sum(old_packages.get(path) != packages.get(path)
+                                    for path in old_packages.keys() | packages.keys()
                                     if path not in owners and path not in links),
     }
     if "rootNpmrcSha256" in identity:
@@ -153,6 +157,19 @@ def compile_npm_workspace_obligations(baseline_lock, candidate_lock, candidate_m
         if not isinstance(config_sha, str) or not re.fullmatch(r"[a-f0-9]{64}", config_sha):
             _fail("INSTALL_NPMRC_UNSUPPORTED")
         plan["rootNpmrcSha256"] = config_sha
+    if platform_archive_dir is not None:
+        from npm_platform_obligations import NpmPlatformEvidenceError, workspace_archive_root, workspace_platform_absence
+        try:
+            archive_root = workspace_archive_root(platform_archive_dir)
+            plan["workspacePlatformArchiveDir"] = str(archive_root)
+            if not has_overrides:
+                proof = workspace_platform_absence(after, (row["path"] for row in instances if row["held"]),
+                                                   resolver_tools["nodeSha256"], registry_digest, archive_root,
+                                                   baseline_lock=before)
+                if proof:
+                    plan["platformAbsenceProof"] = proof
+        except (NpmPlatformEvidenceError, OSError, TypeError) as exc:
+            raise MaterializedDependencyObligationError("WORKSPACE_OBLIGATION_PLATFORM_UNPROVEN") from exc
     return {**plan, "obligationPlanDigest": _canonical_hash(plan)}
 
 
