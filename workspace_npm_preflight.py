@@ -257,6 +257,25 @@ def _workspace_npm_command():
     return [node, str(entrypoint.resolve())]
 
 
+def npm_package_version(entrypoint):
+    """Read the selected npm installation, including a host-pinned launcher."""
+    try:
+        cli = Path(entrypoint).resolve(strict=True)
+        if cli.name != "npm-cli.js" or cli.parent.name != "bin":
+            return None
+        with (cli.parent.parent / "package.json").open("rb") as stream:
+            raw = stream.read(256 * 1024 + 1)
+        if len(raw) > 256 * 1024:
+            return None
+        package = json.loads(raw)
+        if (isinstance(package, dict) and package.get("name") == "npm"
+                and isinstance(package.get("version"), str) and _VERSION.fullmatch(package["version"])):
+            return package["version"]
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return None
+
+
 def isolated_workspace_npm_environment(environment):
     return {key: value for key, value in environment.items()
             if not key.upper().startswith(("NPM_CONFIG_", "NODE_", "NPM_PACKAGE_", "NPM_LIFECYCLE_"))}
@@ -418,6 +437,9 @@ def run_workspace_npm_preflight(
             "reauthor": list(reauthor) if reauthor is not None else None,
             "registrySha256": hashlib.sha256(registry.encode()).hexdigest(),
         }
+        npm_version = npm_package_version(npm_cli)
+        if npm_version:
+            identity["npmVersion"] = npm_version
         if root_npmrc is not None:
             identity["rootNpmrcSha256"] = hashlib.sha256(root_npmrc).hexdigest()
         has_overrides = bool(projects["."].get("overrides"))
@@ -523,6 +545,8 @@ def run_workspace_npm_preflight(
                 else:
                     exit_code, code = resolve("reauthor-restore")
                     result = check(exit_code, code)
+        if npm_package_version(npm_cli) != npm_version:
+            result = {"status": "UNKNOWN", "code": "RESOLVER_NPM_VERSION_CHANGED"}
         if (any(path.read_bytes() != raw for path, raw in candidate_manifests.items())
                 or root_npmrc is not None and (workspace / ".npmrc").read_bytes() != root_npmrc):
             result = {"status": "UNKNOWN", "code": "CANDIDATE_MANIFEST_CHANGED"}

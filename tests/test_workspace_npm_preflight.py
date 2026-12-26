@@ -146,7 +146,10 @@ class WorkspaceLockChecks(unittest.TestCase):
         alternatives = ("2.0.0", "2.1.0")
         self.assertEqual(forced_root_peer_domain_conflicts(graph, {"provider": alternatives}), [
             {"path": "node_modules/consumer", "dependency": "provider", "section": "peerDependencies",
-             "beforeVersion": "1.0.0", "requestedVersion": "2.0.0", "requestedVersions": list(alternatives)},
+             "beforeVersion": "1.0.0", "requestedVersion": "2.0.0", "requestedVersions": list(alternatives),
+             "consumerVersion": "1.0.0", "peerRange": "*",
+             "candidateCompatibility": [{"version": version, "status": "RANGE_COMPATIBLE_BUT_HELD"}
+                                        for version in alternatives]},
         ])
         for domains in ({"provider": ("1.0.0", *alternatives)}, {"provider": ()},
                         {"provider": alternatives, "consumer": ()}):
@@ -214,6 +217,19 @@ class WorkspaceLockChecks(unittest.TestCase):
         self.assertEqual(runner.call_args.args[0][1], "-e")
         self.assertEqual(runner.call_count, 2)
         self.assertFalse(result["learningAllowed"])
+
+    def test_equal_launchers_do_not_establish_npm_version(self):
+        from workspace_npm_preflight import npm_package_version
+
+        with tempfile.TemporaryDirectory() as temp:
+            for i, version in enumerate(("11.15.0", "11.16.0", "latest", None)):
+                folder = Path(temp) / str(i)
+                (folder / "bin").mkdir(parents=True)
+                entry = folder / "bin" / "npm-cli.js"
+                entry.write_bytes(b"same launcher")
+                self.assertIsNone(npm_package_version(entry))
+                (folder / "package.json").write_text(json.dumps({"name": "npm", "version": version}))
+                self.assertEqual(npm_package_version(entry), version if i < 2 else None)
 
     def test_host_pinned_npm_does_not_fall_back_to_path_npm(self):
         with (tempfile.TemporaryDirectory() as temp,

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import replace
-from typing import Dict, Optional, Tuple
+from typing import Dict, Optional
 
 from peer_solver_model import ExactSolveResult, PeerOptimizationModel
 from verification_observability import (
@@ -27,6 +27,49 @@ def _objective_bounds_proven(optimize: object, handles: list[object]) -> tuple[b
         if lower != upper:
             return False, f"objective[{index}] lower={lower} upper={upper}"
     return True, f"objectives={len(handles)} bounds closed"
+
+
+def _z3_package_variables(model, z3):
+    variables = {}
+    for package in model.packages:
+        for index, version in enumerate(package.domain):
+            variables[package.name, version] = z3.Bool(f"pkg__{len(variables)}__{index}")
+    return variables
+
+
+def _z3_hard_rules(model, z3, variables):
+    """Yield the originating IR rule (None for a domain axiom) and its clauses."""
+    for package in model.packages:
+        yield None, (z3.PbEq([(variables[package.name, version], 1) for version in package.domain], 1),)
+
+    for constraint in model.constraints:
+        clause_vars = [variables[literal] for literal in constraint.literals]
+        clause = clause_vars[0] if len(clause_vars) == 1 else z3.And(*clause_vars)
+        yield constraint, (z3.Not(clause),)
+
+    provider_membership = {}
+    for requirement in model.requirements:
+        trigger = variables[requirement.trigger]
+        if not requirement.allowed_versions:
+            yield requirement, (z3.Not(trigger),)
+            continue
+        key = (requirement.provider, requirement.allowed_versions)
+        if key not in provider_membership:
+            provider_membership[key] = z3.Or(*(
+                variables[requirement.provider, version] for version in requirement.allowed_versions
+            ))
+        yield requirement, (z3.Implies(trigger, provider_membership[key]),)
+
+    for constraint in model.cardinalities:
+        hits = [z3.If(z3.Or(*(variables[literal] for literal in group)), 1, 0)
+                for group in constraint.groups]
+        count = z3.Sum(hits) if hits else z3.IntVal(0)
+        bounds = []
+        if constraint.minimum:
+            bounds.append(count >= constraint.minimum)
+        if constraint.maximum is not None:
+            bounds.append(count <= constraint.maximum)
+        yield constraint, tuple(bounds)
 
 
 def _solve_z3_exact_impl(
@@ -63,44 +106,9 @@ def _solve_z3_exact_impl(
         optimize = z3.Optimize()
         optimize.set(priority="lex")
         objective_handles: list[object] = []
-        variables: Dict[Tuple[str, str], object] = {}
-        for package in model.packages:
-            package_vars = []
-            for index, version in enumerate(package.domain):
-                variable = z3.Bool(f"pkg__{len(variables)}__{index}")
-                variables[(package.name, version)] = variable
-                package_vars.append(variable)
-            optimize.add(z3.PbEq([(variable, 1) for variable in package_vars], 1))
-
-        for constraint in model.constraints:
-            clause_vars = [variables[(name, version)] for name, version in constraint.literals]
-            if len(clause_vars) == 1:
-                optimize.add(z3.Not(clause_vars[0]))
-            else:
-                optimize.add(z3.Not(z3.And(*clause_vars)))
-
-        provider_membership: Dict[Tuple[str, Tuple[str, ...]], object] = {}
-        for requirement in model.requirements:
-            trigger = variables[requirement.trigger]
-            if not requirement.allowed_versions:
-                optimize.add(z3.Not(trigger))
-                continue
-            key = (requirement.provider, requirement.allowed_versions)
-            if key not in provider_membership:
-                provider_membership[key] = z3.Or(*(
-                    variables[(requirement.provider, version)]
-                    for version in requirement.allowed_versions
-                ))
-            optimize.add(z3.Implies(trigger, provider_membership[key]))
-
-        for constraint in model.cardinalities:
-            hits = [z3.If(z3.Or(*(variables[literal] for literal in group)), 1, 0)
-                    for group in constraint.groups]
-            count = z3.Sum(hits) if hits else z3.IntVal(0)
-            if constraint.minimum:
-                optimize.add(count >= constraint.minimum)
-            if constraint.maximum is not None:
-                optimize.add(count <= constraint.maximum)
+        variables = _z3_package_variables(model, z3)
+        for _, clauses in _z3_hard_rules(model, z3, variables):
+            optimize.add(*clauses)
 
         scores_by_package = {package.name: dict(package.scores) for package in model.packages}
         for objective_index in range(model.objective_width):

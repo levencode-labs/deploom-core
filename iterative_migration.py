@@ -3206,13 +3206,18 @@ def _installed_version(project_dir: Path, package_name: str, declared_spec: Opti
     lockfile is parsed once per phase, not once per package; outside an active
     phase (direct helper/tests) the inventory is built on demand.
     """
-    name = str(package_name)
+    return _installed_resolution(project_dir, package_name, declared_spec)[0]
+
+
+def _installed_resolution(
+    project_dir: Path, package_name: str, declared_spec: Optional[str]
+) -> Tuple[Optional[str], str]:
     inventory = _ACTIVE_INVENTORY.get()
     if inventory is None or not inventory.belongs_to(project_dir):
         inventory = ResolutionInventory.for_project(project_dir)
     if inventory is None:
-        return None
-    return inventory.installed_version(name, declared_spec)
+        return None, ""
+    return inventory.installed_resolution(package_name, declared_spec)
 
 
 def _yarn_direct_selectors(package_name: str, declared_spec: Optional[str]) -> List[str]:
@@ -3357,95 +3362,6 @@ def _yarn_lock_installed_version(lock_path: Path, package_name: str, declared_sp
     return versions.pop() if len(versions) == 1 else None
 
 
-def _pnpm_importer_direct_version(lines: Sequence[str], package_name: str) -> Optional[str]:
-    """The resolved version of a DIRECT dependency from the pnpm importer.
-
-    pnpm v9 (lockfileFormat 9.0) records the exact resolved version of every
-    direct dependency in the root importer (see the pnpm lockfile spec)::
-
-        importers:
-          .:
-            dependencies:
-              sample:
-                specifier: ^8.0.0
-                version: 8.5.0
-
-    The importer record IS the direct resolution (unique, no ambiguity with
-    transitive copies), so it wins over the packages snapshot. A version with a
-    peer-dependency suffix (``8.5.0(react@18.0.0)``) is reduced to the bare
-    version. Workspace/link entries (no version, or a ``link:`` value) yield
-    None — abstention, never a guess.
-    """
-    in_importers = False
-    in_root = False
-    in_deps = False
-    pending: Optional[str] = None
-    for line in lines:
-        stripped = line.strip()
-        if not stripped:
-            continue
-        indent = len(line) - len(line.lstrip(" "))
-        if indent == 0:
-            in_importers = stripped == "importers:"
-            in_root = False
-            in_deps = False
-            pending = None
-            continue
-        if not in_importers:
-            continue
-        if indent == 2:
-            # Importer key: '.' is the root project itself; other keys are
-            # workspace members and are NOT this project's direct dependencies.
-            in_root = stripped.startswith(".") and not stripped.startswith("..")
-            in_deps = False
-            pending = None
-            continue
-        if not in_root:
-            continue
-        if indent == 4 and stripped in ("dependencies:", "devDependencies:", "optionalDependencies:"):
-            in_deps = True
-            pending = None
-            continue
-        if not in_deps:
-            continue
-        if indent == 6 and stripped.endswith(":"):
-            pending = stripped[:-1]
-            continue
-        if indent == 8 and pending == str(package_name) and stripped.startswith("version:"):
-            raw = stripped[len("version:"):].strip().strip('"').strip("'")
-            match = re.match(r"^[^()]+", raw)
-            return match.group(0).strip() if match and match.group(0).strip() else None
-    return None
-
-
-def _pnpm_lock_installed_version(lock_path: Path, package_name: str) -> Optional[str]:
-    """pnpm-lock.yaml exact DIRECT resolution (best-effort textual parse).
-
-    pnpm v9 (lockfileFormat 9.0) records the resolved version of every direct
-    dependency in the importer section (``importers: ... .: dependencies:
-    <name>: version: 8.5.0``) and keys the packages snapshot WITHOUT a leading
-    slash (``sample@8.5.0``); v6-style lockfiles key it WITH one
-    (``/sample@8.5.0``). The importer record is authoritative (the direct
-    resolution), so it is read first; the packages snapshot is the fallback for
-    older files and accepts a single resolution of the package name — any
-    ambiguity yields None, never a guess.
-    """
-    try:
-        lines = lock_path.read_text(encoding="utf-8", errors="replace").splitlines()
-    except OSError:
-        return None
-    importer_version = _pnpm_importer_direct_version(lines, package_name)
-    if importer_version is not None:
-        return importer_version
-    pattern = re.compile(rf"^\s*/?({re.escape(str(package_name))})@([^:()]+)")
-    versions: set = set()
-    for line in lines:
-        match = pattern.match(line.rstrip())
-        if match:
-            versions.add(match.group(2))
-    return versions.pop() if len(versions) == 1 else None
-
-
 def _newer_than_installed(candidate: str, installed: str) -> bool:
     """True ONLY when ``candidate`` is provably strictly newer than the EXACT
     installed version. An unparsable candidate or baseline refuses the
@@ -3491,12 +3407,12 @@ def _discover_one_target_impl(
     with the run's chosen Node (or when no Node is pinned and the choice is
     engine-unchecked). Abstractions are evidence rows, never targets.
     """
-    installed = _installed_version(project_dir, name, declared)
+    installed, reason = _installed_resolution(project_dir, name, declared)
     if installed is None:
         return None, {
             "package": name, "declared": declared,
             "status": "installed-version-unknown",
-            "reason": (
+            "reason": reason or (
                 f"the exact installed version of {name} cannot be read "
                 "from the canonical lockfile; the never-downgrade guard "
                 "abstains instead of choosing a target against an "

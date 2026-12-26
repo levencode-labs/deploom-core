@@ -123,6 +123,8 @@ class PeerOptimizationModel:
                     )
 
         for constraint in self.constraints:
+            if not constraint.literals:
+                return "EMPTY_FORBIDDEN_COMBINATION"
             for name, version in constraint.literals:
                 package = package_map.get(name)
                 if package is None:

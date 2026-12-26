@@ -1,6 +1,6 @@
 ﻿"""Explicit npm-v3 platform absence: archive-bound evidence, never npm-exit inference."""
 from pathlib import Path, PurePosixPath
-import base64,hashlib,json,re,os,shutil,tarfile,io
+import base64,hashlib,json,re,os,shutil,stat,tarfile,io
 from semantic_version import NpmSpec,Version
 from project_runtime import normalize_npm_range
 
@@ -56,12 +56,13 @@ def _file_sha256(path):
  with path.open('rb') as stream:
   return hashlib.file_digest(stream,'sha256').hexdigest()
 
-def observe_node_host():
+def observe_node_host(*, expected_node_sha256=None):
  from verification_process_supervisor import run_supervised
  if os.environ.get('NODE_OPTIONS') or os.environ.get('NODE_PATH'):_fail('EXTERNAL_NODE_LOADER')
  node=shutil.which('node')
  if not node:_fail('NODE_MISSING')
  path=Path(node).resolve();before=_file_sha256(path)
+ if expected_node_sha256 is not None and before!=expected_node_sha256:_fail('HOST_CHANGED')
  result=run_supervised([str(path),'-p','JSON.stringify({platform:process.platform,arch:process.arch})'],Path.cwd(),timeout_seconds=10,max_output_bytes=4096)
  supervision=getattr(result,'supervision',None)
  if (result.returncode or getattr(supervision,'quality',None)!='guaranteed-tree'
@@ -80,9 +81,12 @@ def _selectors(raw,actual):
  positive=[x for x in raw if not x.startswith('!')]
  return not positive or actual in positive or 'any' in positive
 
+_PACKAGE_NAME = re.compile(r'(?:@[A-Za-z0-9][A-Za-z0-9._-]*/)?[A-Za-z0-9][A-Za-z0-9._-]*')
+
+
 def _parent(location):return location.rpartition('/node_modules/')[0] if '/node_modules/' in location else ''
 def _resolve(graph,location,name,peer=False):
- if re.fullmatch(r'(?:@[A-Za-z0-9][A-Za-z0-9._-]*/)?[A-Za-z0-9][A-Za-z0-9._-]*',name) is None:_fail('EDGE_NAME')
+ if _PACKAGE_NAME.fullmatch(name) is None:_fail('EDGE_NAME')
  base=_parent(location) if peer else location
  while True:
   target=(base+'/' if base else '')+'node_modules/'+name
@@ -90,12 +94,18 @@ def _resolve(graph,location,name,peer=False):
   if not base:return None
   base=_parent(base)
 
-def _archive(path,row,canonical):
+def _archive(path,row,canonical,*,max_bytes=32*1024*1024):
  path=Path(path)
  for part in [path,*path.parents]:
   if part.is_symlink() or (hasattr(part,'is_junction') and part.is_junction()):_fail('ARCHIVE_REPARSE')
- if not path.is_file() or path.stat().st_size>32*1024*1024:_fail('ARCHIVE_SIZE')
- raw=path.read_bytes();sri='sha512-'+base64.b64encode(hashlib.sha512(raw).digest()).decode()
+ limit=min(max_bytes,32*1024*1024)
+ try:info=path.lstat()
+ except FileNotFoundError:_fail('ARCHIVE_SIZE')
+ if getattr(info,'st_file_attributes',0)&stat.FILE_ATTRIBUTE_REPARSE_POINT:_fail('ARCHIVE_REPARSE')
+ if not stat.S_ISREG(info.st_mode) or info.st_size>limit:_fail('ARCHIVE_SIZE')
+ with path.open('rb') as stream:raw=stream.read(limit+1)
+ if len(raw)>limit:_fail('ARCHIVE_SIZE')
+ sri='sha512-'+base64.b64encode(hashlib.sha512(raw).digest()).decode()
  if row.get('integrity')!=sri:_fail('ARTIFACT_SRI_MISMATCH')
  manifest=None;total=0;count=0;root=None
  try:
@@ -189,7 +199,8 @@ def v2_alias_bindings(lock):
  return aliases
 
 
-def _index_omission_edges(graph, locations):
+def _index_omission_edges(graph, locations, resolve=None):
+ resolve=resolve or _resolve
  incoming={location:[] for location in locations}
  for owner,parent in graph.items():
   for section in ('dependencies','devDependencies','optionalDependencies','peerDependencies'):
@@ -197,10 +208,29 @@ def _index_omission_edges(graph, locations):
    if not isinstance(declarations,dict):_fail('EDGE_UNPROVEN')
    for name,spec in declarations.items():
     if section=='dependencies' and name in parent.get('optionalDependencies',{}):continue
-    location=_resolve(graph,owner,name,section=='peerDependencies')
+    location=resolve(graph,owner,name,section=='peerDependencies')
     if location in incoming:
      incoming[location].append((owner,parent,section,name,spec))
  return incoming
+
+def _optional_incoming(edges, location, canonical, row, v2_lock=None):
+ incoming=[]
+ for owner,parent,section,name,spec in edges:
+  if section!='optionalDependencies' or not isinstance(spec,str):_fail('REQUIRED_INCOMING_EDGE')
+  requirement=spec
+  if spec.startswith('npm:'):
+   prefix='npm:'+canonical+'@'
+   if not spec.startswith(prefix):_fail('ALIAS_UNPROVEN')
+   requirement=spec[len(prefix):]
+  elif name!=canonical:_fail('EDGE_IDENTITY')
+  try:valid=NpmSpec(normalize_npm_range(requirement)).match(Version(row['version']))
+  except (ValueError,KeyError,TypeError) as exc:raise NpmPlatformEvidenceError('NPM_PLATFORM_EDGE_RANGE_UNPROVEN') from exc
+  if not valid:_fail('EDGE_RANGE_MISMATCH')
+  if v2_lock is not None and owner:_v2_view_record(v2_lock,owner,parent)
+  incoming.append({'owner':owner,'section':section,'name':name,'specifier':spec,'target':location})
+ if not incoming:_fail('ORPHAN_OMISSION')
+ return sorted(incoming,key=lambda r:(r['owner'],r['section'],r['name']))
+
 
 def verify_platform_absence(lock,rules):
  validate_rules_shape(rules)
@@ -208,7 +238,7 @@ def verify_platform_absence(lock,rules):
  if (type(version) is not int or version not in (2,3) or rules['kind']!='NPM_V'+str(version)+'_SRI_PLATFORM_ABSENCE_V1'
    or version==3 and 'dependencies' in lock or version==2 and not isinstance(lock.get('dependencies'),dict)):_fail('LOCK_UNSUPPORTED')
  if version==2:_v2_consistent_graph(lock)
- host=observe_node_host()
+ host=observe_node_host(expected_node_sha256=rules['host']['nodeSha256'])
  if host!=rules['host']:_fail('HOST_CHANGED')
  graph=lock.get('packages');proof={};total=0
  if (not isinstance(graph,dict) or '' not in graph or len(graph)>10001
@@ -234,23 +264,114 @@ def verify_platform_absence(lock,rules):
   # admitted by the explicit host schema; no guessed libc evaluation occurs.
   if incoming_by_location is None:
    incoming_by_location=_index_omission_edges(graph,{item['instance'] for item in rules['artifacts']})
-  incoming=[]
-  for owner,parent,section,name,spec in incoming_by_location[location]:
-   if section!='optionalDependencies' or not isinstance(spec,str):_fail('REQUIRED_INCOMING_EDGE')
-   requirement=spec
-   if spec.startswith('npm:'):
-    prefix='npm:'+canonical+'@'
-    if not spec.startswith(prefix):_fail('ALIAS_UNPROVEN')
-    requirement=spec[len(prefix):]
-   elif name!=canonical:_fail('EDGE_IDENTITY')
-   try:valid=NpmSpec(normalize_npm_range(requirement)).match(Version(row['version']))
-   except (ValueError,KeyError,TypeError) as exc:raise NpmPlatformEvidenceError('NPM_PLATFORM_EDGE_RANGE_UNPROVEN') from exc
-   if not valid:_fail('EDGE_RANGE_MISMATCH')
-   if version==2 and owner:_v2_view_record(lock,owner,parent)
-   incoming.append({'owner':owner,'section':section,'name':name,'specifier':spec,'target':location})
-  if not incoming:_fail('ORPHAN_OMISSION')
+  incoming=_optional_incoming(incoming_by_location[location],location,canonical,row,lock if version==2 else None)
   proof[location]={'path':location,'installName':install_name,'canonicalName':canonical,'version':row['version'],
     'resolved':resolved,'outcome':'VERIFIED_PLATFORM_INAPPLICABLE','host':host,
     'platformMetadata':{k:manifest[k] for k in ('os','cpu','libc') if k in manifest},
-    'lockRecordDigest':_digest(row),'incoming':sorted(incoming,key=lambda r:(r['owner'],r['section'],r['name'])),**artifact}
+    'lockRecordDigest':_digest(row),'incoming':incoming,**artifact}
  return proof
+
+
+def workspace_archive_root(value):
+    """Validate the explicitly supplied directory without following reparse points."""
+    directory = Path(value)
+    if not directory.is_absolute() or ".." in directory.parts or directory.drive.startswith(chr(92) * 2):
+        _fail("WORKSPACE_ARCHIVE_ROOT")
+    for path in (*reversed(directory.parents), directory):
+        info = path.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            _fail("ARCHIVE_REPARSE")
+        if not stat.S_ISDIR(info.st_mode):
+            _fail("WORKSPACE_ARCHIVE_ROOT")
+    return directory
+
+
+def workspace_platform_absence(lock, held_paths, node_sha256, registry_sha256, archive_root, *, baseline_lock=None):
+    """Bind the Windows host, held npm-v3 lock leaf and archive platform declarations."""
+    if not isinstance(node_sha256, str) or re.fullmatch(r"[a-f0-9]{64}", node_sha256) is None:
+        return {}
+
+    from urllib.parse import urlsplit
+    from resolution_inventory import npm_lock_resolution_slots
+    from workspace_npm_lock_delta import peer_context
+
+    def resolve(graph, owner, name, peer):
+        if _PACKAGE_NAME.fullmatch(name) is None:
+            _fail("EDGE_NAME")
+        context = peer_context(owner) if peer else owner
+        return next((slot for slot in npm_lock_resolution_slots(name, context) if slot in graph), None)
+
+    graph = lock["packages"]
+    old = baseline_lock["packages"] if baseline_lock is not None else None
+    if baseline_lock is not None and (not isinstance(old, dict) or len(old) > 10001
+                                      or any(not isinstance(row, dict) for row in old.values())):
+        return {}
+    parents = {location.rpartition("/node_modules/")[0] for location in graph}
+    candidates = {}
+    for location in sorted(held_paths):
+        row = graph.get(location, {})
+        if (row.get("optional") is not True or row.get("devOptional", False) is not False
+                or row.get("peer", False) is not False or type(row.get("dev", False)) is not bool
+                or location in parents or any(row.get(key, {}) != {} for key in
+                    ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies", "peerDependenciesMeta"))
+                or row.get("os") not in (["win32"], ["darwin"], ["linux"])
+                or row.get("cpu") not in (["x64"], ["ia32"], ["arm64"], ["riscv64"])
+                or ("libc" in row and (row["os"] != ["linux"] or row["libc"] not in (["glibc"], ["musl"])))):
+            continue
+        if old is not None and _digest(old.get(location)) != _digest(row):
+            continue
+        install = location.rsplit("/node_modules/", 1)[-1].removeprefix("node_modules/")
+        canonical = row.get("name", install)
+        integrity, resolved = row.get("integrity"), row.get("resolved")
+        suffix = f"{canonical}/-/{canonical.rsplit('/', 1)[-1]}-{row['version']}.tgz"
+        if (not isinstance(integrity, str) or re.fullmatch(r"sha512-[A-Za-z0-9+/]{85}[AQgw]==", integrity) is None
+                or not isinstance(resolved, str) or not resolved.endswith("/" + suffix)
+                or any(char.isspace() or char == chr(92) for char in resolved)):
+            continue
+        try:
+            url = urlsplit(resolved)
+            if url.scheme != "https" or not url.hostname or url.username or url.password or url.query or url.fragment:
+                continue
+        except ValueError:
+            continue
+        registry = resolved.removesuffix(suffix)
+        if registry_sha256 not in (_sha(registry.encode()), _sha(registry.rstrip("/").encode())):
+            continue
+        candidates[location] = (install, canonical)
+    if not candidates or len(candidates) > 256:
+        return {}
+
+    try:
+        candidate_edges = _index_omission_edges(graph, candidates, resolve)
+        before_edges = _index_omission_edges(old, candidates, resolve) if old is not None else None
+        host = observe_node_host(expected_node_sha256=node_sha256)
+    except (NpmPlatformEvidenceError, OSError, TypeError):
+        return {}
+    if (host["platform"] != "win32" or host["arch"] not in ("x64", "ia32", "arm64")
+            or host["nodeSha256"] != node_sha256):
+        return {}
+
+    proof = {}
+    remaining = total_archive_budget({})
+    for location, (install, canonical) in candidates.items():
+        row = graph[location]
+        if _selectors(row["os"], host["platform"]) and _selectors(row["cpu"], host["arch"]):
+            continue
+        try:
+            incoming = _optional_incoming(candidate_edges[location], location, canonical, row)
+            if before_edges is not None and _optional_incoming(
+                    before_edges[location], location, canonical, row) != incoming:
+                continue
+        except NpmPlatformEvidenceError:
+            continue
+        filename = base64.b64decode(row["integrity"].removeprefix("sha512-")).hex() + ".tgz"
+        manifest, artifact, size = _archive(archive_root / filename, row, canonical, max_bytes=remaining)
+        remaining -= size
+        _selectors(manifest.get("libc"), "windows-libc-not-applicable")
+        proof[location] = {
+            "path": location, "installName": install, "canonicalName": canonical, "version": row["version"],
+            "basis": "UNCHANGED_RESOLVER_BOUND_NPM_V3_LOCK_AND_SRI_ARCHIVE", "outcome": "VERIFIED_PLATFORM_INAPPLICABLE",
+            "host": host, "platformMetadata": {key: manifest[key] for key in ("os", "cpu", "libc") if key in manifest},
+            "resolved": row["resolved"], "lockRecordDigest": _digest(row), "incoming": incoming, **artifact,
+        }
+    return proof
