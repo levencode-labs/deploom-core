@@ -75,6 +75,36 @@ class PnpmDiscoveryTest(unittest.TestCase):
         self.assertEqual(row["status"], "installed-version-unknown")
         self.assertIn(reason, row["reason"])
 
+    def test_boot_document_cannot_change_or_corroborate_project_versions(self) -> None:
+        lockfile = self.root / "pnpm-lock.yaml"
+        boot = (
+            "lockfileVersion: '9.0'\n"
+            "importers:\n  .:\n    packageManagerDependencies: {pnpm: {specifier: 12.15.0, version: 12.15.0}}\n"
+            "packages:\n  demo@2.0.0: {}\nsnapshots:\n  demo@2.0.0: {}\n"
+        )
+        self.write_lock(self.root_importer, self.web_importer)
+        project = lockfile.read_text(encoding="utf-8")
+        lockfile.write_text("---\n" + boot + "---\n" + project, encoding="utf-8")
+        self.assertEqual(migration._installed_version(self.member, "demo", "2.0.0"), "2.0.0")
+        self.assertEqual(migration._installed_version(self.root, "demo", "1.0.0"), "1.0.0")
+
+        self.write_lock(self.root_importer, self.web_importer, versions=("1.0.0",))
+        unindexed = lockfile.read_text(encoding="utf-8")
+        lockfile.write_text("---\n" + boot + "---\n" + unindexed, encoding="utf-8")
+        self.assert_abstains(reason="packages")
+
+        for documents, reason in (
+            ((project, boot), "layout"),
+            ((project, project), "layout"),
+            ((boot, project, project), "document count"),
+            ((boot.replace("9.0", "10.0"), project), "lockfile version"),
+            ((boot.replace("  .:", "  .: &invalid"), project), "anchors"),
+            ((boot.replace("  .:", "  .: {}\n  .:"), project), "duplicate key"),
+        ):
+            with self.subTest(reason=reason, documents=len(documents)):
+                lockfile.write_text("".join("---\n" + doc for doc in documents), encoding="utf-8")
+                self.assert_abstains(reason=reason)
+
     def test_missing_importer_cannot_use_root_or_the_only_snapshot(self) -> None:
         for version in ("1.0.0", "2.0.0"):
             with self.subTest(version=version):
