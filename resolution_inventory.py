@@ -306,8 +306,12 @@ def _parse_pnpm_v9(text: str) -> Dict[str, Any]:
     try:
         # pnpm emits shallow mappings. Reject aliases, tags and deep nesting
         # before constructing objects from the lockfile.
-        depth = 0
+        depth = documents = 0
         for event in yaml.parse(text, Loader=base_loader):
+            if isinstance(event, yaml.events.DocumentStartEvent):
+                documents += 1
+                if documents > 2:
+                    raise ValueError("unsupported pnpm YAML document count")
             if getattr(event, "anchor", None) or getattr(event, "tag", None):
                 raise ValueError("YAML anchors, aliases or tags are unsupported")
             if isinstance(event, yaml.events.CollectionStartEvent):
@@ -316,12 +320,27 @@ def _parse_pnpm_v9(text: str) -> Dict[str, Any]:
                     raise ValueError("YAML nesting is too deep")
             elif isinstance(event, yaml.events.CollectionEndEvent):
                 depth -= 1
-        data = yaml.load(text, Loader=StrictLoader)
+        data = list(yaml.load_all(text, Loader=StrictLoader))
     except yaml.YAMLError as exc:
         raise ValueError("invalid YAML") from exc
-    if not isinstance(data, dict) or data.get("lockfileVersion") != "9.0":
+    if not data or any(not isinstance(doc, dict) or doc.get("lockfileVersion") != "9.0" for doc in data):
         raise ValueError("unsupported lockfile version (expected 9.0)")
-    return data
+    if len(data) == 2:
+        # pnpm 12 writes a boot document before the project graph. Importers
+        # and indexes from the boot document must never corroborate a project dependency.
+        boot, project = data
+        boot_importers = boot.get("importers")
+        boot_sections = {"configDependencies", "packageManagerDependencies"}
+        if (set(boot) - {"lockfileVersion", "importers", "packages", "snapshots"}
+                or not isinstance(boot_importers, dict) or set(boot_importers) != {"."}
+                or not isinstance(boot_importers["."], dict)
+                or not boot_importers["."] or set(boot_importers["."]) - boot_sections
+                or any(not isinstance(section, dict) for section in boot_importers["."].values())
+                or not isinstance(project.get("importers"), dict)
+                or any(not isinstance(importer, dict) or boot_sections.intersection(importer)
+                       for importer in project["importers"].values())):
+            raise ValueError("unsupported pnpm boot and project YAML layout")
+    return data[-1]
 
 
 def _pnpm_install_records(scope: Dict[str, Any], package_name: str) -> Optional[Dict[str, Any]]:
